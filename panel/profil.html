@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mój Profil | LeadChecker</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="stylesheet" href="../css/panel.css">
+</head>
+
+<body>
+
+    <div class="panel-loader" id="panel-loader">
+        <div class="panel-loader-kolo"></div>
+        <p>Ładowanie profilu...</p>
+    </div>
+
+    <div class="panel-aplikacja" id="panel-aplikacja" hidden>
+
+       <aside class="panel-sidebar">
+
+            <a class="panel-logo" href="../index.html">
+                <span class="panel-logo-lead">Lead</span><span class="panel-logo-checker">Checker</span>
+            </a>
+
+            <nav class="panel-menu">
+
+                <a class="panel-menu-link" href="index.html">
+                    <span class="panel-menu-ikona"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="3" y="3" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/>
+    <rect x="14" y="3" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/>
+    <rect x="3" y="14" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/>
+    <rect x="14" y="14" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/>
+</svg></span>
+                    <span>Pulpit</span>
+                </a>
+
+                <a class="panel-menu-link" href="leady.html">
+                    <span class="panel-menu-ikona"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="10" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M3.5 20C4.2 16.8 6.6 15 10 15C12.1 15 13.8 15.7 15 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="18" cy="17" r="3" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M20.2 19.2L22 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg></span>
+                    <span>Moje Leady</span>
+                </a>
+
+                <!-- <a class="panel-menu-link" href="ogloszenia.html">
+                    <span class="panel-menu-ikona"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 21V6L12 3L20 6V21" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M8 9H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M14 9H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M8 13H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M14 13H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M10 21V17H14V21" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+</svg></span>
+                    <span>Moje Ogłoszenia</span>
+                </a> -->
+
+                <a class="panel-menu-link" href="profil.html">
+                    <span class="panel-menu-ikona"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="9" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M3 20C3.7 16.7 5.8 15 9 15C10.4 15 11.6 15.3 12.6 15.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="17.5" cy="17.5" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M17.5 13.5V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M17.5 22.5V21.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M13.5 17.5H12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M22.5 17.5H21.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg></span>
+                    <span>Mój Profil</span>
+                </a>
+
+                <a class="panel-menu-link" href="portfel.html">
+                    <span class="panel-menu-ikona"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="9" cy="8" rx="5" ry="3" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M4 8V12C4 13.7 6.2 15 9 15C10 15 10.9 14.8 11.6 14.5" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M4 12V16C4 17.7 6.2 19 9 19C10.2 19 11.3 18.8 12.1 18.3" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="17" cy="16" r="4" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M17 13.8V18.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M15.5 15.2H17.7C18.4 15.2 19 15.7 19 16.3C19 16.9 18.4 17.4 17.7 17.4H15.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+</svg></span>
+                    <span>Portfel LeadCoin</span>
+                </a>
+
+            </nav>
+
+            <div class="panel-sidebar-stopka">
+                <span>LeadChecker B2B</span>
+            </div>
+
+        </aside>
+
+        <div class="panel-glowny">
+
+            <header class="panel-topbar">
+
+                <div class="panel-topbar-tytul">
+                    <span class="panel-topbar-etykieta">
+                        Panel agencji
+                    </span>
+
+                    <strong id="topbar-nazwa-agencji">
+                        Ładowanie...
+                    </strong>
+                </div>
+
+                <div class="panel-topbar-prawa">
+
+                    <a class="panel-saldo" href="portfel.html">
+                        <span>Saldo</span>
+
+                        <strong>
+                            <span id="topbar-saldo">0</span>
+                            LeadCoin
+                        </strong>
+                    </a>
+
+                    <div class="panel-uzytkownik" id="panel-uzytkownik">
+
+                        <button
+                            class="panel-avatar-przycisk"
+                            id="panel-avatar-przycisk"
+                            type="button"
+                            aria-label="Menu użytkownika"
+                            aria-expanded="false"
+                        >
+                            <img
+                                id="panel-avatar-zdjecie"
+                                alt="Logo agencji"
+                                hidden
+                            >
+
+                            <span id="panel-avatar-inicjaly">
+                                LC
+                            </span>
+                        </button>
+
+                        <div
+                            class="panel-uzytkownik-menu"
+                            id="panel-uzytkownik-menu"
+                        >
+                            <div class="panel-uzytkownik-info">
+                                <strong id="menu-nazwa-agencji">
+                                    Agencja
+                                </strong>
+
+                                <span id="menu-email"></span>
+                            </div>
+
+                            <a href="index.html">
+                                Panel agencji
+                            </a>
+
+                            <a href="profil.html">
+                                Ustawienia użytkownika
+                            </a>
+
+                            <button
+                                type="button"
+                                id="panel-wyloguj"
+                            >
+                                Wyloguj się
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <main class="panel-tresc">
+
+                <section class="profil-naglowek">
+                    <div>
+                        <span class="panel-sekcja-etykieta">
+                            Ustawienia
+                        </span>
+
+                        <h1>Mój profil</h1>
+
+                        <p>
+                            Zarządzaj informacjami o swojej agencji
+                            i ustawieniami dopasowywania leadów.
+                        </p>
+                    </div>
+                </section>
+
+                <section
+                    class="profil-publiczny-karta"
+                    id="profil-publiczny-karta"
+                    hidden
+                >
+                    <div class="profil-publiczny-tresc">
+
+                        <div class="profil-publiczny-ikona">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M14 5H19V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19 5L11 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M19 13V19C19 20.1 18.1 21 17 21H5C3.9 21 3 20.1 3 19V7C3 5.9 3.9 5 5 5H11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+                        </div>
+
+                        <div class="profil-publiczny-info">
+
+                            <div class="profil-publiczny-naglowek">
+                                <span class="panel-sekcja-etykieta">
+                                    Profil publiczny
+                                </span>
+
+                                <span
+                                    class="profil-publiczny-status"
+                                    id="profil-publiczny-status"
+                                >
+                                    Aktywny
+                                </span>
+                            </div>
+
+                            <h2>
+                                Twój publiczny profil
+                            </h2>
+
+                            <p>
+                                To tę stronę mogą zobaczyć klienci odwiedzający
+                                profil Twojej agencji w LeadChecker.
+                            </p>
+
+                            <div
+                                class="profil-publiczny-url"
+                                id="profil-publiczny-url"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                    <a
+                        class="profil-publiczny-przycisk"
+                        id="profil-publiczny-przycisk"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        hidden
+                    >
+                        Zobacz profil
+                    </a>
+                </section>
+
+                <form id="profil-formularz">
+
+                    <section class="profil-karta">
+
+                        <div class="profil-karta-naglowek">
+                            <h2>Dane agencji</h2>
+
+                            <p>
+                                Podstawowe informacje widoczne
+                                w systemie LeadChecker.
+                            </p>
+                        </div>
+
+                        <div class="profil-siatka">
+
+                            <div class="profil-pole">
+                                <label for="profil-nazwa">
+                                    Nazwa firmy
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="profil-nazwa"
+                                    disabled
+                                >
+                            </div>
+
+                            <div class="profil-pole">
+                                <label for="profil-email">
+                                    E mail
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="profil-email"
+                                    disabled
+                                >
+                            </div>
+
+                            <div class="profil-pole">
+                                <label for="profil-nip">
+                                    NIP
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="profil-nip"
+                                    disabled
+                                >
+                            </div>
+
+                            <div class="profil-pole">
+                                <label for="profil-telefon">
+                                    Numer telefonu
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="profil-telefon"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <div class="profil-pole profil-pole-pelne">
+                            <label for="profil-opis">
+                                Biogram firmy
+                            </label>
+
+                            <textarea
+                                id="profil-opis"
+                                rows="6"
+                                maxlength="1000"
+                                required
+                            ></textarea>
+
+                            <small>
+                                Minimum 20 znaków.
+                            </small>
+                        </div>
+
+                    </section>
+
+                         <section class="profil-karta">
+
+                            <div class="profil-karta-naglowek">
+                                <h2>Obszar działania</h2>
+
+                                <p>
+                                    Dodaj miejscowości, w których Twoja agencja
+                                    obsługuje właścicieli nieruchomości.
+                                </p>
+                            </div>
+
+                            <div class="profil-miejscowosc-dodawanie">
+
+                                <div class="profil-pole">
+                                    <label for="profil-miejscowosc">
+                                        Miejscowość
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="profil-miejscowosc"
+                                        list="profil-lista-miejscowosci"
+                                        placeholder="Np. Radom"
+                                        autocomplete="off"
+                                    >
+
+                                    <datalist id="profil-lista-miejscowosci"></datalist>
+                                </div>
+
+                                <button
+                                    class="profil-miejscowosc-dodaj"
+                                    type="button"
+                                    id="profil-miejscowosc-dodaj"
+                                >
+                                    Dodaj miejscowość
+                                </button>
+
+                            </div>
+
+                            <div
+                                class="profil-miejscowosci"
+                                id="profil-miejscowosci"
+                            ></div>
+
+                            <p
+                                class="profil-miejscowosci-pusty"
+                                id="profil-miejscowosci-pusty"
+                                hidden
+                            >
+                                Nie dodano jeszcze żadnej miejscowości.
+                            </p>
+
+                        </section>
+
+                    <section class="profil-karta">
+
+                        <div class="profil-karta-naglowek">
+                            <h2>Logo firmy</h2>
+
+                            <p>
+                                Logo będzie używane jako avatar
+                                Twojego konta.
+                            </p>
+                        </div>
+
+                        <div class="profil-logo-upload">
+
+                            <input
+                                class="profil-logo-input"
+                                type="file"
+                                id="profil-logo"
+                                accept="image/jpeg,image/png,image/webp"
+                            >
+
+                            <label
+                                class="profil-logo-wybierz"
+                                for="profil-logo"
+                            >
+
+                                <div class="profil-logo-podglad">
+
+                                    <img
+                                        id="profil-logo-podglad"
+                                        alt="Logo agencji"
+                                        hidden
+                                    >
+
+                                    <span id="profil-logo-placeholder">
+                                        LOGO
+                                    </span>
+
+                                </div>
+
+                                <div class="profil-logo-tekst">
+                                    <strong>
+                                        Zmień logo swojej firmy
+                                    </strong>
+
+                                    <span>
+                                        Kliknij, aby wybrać nowy plik
+                                    </span>
+
+                                    <small>
+                                        JPG, PNG lub WEBP. Maksymalnie 5 MB.
+                                    </small>
+                                </div>
+
+                                <span class="profil-logo-akcja">
+                                    Wybierz plik
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </section>
+
+                    
+
+                    <section class="profil-karta profil-match-karta">
+
+                        <div class="profil-match-naglowek">
+
+                            <div>
+                                <span class="profil-match-etykieta">
+                                    Perfect Match
+                                </span>
+
+                                <h2>Profil dopasowania agencji</h2>
+
+                                <p>
+                                    Oceń poziom swojej oferty w każdej kategorii.
+                                    Te informacje będą wykorzystywane do dokładniejszego
+                                    dopasowywania klientów do Twojej agencji.
+                                </p>
+                            </div>
+
+                            <div class="profil-match-podsumowanie">
+                                <strong id="profil-match-licznik">
+                                    0 / 12
+                                </strong>
+                                <span>aktywnych kategorii</span>
+                            </div>
+
+                        </div>
+
+                        <div class="profil-match-skala">
+                            <span><strong>0</strong> Nie oferujemy</span>
+                            <span><strong>1</strong> Podstawowy</span>
+                            <span><strong>2</strong> Rozszerzony</span>
+                            <span><strong>3</strong> Profesjonalny</span>
+                            <span><strong>4</strong> Specjalizacja</span>
+                            <span><strong>5</strong> Kluczowa przewaga</span>
+                        </div>
+
+                        <div
+                            class="profil-match-lista"
+                            id="profil-match-lista"
+                        >
+                            <div class="profil-match-ladowanie">
+                                Ładowanie profilu Perfect Match...
+                            </div>
+                        </div>
+
+                    </section>
+
+                    <div
+                        class="profil-komunikat"
+                        id="profil-komunikat"
+                        hidden
+                    ></div>
+
+                    <div class="profil-zapis-stopka">
+
+                        <button
+                            type="submit"
+                            id="profil-zapisz"
+                            class="profil-zapisz"
+                        >
+                            Zapisz zmiany
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/panel-auth.js"></script>
+    <script src="../js/profil.js"></script>
+    <script src="../js/panel-menu.js"></script>
+</body>
+</html>

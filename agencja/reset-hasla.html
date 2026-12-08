@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="robots"
+        content="noindex, nofollow"
+    >
+
+    <title>Reset hasła | LeadChecker</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/reset-hasla.css"
+    >
+</head>
+
+<body>
+
+    <main class="reset-strona">
+
+        <section class="reset-karta">
+
+            <a
+                class="reset-logo"
+                href="../index.html"
+            >
+                <span class="reset-logo-lead">
+                    Lead
+                </span>
+
+                <span class="reset-logo-checker">
+                    Checker
+                </span>
+            </a>
+
+            <div class="reset-naglowek">
+
+                <span class="reset-etykieta">
+                    Panel agencji
+                </span>
+
+                <h1>
+                    Nie pamiętasz hasła?
+                </h1>
+
+                <p>
+                    Podaj adres email przypisany do konta.
+                    Wyślemy Ci link do ustawienia nowego hasła.
+                </p>
+
+            </div>
+
+            <form
+                id="reset-formularz"
+                class="reset-formularz"
+                novalidate
+            >
+
+                <label for="reset-email">
+                    Adres email
+                </label>
+
+                <input
+                    id="reset-email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="biuro@agencja.pl"
+                    required
+                >
+
+                <div
+                    id="reset-komunikat"
+                    class="reset-komunikat"
+                    hidden
+                ></div>
+
+                <button
+                    id="reset-przycisk"
+                    type="submit"
+                >
+                    Wyślij link do zmiany hasła
+                </button>
+
+            </form>
+
+            <a
+                class="reset-powrot"
+                href="logowanie.html"
+            >
+                Wróć do logowania
+            </a>
+
+        </section>
+
+    </main>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+    ></script>
+
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/reset-hasla.js"></script>
+
+</body>
+</html>

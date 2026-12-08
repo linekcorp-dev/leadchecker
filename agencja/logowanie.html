@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Logowanie | LeadChecker</title>
+
+    <meta
+        name="description"
+        content="Zaloguj się do panelu agencji LeadChecker."
+    >
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+
+<body>
+
+    <main class="auth">
+
+        <section class="auth-panel">
+
+            <a class="auth-logo" href="../agenci.html">
+                <span class="auth-logo-lead">Lead</span><span class="auth-logo-checker">Checker</span>
+            </a>
+
+            <div class="auth-naglowek">
+                <span class="auth-etykieta">Panel Agenta</span>
+
+                <h1>Zaloguj się</h1>
+
+                <p>
+                    Zaloguj się do swojego konta, aby zarządzać profilem,
+                    leadami i saldem LeadCoin.
+                </p>
+            </div>
+
+            <form
+                class="auth-formularz"
+                id="logowanie-formularz"
+                novalidate
+            >
+
+                <div class="auth-pole auth-pole-pelne">
+                    <label for="login-email">
+                        E mail
+                    </label>
+
+                    <input
+                        type="email"
+                        id="login-email"
+                        name="email"
+                        placeholder="kontakt@twojebiuro.pl"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                    <div class="auth-pole auth-pole-pelne">
+                    <div class="auth-haslo-naglowek">
+                        <label for="login-haslo">
+                            Hasło
+                        </label>
+
+                        <a
+                            class="auth-reset-hasla"
+                            href="reset-hasla.html"
+                        >
+                            Nie pamiętasz hasła?
+                        </a>
+                    </div>
+
+                    <input
+                        type="password"
+                        id="login-haslo"
+                        name="haslo"
+                        placeholder="Twoje hasło"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div
+                    class="auth-komunikat auth-pole-pelne"
+                    id="logowanie-komunikat"
+                    aria-live="polite"
+                ></div>
+
+                <button
+                    class="auth-przycisk auth-pole-pelne"
+                    type="submit"
+                    id="logowanie-przycisk"
+                >
+                    Zaloguj się
+                </button>
+
+            </form>
+
+            <p class="auth-logowanie">
+                Nie masz konta?
+                <a href="rejestracja.html">
+                    Załóż konto
+                </a>
+            </p>
+
+        </section>
+
+        <aside class="auth-info">
+
+            <div class="auth-info-tresc">
+
+                <span class="auth-info-etykieta">
+                    LeadChecker dla biur
+                </span>
+
+                <h2>
+                    Wszystkie leady w jednym miejscu.
+                </h2>
+
+                <p>
+                    Zarządzaj profilem biura, sprawdzaj dopasowane zgłoszenia
+                    i odblokowuj kontakty do potencjalnych klientów.
+                </p>
+
+                <div class="auth-korzysci">
+
+                    <div class="auth-korzysc">
+                        <strong>01</strong>
+
+                        <div>
+                            <h3>Dopasowane leady</h3>
+                            <p>
+                                System wybiera zgłoszenia pasujące do lokalizacji
+                                i usług Twojego biura.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="auth-korzysc">
+                        <strong>02</strong>
+
+                        <div>
+                            <h3>LeadCoin</h3>
+                            <p>
+                                Sam decydujesz, które kontakty chcesz odblokować.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="auth-korzysc">
+                        <strong>03</strong>
+
+                        <div>
+                            <h3>Panel agencji</h3>
+                            <p>
+                                Profil, leady, ogłoszenia i rozliczenia
+                                dostępne po zalogowaniu.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/auth.js"></script>
+
+</body>
+</html>

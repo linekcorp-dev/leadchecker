@@ -1,0 +1,249 @@
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    background:
+        #f6f7fb;
+
+    color:
+        #172033;
+}
+
+.reset-strona {
+    min-height: 100vh;
+
+    padding: 40px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reset-karta {
+    width: 100%;
+    max-width: 480px;
+
+    padding: 38px;
+
+    border: 1px solid #e7e9ef;
+    border-radius: 18px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 18px 50px
+        rgba(25, 35, 60, 0.08);
+}
+
+.reset-logo {
+    margin-bottom: 34px;
+
+    display: inline-flex;
+
+    font-size: 23px;
+    font-weight: 800;
+
+    text-decoration: none;
+}
+
+.reset-logo-lead {
+    color: #172033;
+}
+
+.reset-logo-checker {
+    color: #f97316;
+}
+
+.reset-naglowek {
+    margin-bottom: 28px;
+}
+
+.reset-etykieta {
+    margin-bottom: 8px;
+
+    display: block;
+
+    color: #f97316;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.reset-naglowek h1 {
+    margin:
+        0
+        0
+        12px;
+
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.reset-naglowek p {
+    margin: 0;
+
+    color: #687386;
+
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.reset-formularz {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.reset-formularz label {
+    margin-top: 6px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.reset-formularz input {
+    width: 100%;
+    height: 48px;
+
+    padding:
+        0
+        14px;
+
+    border:
+        1px solid
+        #d8dce5;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+
+    outline: none;
+}
+
+.reset-formularz input:focus {
+    border-color:
+        #f97316;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(249, 115, 22, 0.12);
+}
+
+.reset-formularz button {
+    min-height: 48px;
+
+    margin-top: 10px;
+
+    padding:
+        12px
+        18px;
+
+    border: 0;
+    border-radius: 9px;
+
+    background: #f97316;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.reset-formularz button:hover {
+    background:
+        #ea580c;
+}
+
+.reset-formularz button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.reset-komunikat {
+    margin-top: 8px;
+
+    padding:
+        12px
+        14px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.reset-komunikat.sukces {
+    background:
+        #ecfdf3;
+
+    color:
+        #067647;
+}
+
+.reset-komunikat.blad {
+    background:
+        #fef3f2;
+
+    color:
+        #b42318;
+}
+
+.reset-powrot {
+    margin-top: 24px;
+
+    display: block;
+
+    color: #667085;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-align: center;
+    text-decoration: none;
+}
+
+.reset-powrot:hover {
+    color: #f97316;
+}
+
+@media (max-width: 600px) {
+    .reset-strona {
+        padding:
+            20px
+            14px;
+    }
+
+    .reset-karta {
+        padding:
+            28px
+            20px;
+
+        border-radius:
+            14px;
+    }
+
+    .reset-naglowek h1 {
+        font-size:
+            26px;
+    }
+
+    .reset-formularz button {
+        width: 100%;
+    }
+}

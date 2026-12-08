@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Uzupełnij profil | LeadChecker</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="stylesheet" href="../css/onboarding.css">
+</head>
+
+<body>
+
+    <main class="onboarding">
+
+        <section class="onboarding-panel">
+
+            <a class="onboarding-logo" href="../index.html">
+                <img
+                    src="../assets/logo.webp"
+                    alt="LeadChecker"
+                >
+            </a>
+
+            <div class="onboarding-naglowek">
+                <span>Konfiguracja konta</span>
+
+                <h1>Uzupełnij profil agencji</h1>
+
+                <p>
+                    Te informacje wykorzystamy do dopasowywania
+                    odpowiednich leadów do Twojego biura.
+                </p>
+            </div>
+
+            <form id="onboarding-formularz">
+
+                <div class="onboarding-pole">
+                    <label for="onboarding-telefon">
+                        Numer telefonu
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="onboarding-telefon"
+                        autocomplete="tel"
+                        required
+                    >
+                </div>
+
+                <div class="onboarding-pole">
+                    <label for="onboarding-opis">
+                        Krótki biogram firmy
+                    </label>
+
+                    <textarea
+                        id="onboarding-opis"
+                        rows="5"
+                        maxlength="1000"
+                        placeholder="Napisz kilka zdań o swoim biurze..."
+                        required
+                    ></textarea>
+
+                    <small>
+                        Minimum 20 znaków.
+                    </small>
+                </div>
+
+                <div class="onboarding-pole">
+                    <label>
+                        Logo firmy
+                    </label>
+
+           <div class="onboarding-logo-upload">
+
+    <input
+        class="onboarding-logo-input"
+        type="file"
+        id="onboarding-logo"
+        accept="image/jpeg,image/png,image/webp"
+    >
+
+    <label
+        class="onboarding-logo-wybierz"
+        for="onboarding-logo"
+    >
+
+        <div class="onboarding-logo-podglad">
+            <img
+                id="onboarding-logo-podglad"
+                alt="Podgląd logo"
+                hidden
+            >
+
+            <span id="onboarding-logo-placeholder">
+                LOGO
+            </span>
+        </div>
+
+        <div class="onboarding-logo-tekst">
+            <strong>Dodaj logo swojej firmy</strong>
+
+            <span>
+                Kliknij tutaj, aby wybrać plik
+            </span>
+
+            <small>
+                JPG, PNG lub WEBP. Maksymalnie 5 MB.
+            </small>
+        </div>
+
+        <span class="onboarding-logo-akcja">
+            Wybierz plik
+        </span>
+
+    </label>
+
+</div>
+                </div>
+
+                <div class="onboarding-pole">
+
+                    <div class="onboarding-uslugi-naglowek">
+                        <div>
+                            <label>
+                                Wybierz 5 głównych usług
+                            </label>
+
+                            <p>
+                                Na ich podstawie LeadChecker będzie
+                                dopasowywał zgłoszenia.
+                            </p>
+                        </div>
+
+                        <strong id="onboarding-licznik">
+                            0 / 5
+                        </strong>
+                    </div>
+
+                    <div
+                        class="onboarding-uslugi"
+                        id="onboarding-uslugi"
+                    >
+                        Ładowanie usług...
+                    </div>
+
+                </div>
+
+                <div
+                    class="onboarding-komunikat"
+                    id="onboarding-komunikat"
+                    hidden
+                ></div>
+
+                <button
+                    type="submit"
+                    class="onboarding-zapisz"
+                    id="onboarding-zapisz"
+                >
+                    Zapisz i przejdź do panelu
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/onboarding.js"></script>
+
+</body>
+</html>

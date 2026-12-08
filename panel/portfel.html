@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Portfel LeadCoin | LeadChecker</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="stylesheet" href="../css/panel.css">
+</head>
+
+<body>
+
+    <div class="panel-loader" id="panel-loader">
+        <div class="panel-loader-kolo"></div>
+        <p>Ładowanie portfela...</p>
+    </div>
+
+    <div class="panel-aplikacja" id="panel-aplikacja" hidden>
+
+        <aside class="panel-sidebar">
+
+            <a class="panel-logo" href="../index.html">
+                <span class="panel-logo-lead">Lead</span><span class="panel-logo-checker">Checker</span>
+            </a>
+
+            <nav class="panel-menu">
+
+                <a class="panel-menu-link" href="index.html">
+                    <span class="panel-menu-ikona"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="3" y="3" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/>
+    <rect x="14" y="3" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/>
+    <rect x="3" y="14" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/>
+    <rect x="14" y="14" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/>
+</svg></span>
+                    <span>Pulpit</span>
+                </a>
+
+                <a class="panel-menu-link" href="leady.html">
+                    <span class="panel-menu-ikona"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="10" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M3.5 20C4.2 16.8 6.6 15 10 15C12.1 15 13.8 15.7 15 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="18" cy="17" r="3" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M20.2 19.2L22 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg></span>
+                    <span>Moje Leady</span>
+                </a>
+
+                <!-- <a class="panel-menu-link" href="ogloszenia.html">
+                    <span class="panel-menu-ikona"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 21V6L12 3L20 6V21" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M8 9H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M14 9H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M8 13H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M14 13H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M10 21V17H14V21" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+</svg></span>
+                    <span>Moje Ogłoszenia</span>
+                </a> -->
+
+                <a class="panel-menu-link" href="profil.html">
+                    <span class="panel-menu-ikona"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="9" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M3 20C3.7 16.7 5.8 15 9 15C10.4 15 11.6 15.3 12.6 15.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="17.5" cy="17.5" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M17.5 13.5V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M17.5 22.5V21.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M13.5 17.5H12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M22.5 17.5H21.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg></span>
+                    <span>Mój Profil</span>
+                </a>
+
+                <a class="panel-menu-link" href="portfel.html">
+                    <span class="panel-menu-ikona"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="9" cy="8" rx="5" ry="3" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M4 8V12C4 13.7 6.2 15 9 15C10 15 10.9 14.8 11.6 14.5" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M4 12V16C4 17.7 6.2 19 9 19C10.2 19 11.3 18.8 12.1 18.3" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="17" cy="16" r="4" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M17 13.8V18.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M15.5 15.2H17.7C18.4 15.2 19 15.7 19 16.3C19 16.9 18.4 17.4 17.7 17.4H15.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+</svg></span>
+                    <span>Portfel LeadCoin</span>
+                </a>
+
+            </nav>
+
+            <div class="panel-sidebar-stopka">
+                <span>LeadChecker B2B</span>
+            </div>
+
+        </aside>
+
+        <div class="panel-glowny">
+
+            <header class="panel-topbar">
+
+                <div class="panel-topbar-tytul">
+                    <span class="panel-topbar-etykieta">
+                        Panel agencji
+                    </span>
+
+                    <strong id="topbar-nazwa-agencji">
+                        Ładowanie...
+                    </strong>
+                </div>
+
+                <div class="panel-topbar-prawa">
+
+                    <a class="panel-saldo" href="portfel.html">
+                        <span>Saldo</span>
+
+                        <strong>
+                            <span id="topbar-saldo">0</span>
+                            LeadCoin
+                        </strong>
+                    </a>
+
+                    <div class="panel-uzytkownik" id="panel-uzytkownik">
+
+                        <button
+                            class="panel-avatar-przycisk"
+                            id="panel-avatar-przycisk"
+                            type="button"
+                            aria-label="Menu użytkownika"
+                            aria-expanded="false"
+                        >
+                            <img
+                                id="panel-avatar-zdjecie"
+                                alt="Logo agencji"
+                                hidden
+                            >
+
+                            <span id="panel-avatar-inicjaly">
+                                LC
+                            </span>
+                        </button>
+
+                        <div
+                            class="panel-uzytkownik-menu"
+                            id="panel-uzytkownik-menu"
+                        >
+                            <div class="panel-uzytkownik-info">
+                                <strong id="menu-nazwa-agencji">
+                                    Agencja
+                                </strong>
+
+                                <span id="menu-email"></span>
+                            </div>
+
+                            <a href="index.html">
+                                Panel agencji
+                            </a>
+
+                            <a href="profil.html">
+                                Ustawienia użytkownika
+                            </a>
+
+                            <button
+                                type="button"
+                                id="panel-wyloguj"
+                            >
+                                Wyloguj się
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <main class="panel-tresc">
+
+                <section class="portfel-naglowek">
+
+                    <div>
+                        <span class="panel-sekcja-etykieta">
+                            Portfel
+                        </span>
+
+                        <h1>LeadCoin</h1>
+
+                        <p>
+                            Doładowuj konto i wykorzystuj LeadCoin
+                            do odblokowywania danych kontaktowych leadów.
+                        </p>
+                    </div>
+
+                </section>
+
+                <section class="portfel-saldo-karta">
+
+                    <div class="portfel-saldo-tresc">
+
+                        <span>Aktualne saldo</span>
+
+                        <div class="portfel-saldo-wartosc">
+                            <strong id="portfel-saldo">
+                                0
+                            </strong>
+
+                            <span>LeadCoin</span>
+                        </div>
+
+                        <p>
+                            Jeden LeadCoin umożliwia odblokowanie
+                            jednego nowego kontaktu.
+                        </p>
+
+                    </div>
+
+                   <div class="portfel-saldo-znak">
+    <img
+        src="../assets/leadcoin.png"
+        alt="Moneta LeadCoin"
+    >
+</div>
+
+                </section>
+
+                <section class="portfel-sekcja">
+
+                    <div class="portfel-sekcja-naglowek">
+
+                        <div>
+                            <span>Doładuj konto</span>
+                            <h2>Wybierz pakiet</h2>
+                        </div>
+
+                        <p>
+                            LeadCoin zostaną automatycznie dodane
+                            po potwierdzeniu płatności.
+                        </p>
+
+                    </div>
+
+                    <div class="portfel-pakiety">
+
+                        <article class="portfel-pakiet">
+
+                            <div class="portfel-pakiet-gora">
+                                <span>START</span>
+
+                                <h3>1 LeadCoin</h3>
+
+                                <p>
+                                    Na pojedynczy kontakt.
+                                </p>
+                            </div>
+
+                            <div class="portfel-pakiet-cena">
+                                <strong>100 zł</strong>
+                            </div>
+
+                           <button
+                            type="button"
+                            class="portfel-kup"
+                            data-stripe-pakiet="start"
+                        >
+                            Kup pakiet
+                        </button>
+
+                        </article>
+
+                        <article class="portfel-pakiet portfel-pakiet-wyrozniony">
+
+                            <div class="portfel-pakiet-badge">
+                                Najpopularniejszy
+                            </div>
+
+                            <div class="portfel-pakiet-gora">
+                                <span>BIZNES</span>
+
+                                <h3>8 LeadCoin</h3>
+
+                                <p>
+                                    Dla aktywnie działających biur.
+                                </p>
+                            </div>
+
+                            <div class="portfel-pakiet-cena">
+                                <strong>500 zł</strong>
+
+                                <span>
+                                    62,50 zł za kontakt
+                                </span>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="portfel-kup"
+                                data-stripe-pakiet="biznes"
+                            >
+                                Kup pakiet
+                            </button>
+
+                        </article>
+
+                        <article class="portfel-pakiet">
+
+                            <div class="portfel-pakiet-gora">
+                                <span>PRO</span>
+
+                                <h3>25 LeadCoin</h3>
+
+                                <p>
+                                    Dla zespołów pozyskujących więcej leadów.
+                                </p>
+                            </div>
+
+                            <div class="portfel-pakiet-cena">
+                                <strong>1000 zł</strong>
+
+                                <span>
+                                    40 zł za kontakt
+                                </span>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="portfel-kup"
+                                data-stripe-pakiet="pro"
+                            >
+                                Kup pakiet
+                            </button>
+
+                        </article>
+
+                    </div>
+
+                    <div
+                        class="portfel-komunikat"
+                        id="portfel-komunikat"
+                        hidden
+                    ></div>
+
+                </section>
+
+                <section class="portfel-sekcja">
+
+                    <div class="portfel-sekcja-naglowek">
+
+                        <div>
+                            <span>Historia</span>
+                            <h2>Transakcje LeadCoin</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="portfel-tabela-wrap">
+
+                        <table class="portfel-tabela">
+
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Operacja</th>
+                                    <th>Zmiana</th>
+                                    <th>Saldo</th>
+                                    <th>Kwota</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="portfel-transakcje"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div
+                        class="portfel-pusty"
+                        id="portfel-pusty"
+                    >
+                        <div class="portfel-pusty-ikona">
+                            ◈
+                        </div>
+
+                        <h3>Brak transakcji</h3>
+
+                        <p>
+                            Zakupy pakietów i wykorzystane LeadCoin
+                            pojawią się tutaj.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/panel-auth.js"></script>
+    <script src="../js/portfel.js"></script>
+    <script src="../js/panel-menu.js"></script>
+</body>
+</html>

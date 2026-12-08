@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Agencje nieruchomości | LeadChecker</title>
+
+    <meta
+        name="description"
+        content="Znajdź agencję nieruchomości współpracującą z LeadChecker. Sprawdź obszar działania, usługi i publiczny profil biura."
+    >
+
+    <meta
+        name="robots"
+        content="index, follow, max-image-preview:large"
+    >
+
+    <link
+        rel="icon"
+        href="assets/seo/favicon.ico"
+        sizes="any"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/agencje.css"
+    >
+</head>
+
+<body>
+
+<header class="naglowek">
+
+    <nav class="nawigacja" aria-label="Główna nawigacja">
+        <button class="hamburger" type="button" aria-label="Otwórz menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <a href="index.html" class="logo" aria-label="LeadChecker, strona główna">
+            <img src="assets/logo.webp" alt="LeadChecker">
+        </a>
+
+        <ul class="menu-glowne">
+            <li class="menu-rozwijane">
+                <button
+                    class="menu-rozwijane-przycisk"
+                    type="button"
+                    aria-expanded="false"
+                >
+                    <span>Dla klienta</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </button>
+
+                <ul class="menu-podmenu">
+                    <li>
+                        <a href="wycena.html">
+                            <strong>Wyceń nieruchomość</strong>
+                            <span>Sprawdź orientacyjny przedział wartości.</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="agencje.html">
+                            <strong>Znajdź agencję</strong>
+                            <span>Przeglądaj biura dostępne w Twojej miejscowości.</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="index.html#jak-dziala">
+                            <strong>Jak działa LeadChecker</strong>
+                            <span>Zobacz prostą ścieżkę od wyceny do kontaktu.</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="menu-rozwijane">
+                <button
+                    class="menu-rozwijane-przycisk"
+                    type="button"
+                    aria-expanded="false"
+                >
+                    <span>Dla agencji</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </button>
+
+                <ul class="menu-podmenu">
+                    <li>
+                        <a href="agenci.html">
+                            <strong>Współpraca z LeadChecker</strong>
+                            <span>Sprawdź, jak działają leady i panel agencji.</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="agencja/rejestracja.html">
+                            <strong>Dołącz jako agencja</strong>
+                            <span>Załóż konto i skonfiguruj profil biura.</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="panel/index.html">
+                            <strong>Panel agencji</strong>
+                            <span>Przejdź do leadów, profilu i portfela.</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <li>
+                <a class="menu-link-prosty" href="index.html#opinie">Opinie</a>
+            </li>
+        </ul>
+
+        <div class="nav-auth" data-nav-auth>
+            <div class="nav-auth-gosc" data-nav-auth-gosc>
+                <a
+                    class="nav-auth-logowanie"
+                    href="agencja/logowanie.html"
+                >
+                    Zaloguj się
+                </a>
+
+                <a
+                    class="nav-auth-rejestracja"
+                    href="agencja/rejestracja.html"
+                >
+                    Załóż konto
+                </a>
+            </div>
+
+            <div
+                class="nav-auth-konto"
+                data-nav-auth-konto
+                hidden
+            >
+                <button
+                    class="nav-auth-avatar"
+                    type="button"
+                    data-nav-auth-avatar
+                    aria-label="Menu użytkownika"
+                    aria-expanded="false"
+                >
+                    <img
+                        data-nav-auth-avatar-zdjecie
+                        alt="Logo agencji"
+                        hidden
+                    >
+
+                    <span data-nav-auth-avatar-inicjaly>LC</span>
+                </button>
+
+                <div class="nav-auth-menu">
+                    <div class="nav-auth-info">
+                        <strong data-nav-auth-nazwa>Agencja</strong>
+                        <span data-nav-auth-email></span>
+                    </div>
+
+                    <a href="panel/index.html">Panel agencji</a>
+                    <a href="panel/profil.html">Ustawienia użytkownika</a>
+
+                    <button
+                        type="button"
+                        data-nav-auth-wyloguj
+                    >
+                        Wyloguj się
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="agencje-hero">
+
+        <div class="agencje-kontener">
+
+            <span class="agencje-etykieta">
+                Partnerzy LeadChecker
+            </span>
+
+            <h1>
+                Znajdź agencję
+                <strong>nieruchomości</strong>
+            </h1>
+
+            <p>
+                Sprawdź biura działające w Twojej okolicy
+                i porównaj je według tego, co jest dla Ciebie
+                najważniejsze.
+            </p>
+
+            <div class="agencje-filtry">
+
+                <div class="agencje-filtr">
+
+                    <label for="agencje-szukaj">
+                        Nazwa agencji
+                    </label>
+
+                    <input
+                        type="search"
+                        id="agencje-szukaj"
+                        placeholder="Np. Nieruchomości Wacyn"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+                <div class="agencje-filtr">
+
+                    <label for="agencje-miasto">
+                        Miejscowość
+                    </label>
+
+                    <input
+                        type="text"
+                        id="agencje-miasto"
+                        list="agencje-miasta-lista"
+                        placeholder="Np. Radom"
+                        autocomplete="off"
+                    >
+
+                    <datalist
+                        id="agencje-miasta-lista"
+                    ></datalist>
+
+                </div>
+
+                <button
+                    class="agencje-szukaj-przycisk"
+                    type="button"
+                    id="agencje-szukaj-przycisk"
+                >
+                    Szukaj
+                </button>
+
+            </div>
+
+            <div class="agencje-match">
+
+                <div class="agencje-match-naglowek">
+
+                    <div>
+                        <span class="agencje-match-etykieta">
+                            Perfect Match
+                        </span>
+
+                        <h2>
+                            Co jest dla Ciebie najważniejsze?
+                        </h2>
+
+                        <p>
+                            Wybierz maksymalnie 3 priorytety.
+                            Kolejność wyboru wpływa na wynik dopasowania.
+                        </p>
+                    </div>
+
+                    <div class="agencje-match-licznik">
+                        <strong id="agencje-match-licznik">
+                            0 / 3
+                        </strong>
+                        <span>wybrane</span>
+                    </div>
+
+                </div>
+
+                <div
+                    class="agencje-match-komunikat"
+                    id="agencje-match-komunikat"
+                    hidden
+                ></div>
+
+                <div
+                    class="agencje-match-grid"
+                    id="agencje-match-grid"
+                >
+                    <div class="agencje-match-ladowanie">
+                        Ładowanie kryteriów...
+                    </div>
+                </div>
+
+                <div class="agencje-match-stopka">
+                    <span>
+                        Priorytet 1 ma wagę 50%, priorytet 2 ma 30%,
+                        a priorytet 3 ma 20%.
+                    </span>
+
+                    <button
+                        type="button"
+                        id="agencje-match-wyczysc"
+                        hidden
+                    >
+                        Wyczyść wybór
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="agencje-lista-sekcja">
+
+        <div class="agencje-kontener">
+
+            <div class="agencje-lista-naglowek">
+
+                <div>
+                    <span class="agencje-nadtytul">
+                        Agencje
+                    </span>
+
+                    <h2>
+                        Dostępne biura
+                    </h2>
+                </div>
+
+                <p id="agencje-liczba"></p>
+
+            </div>
+
+            <div
+                class="agencje-loader"
+                id="agencje-loader"
+            >
+                <div class="agencje-loader-kolo"></div>
+
+                <span>
+                    Ładowanie agencji...
+                </span>
+            </div>
+
+            <div
+                class="agencje-grid"
+                id="agencje-grid"
+                hidden
+            ></div>
+
+            <div
+                class="agencje-pusto"
+                id="agencje-pusto"
+                hidden
+            >
+                <h3>
+                    Nie znaleziono agencji
+                </h3>
+
+                <p>
+                    Spróbuj zmienić nazwę biura
+                    albo wybraną miejscowość.
+                </p>
+            </div>
+
+            <div
+                class="agencje-blad"
+                id="agencje-blad"
+                hidden
+            >
+                Nie udało się pobrać listy agencji.
+                Spróbuj ponownie za chwilę.
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+></script>
+
+<script src="js/supabase-config.js"></script>
+<script src="js/script.js"></script>
+<script src="js/nawigacja-auth.js"></script>
+<script src="js/agencje.js"></script>
+
+</body>
+</html>

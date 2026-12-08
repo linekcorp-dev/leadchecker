@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rejestracja biura | LeadChecker</title>
+
+    <meta
+        name="description"
+        content="Załóż konto biura nieruchomości w LeadChecker."
+    >
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+
+<body>
+
+    <main class="auth">
+
+        <section class="auth-panel">
+
+            <a class="auth-logo" href="../agenci.html">
+                <span class="auth-logo-lead">Lead</span><span class="auth-logo-checker">Checker</span>
+            </a>
+
+            <div class="auth-naglowek">
+                <span class="auth-etykieta">Panel Agenta</span>
+
+                <h1>Załóż konto biura</h1>
+
+                <p>
+                    Utwórz profil agencji i zacznij otrzymywać leady
+                    dopasowane do Twojego obszaru działania i usług.
+                </p>
+            </div>
+
+            <form
+                class="auth-formularz"
+                id="rejestracja-formularz"
+                novalidate
+            >
+
+                <div class="auth-pole">
+                    <label for="nazwa-biura">
+                        Nazwa biura
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nazwa-biura"
+                        name="nazwaBiura"
+                        placeholder="Np. Nieruchomości Premium"
+                        autocomplete="organization"
+                        required
+                    >
+                </div>
+
+                <div class="auth-pole">
+                    <label for="nip">
+                        NIP
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nip"
+                        name="nip"
+                        placeholder="1234567890"
+                        inputmode="numeric"
+                        maxlength="10"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+                <div class="auth-pole">
+                    <label for="email">
+                        E mail służbowy
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="kontakt@twojebiuro.pl"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="auth-pole">
+                    <label for="telefon">
+                        Numer telefonu
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="telefon"
+                        name="telefon"
+                        placeholder="+48 600 000 000"
+                        autocomplete="tel"
+                        required
+                    >
+                </div>
+
+                <div class="auth-pole auth-pole-pelne">
+                    <label for="miejscowosc">
+                        Główna miejscowość działania
+                    </label>
+
+                    <input
+                        type="text"
+                        id="miejscowosc"
+                        name="miejscowosc"
+                        list="lista-miejscowosci"
+                        placeholder="Np. Warszawa"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <datalist id="lista-miejscowosci"></datalist>
+
+                    <small>
+                        Kolejne miejscowości będzie można dodać później w profilu.
+                    </small>
+                </div>
+
+                <div class="auth-pole">
+                    <label for="haslo">
+                        Hasło
+                    </label>
+
+                    <input
+                        type="password"
+                        id="haslo"
+                        name="haslo"
+                        placeholder="Minimum 8 znaków"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div class="auth-pole">
+                    <label for="powtorz-haslo">
+                        Powtórz hasło
+                    </label>
+
+                    <input
+                        type="password"
+                        id="powtorz-haslo"
+                        name="powtorzHaslo"
+                        placeholder="Powtórz hasło"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div class="auth-zgody auth-pole-pelne">
+
+                    <label class="auth-checkbox">
+                        <input
+                            type="checkbox"
+                            id="zgoda-regulamin"
+                            required
+                        >
+
+                        <span>
+                            Akceptuję Regulamin B2B LeadChecker.
+                        </span>
+                    </label>
+
+                    <label class="auth-checkbox">
+                        <input
+                            type="checkbox"
+                            id="zgoda-prywatnosc"
+                            required
+                        >
+
+                        <span>
+                            Akceptuję
+                            <a href="../polityka-prywatnosci.html" target="_blank">
+                                Politykę Prywatności
+                            </a>.
+                        </span>
+                    </label>
+
+                </div>
+
+                <div
+                    class="auth-komunikat auth-pole-pelne"
+                    id="rejestracja-komunikat"
+                    aria-live="polite"
+                ></div>
+
+                <button
+                    class="auth-przycisk auth-pole-pelne"
+                    type="submit"
+                    id="rejestracja-przycisk"
+                >
+                    Załóż konto
+                </button>
+
+            </form>
+
+            <p class="auth-logowanie">
+                Masz już konto?
+                <a href="logowanie.html">
+                    Zaloguj się
+                </a>
+            </p>
+
+        </section>
+
+        <aside class="auth-info">
+
+            <div class="auth-info-tresc">
+
+                <span class="auth-info-etykieta">
+                    LeadChecker dla biur
+                </span>
+
+                <h2>
+                    Leady dopasowane do Twojej agencji.
+                </h2>
+
+                <p>
+                    Określ lokalizację oraz świadczone usługi.
+                    LeadChecker dopasuje zgłoszenia właścicieli
+                    nieruchomości do profilu Twojego biura.
+                </p>
+
+                <div class="auth-korzysci">
+
+                    <div class="auth-korzysc">
+                        <strong>01</strong>
+
+                        <div>
+                            <h3>Własny profil biura</h3>
+                            <p>
+                                Uzupełnij dane, obszar działania i oferowane usługi.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="auth-korzysc">
+                        <strong>02</strong>
+
+                        <div>
+                            <h3>Inteligentne dopasowanie</h3>
+                            <p>
+                                Otrzymuj leady zgodne z lokalizacją i profilem agencji.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="auth-korzysc">
+                        <strong>03</strong>
+
+                        <div>
+                            <h3>Płacisz za kontakt</h3>
+                            <p>
+                                Dane klienta odkrywasz wtedy, gdy lead Cię interesuje.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/auth.js"></script>
+
+</body>
+</html>

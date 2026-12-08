@@ -1,0 +1,1087 @@
+[hidden] {
+    display: none !important;
+}
+
+.profil-agencji-kontener {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.profil-agencji-ladowanie {
+    min-height: calc(100vh - 78px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 60px 20px;
+    background: #f3f4f6;
+}
+
+.profil-agencji-ladowanie p {
+    color: #667085;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profil-agencji-loader {
+    width: 42px;
+    height: 42px;
+    border: 4px solid #e5e7eb;
+    border-top-color: #f97316;
+    border-radius: 50%;
+    animation: profilLoader 0.8s linear infinite;
+}
+
+@keyframes profilLoader {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.profil-agencji-blad {
+    min-height: calc(100vh - 78px);
+    padding: 100px 20px;
+    background: #f3f4f6;
+    text-align: center;
+}
+
+.profil-agencji-blad .profil-agencji-kontener {
+    max-width: 680px;
+}
+
+.profil-agencji-blad h1 {
+    margin: 0 0 15px;
+    color: #172f49;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.15;
+}
+
+.profil-agencji-blad p {
+    margin: 0 auto 28px;
+    max-width: 540px;
+    color: #667085;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.profil-agencji-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 72px 20px;
+    background:
+        radial-gradient(
+            circle at 92% 10%,
+            rgba(249, 115, 22, 0.14),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #102840 0%,
+            #173a59 100%
+        );
+}
+
+.profil-agencji-hero::after {
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    content: "";
+}
+
+.profil-agencji-hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    align-items: center;
+    gap: 42px;
+}
+
+.profil-agencji-logo-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.profil-agencji-logo {
+    width: 170px;
+    height: 170px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 6px solid rgba(255, 255, 255, 0.14);
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.2);
+}
+
+.profil-agencji-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+}
+
+.profil-agencji-logo span {
+    color: #173a59;
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.profil-agencji-hero-tresc {
+    min-width: 0;
+}
+
+.profil-agencji-etykieta {
+    display: inline-flex;
+    margin-bottom: 12px;
+    padding: 7px 12px;
+    border: 1px solid rgba(249, 115, 22, 0.28);
+    border-radius: 999px;
+    background: rgba(249, 115, 22, 0.12);
+    color: #fb923c;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.profil-agencji-hero h1 {
+    max-width: 850px;
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(34px, 5vw, 58px);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+}
+
+.profil-agencji-lokalizacje {
+    margin-top: 16px;
+    color: #d0d5dd;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.profil-agencji-lokalizacje:not(:empty)::before {
+    margin-right: 8px;
+    color: #f97316;
+    content: "●";
+    font-size: 11px;
+}
+
+.profil-agencji-kontakt {
+    margin-top: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.profil-agencji-kontakt a {
+    min-height: 44px;
+    padding: 10px 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.profil-agencji-kontakt a:hover {
+    border-color: rgba(249, 115, 22, 0.5);
+    background: rgba(249, 115, 22, 0.14);
+    transform: translateY(-1px);
+}
+
+.profil-agencji-sekcja {
+    padding: 65px 20px;
+    background: #f3f4f6;
+}
+
+.profil-agencji-grid-glowny {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(310px, 0.75fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.profil-agencji-grid-glowny > div,
+.profil-agencji-grid-glowny > aside {
+    display: grid;
+    gap: 24px;
+}
+
+.profil-agencji-karta {
+    padding: 32px;
+    border: 1px solid #e4e7ec;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(23, 47, 73, 0.06);
+}
+
+.profil-agencji-nadtytul {
+    display: block;
+    margin-bottom: 8px;
+    color: #f97316;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.profil-agencji-karta h2,
+.profil-agencji-ogloszenia h2 {
+    margin: 0;
+    color: #172f49;
+    font-size: clamp(23px, 3vw, 31px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+.profil-agencji-opis {
+    margin-top: 20px;
+    color: #475467;
+    font-size: 15px;
+    line-height: 1.85;
+    white-space: pre-line;
+}
+
+.profil-agencji-uslugi {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.profil-agencji-usluga {
+    min-height: 54px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    border: 1px solid #eaecf0;
+    border-radius: 12px;
+    background: #f9fafb;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.profil-agencji-usluga::before {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(249, 115, 22, 0.12);
+    color: #f97316;
+    content: "✓";
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.profil-agencji-miasta {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.profil-agencji-miasta span {
+    padding: 9px 13px;
+    border: 1px solid #d0d5dd;
+    border-radius: 999px;
+    background: #f9fafb;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profil-agencji-cta {
+    overflow: hidden;
+    border-color: #173a59;
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(249, 115, 22, 0.2),
+            transparent 40%
+        ),
+        #173a59;
+}
+
+.profil-agencji-cta h2 {
+    color: #ffffff;
+}
+
+.profil-agencji-cta p {
+    margin: 15px 0 23px;
+    color: #d0d5dd;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.profil-agencji-przycisk {
+    min-height: 50px;
+    padding: 12px 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 10px;
+    background: #f97316;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(249, 115, 22, 0.22);
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.profil-agencji-przycisk:hover {
+    background: #ea580c;
+    box-shadow: 0 14px 30px rgba(249, 115, 22, 0.3);
+    transform: translateY(-2px);
+}
+
+.profil-agencji-ogloszenia {
+    padding: 65px 20px 90px;
+    background: #ffffff;
+}
+
+.profil-agencji-naglowek-sekcji {
+    margin-bottom: 30px;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.profil-agencji-naglowek-sekcji > p {
+    color: #667085;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profil-agencji-ogloszenia-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.profil-ogloszenie {
+    overflow: hidden;
+    border: 1px solid #e4e7ec;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(23, 47, 73, 0.06);
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.profil-ogloszenie:hover {
+    border-color: #d0d5dd;
+    box-shadow: 0 18px 40px rgba(23, 47, 73, 0.1);
+    transform: translateY(-3px);
+}
+
+.profil-ogloszenie-zdjecie {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #eaecf0;
+}
+
+.profil-ogloszenie-zdjecie:empty {
+    position: relative;
+}
+
+.profil-ogloszenie-zdjecie:empty::after {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #98a2b3;
+    content: "Brak zdjęcia";
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profil-ogloszenie-zdjecie img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.profil-ogloszenie:hover .profil-ogloszenie-zdjecie img {
+    transform: scale(1.025);
+}
+
+.profil-ogloszenie-tresc {
+    padding: 21px;
+}
+
+.profil-ogloszenie-tresc h3 {
+    margin: 0;
+    min-height: 48px;
+    color: #172f49;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.profil-ogloszenie-tresc p {
+    margin: 10px 0 14px;
+    color: #667085;
+    font-size: 13px;
+}
+
+.profil-ogloszenie-tresc strong {
+    display: block;
+    margin-bottom: 17px;
+    color: #172f49;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.profil-ogloszenie-tresc a {
+    width: 100%;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #f3f4f6;
+    color: #173a59;
+    font-size: 13px;
+    font-weight: 700;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.profil-ogloszenie-tresc a:hover {
+    background: #173a59;
+    color: #ffffff;
+}
+
+.profil-agencji-empty {
+    padding: 55px 25px;
+    border: 1px dashed #d0d5dd;
+    border-radius: 16px;
+    background: #f9fafb;
+    text-align: center;
+}
+
+.profil-agencji-empty h3 {
+    margin: 0 0 8px;
+    color: #344054;
+    font-size: 19px;
+}
+
+.profil-agencji-empty p {
+    max-width: 520px;
+    margin: 0 auto;
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media (max-width: 950px) {
+    .profil-agencji-grid-glowny {
+        grid-template-columns: 1fr;
+    }
+
+    .profil-agencji-ogloszenia-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .profil-agencji-kontener {
+        width: min(100%, calc(100% - 28px));
+    }
+
+    .profil-agencji-hero {
+        padding: 50px 14px;
+    }
+
+    .profil-agencji-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .profil-agencji-logo-wrap {
+        justify-content: flex-start;
+    }
+
+    .profil-agencji-logo {
+        width: 125px;
+        height: 125px;
+        border-radius: 19px;
+    }
+
+    .profil-agencji-logo span {
+        font-size: 34px;
+    }
+
+    .profil-agencji-hero h1 {
+        font-size: clamp(31px, 10vw, 43px);
+    }
+
+    .profil-agencji-sekcja,
+    .profil-agencji-ogloszenia {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .profil-agencji-karta {
+        padding: 24px;
+    }
+
+    .profil-agencji-uslugi {
+        grid-template-columns: 1fr;
+    }
+
+    .profil-agencji-ogloszenia-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profil-agencji-naglowek-sekcji {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .profil-agencji-kontakt {
+        flex-direction: column;
+    }
+
+    .profil-agencji-kontakt a {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .profil-agencji-logo {
+        width: 105px;
+        height: 105px;
+    }
+
+    .profil-agencji-karta {
+        padding: 21px;
+        border-radius: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+    .naglowek .nawigacja {
+        width: 100%;
+        height: 68px;
+        min-height: 68px;
+        padding: 9px 12px;
+
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .naglowek .hamburger {
+        position: static !important;
+
+        grid-column: 1;
+        grid-row: 1;
+
+        justify-self: start;
+        align-self: center;
+
+        margin: 0;
+    }
+
+    .naglowek .logo {
+        position: static !important;
+
+        grid-column: 2;
+        grid-row: 1;
+
+        justify-self: center;
+        align-self: center;
+
+        width: 140px;
+        max-width: 140px;
+
+        margin: 0 !important;
+
+        transform: none !important;
+    }
+
+    .naglowek .logo img {
+        width: 140px;
+        max-width: 140px;
+        height: auto;
+    }
+
+    .naglowek .nav-auth {
+        position: static;
+
+        grid-column: 3;
+        grid-row: 1;
+
+        justify-self: end;
+
+        margin: 0;
+    }
+
+    .naglowek .nav-auth-avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .naglowek .nawigacja ul {
+        top: 100%;
+    }
+}
+
+@media (max-width: 390px) {
+    .naglowek .nawigacja {
+        padding-right: 8px;
+        padding-left: 8px;
+        gap: 5px;
+    }
+
+    .naglowek .logo,
+    .naglowek .logo img {
+        width: 120px;
+        max-width: 120px;
+    }
+
+    .naglowek .nav-auth-avatar {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+.profil-agencji-kontakt-status {
+    min-height: 44px;
+    padding: 10px 16px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profil-agencji-kontakt-status::before {
+    width: 8px;
+    height: 8px;
+
+    flex: 0 0 8px;
+
+    border-radius: 50%;
+
+    background: #f97316;
+
+    content: "";
+}
+
+.profil-agencji-dostep {
+    border-color: #d8e3ec;
+
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(49, 93, 127, 0.08),
+            transparent 42%
+        ),
+        #ffffff;
+}
+
+.profil-agencji-dostep p {
+    margin: 15px 0 21px;
+
+    color: #667085;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.profil-agencji-przycisk-drugi {
+    width: 100%;
+
+    background: #173a59;
+
+    box-shadow:
+        0 10px 24px
+        rgba(23, 58, 89, 0.16);
+}
+
+.profil-agencji-przycisk-drugi:hover {
+    background: #102840;
+
+    box-shadow:
+        0 14px 30px
+        rgba(23, 58, 89, 0.22);
+}
+
+@media (max-width: 480px) {
+    .profil-agencji-kontakt-status {
+        width: 100%;
+
+        justify-content: flex-start;
+    }
+}
+
+
+.profil-agencji-zablokowane {
+    position: relative;
+    isolation: isolate;
+}
+
+.profil-agencji-kontakt-dane {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    filter: blur(5px);
+
+    opacity: 0.72;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.profil-agencji-kontakt-dane a {
+    min-height: 44px;
+    padding: 10px 16px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.profil-agencji-blokada {
+    position: absolute;
+    inset: 0;
+
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+}
+
+.profil-agencji-blokada-kontakt {
+    justify-content: flex-start;
+}
+
+.profil-agencji-odblokuj {
+    min-height: 44px;
+    padding: 11px 18px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+    border-radius: 9px;
+
+    background: #f97316;
+    color: #ffffff;
+
+    box-shadow:
+        0 10px 24px
+        rgba(249, 115, 22, 0.24);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    text-decoration: none;
+
+    pointer-events: auto;
+
+    transition:
+        background 160ms ease,
+        transform 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.profil-agencji-odblokuj:hover {
+    background: #ea580c;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 13px 28px
+        rgba(249, 115, 22, 0.3);
+}
+
+.profil-agencji-oferta-zablokowana {
+    position: relative;
+
+    margin-top: 24px;
+
+    min-height: 150px;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    isolation: isolate;
+}
+
+.profil-agencji-oferta-zablokowana .profil-agencji-uslugi {
+    margin-top: 0;
+
+    filter: blur(5px);
+
+    opacity: 0.67;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.profil-agencji-blokada-oferta {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.1),
+            rgba(255, 255, 255, 0.42)
+        );
+}
+
+@media (max-width: 480px) {
+    .profil-agencji-kontakt {
+        position: relative;
+    }
+
+    .profil-agencji-kontakt-dane {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .profil-agencji-kontakt-dane a {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .profil-agencji-blokada-kontakt {
+        justify-content: center;
+    }
+
+    .profil-agencji-odblokuj {
+        width: min(100%, 240px);
+    }
+}
+
+
+.profil-agencji-ogloszenia-zablokowane {
+    position: relative;
+
+    min-height: 280px;
+
+    overflow: hidden;
+
+    border-radius: 16px;
+
+    isolation: isolate;
+}
+
+.profil-agencji-ogloszenia-zablokowane
+.profil-agencji-ogloszenia-grid {
+    filter: blur(6px);
+
+    opacity: 0.72;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.profil-agencji-blokada-ogloszenia {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.12),
+            rgba(255, 255, 255, 0.46)
+        );
+}
+
+.profil-ogloszenie-zdjecie-placeholder {
+    position: relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            #dbe4ec,
+            #eef2f6
+        );
+}
+
+.profil-ogloszenie-zdjecie-placeholder::after {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: #7d8b99;
+
+    content: "Zdjęcie nieruchomości";
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.profil-ogloszenie-fake-link {
+    width: 100%;
+    min-height: 44px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: #f3f4f6;
+    color: #173a59;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+@media (max-width: 720px) {
+    .profil-agencji-ogloszenia-zablokowane {
+        min-height: 430px;
+    }
+}
+
+
+.profil-agencji-kontakt-pole {
+    min-height: 44px;
+    padding: 10px 16px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profil-agencji-ogloszenia {
+    display: block !important;
+}
+
+.profil-agencji-ogloszenia-zablokowane {
+    display: block !important;
+}
+
+@media (max-width: 480px) {
+    .profil-agencji-kontakt-pole {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+
+.profil-agencji-zablokowane.odblokowany
+.profil-agencji-kontakt-dane {
+    filter: none;
+
+    opacity: 1;
+
+    pointer-events: auto;
+    user-select: auto;
+}
+
+.profil-agencji-oferta-zablokowana.odblokowany
+.profil-agencji-uslugi {
+    filter: none;
+
+    opacity: 1;
+
+    pointer-events: auto;
+    user-select: auto;
+}
+
+.profil-agencji-ogloszenia-zablokowane.odblokowany
+.profil-agencji-ogloszenia-grid {
+    filter: none;
+
+    opacity: 1;
+
+    pointer-events: auto;
+    user-select: auto;
+}
+
+.profil-agencji-zablokowane.odblokowany
+.profil-agencji-blokada,
+.profil-agencji-oferta-zablokowana.odblokowany
+.profil-agencji-blokada,
+.profil-agencji-ogloszenia-zablokowane.odblokowany
+.profil-agencji-blokada {
+    display: none;
+}
+
+.profil-agencji-kontakt-dane
+.profil-agencji-kontakt-pole {
+    text-decoration: none;
+}
+
+.profil-agencji-ma-dostep
+.profil-agencji-kontakt-dane
+.profil-agencji-kontakt-pole {
+    cursor: pointer;
+}
+
+.profil-agencji-empty-inline {
+    grid-column: 1 / -1;
+}

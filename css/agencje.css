@@ -1,0 +1,831 @@
+[hidden] {
+    display: none !important;
+}
+
+.agencje-kontener {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.agencje-hero {
+    padding: 82px 20px 70px;
+
+    background:
+        radial-gradient(
+            circle at 90% 5%,
+            rgba(249, 115, 22, 0.14),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #102840,
+            #173a59
+        );
+
+    color: #ffffff;
+}
+
+.agencje-etykieta,
+.agencje-nadtytul {
+    color: #f97316;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.agencje-hero h1 {
+    max-width: 760px;
+
+    margin: 10px 0 18px;
+
+    color: #ffffff;
+
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.08;
+
+    letter-spacing: -0.045em;
+}
+
+.agencje-hero h1 strong {
+    color: #fb923c;
+}
+
+.agencje-hero > .agencje-kontener > p {
+    max-width: 700px;
+
+    color: #d0d5dd;
+
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.agencje-filtry {
+    margin-top: 34px;
+    padding: 18px;
+
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        auto;
+
+    align-items: end;
+    gap: 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.agencje-filtr {
+    min-width: 0;
+}
+
+.agencje-filtr label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.agencje-filtr input {
+    width: 100%;
+    min-height: 50px;
+
+    padding: 0 15px;
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #172f49;
+
+    outline: none;
+}
+
+.agencje-filtr input:focus {
+    border-color: #f97316;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(249, 115, 22, 0.15);
+}
+
+.agencje-szukaj-przycisk {
+    min-height: 50px;
+
+    padding: 0 24px;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: #f97316;
+    color: #ffffff;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.agencje-szukaj-przycisk:hover {
+    background: #ea580c;
+}
+
+.agencje-match {
+    margin-top: 16px;
+    padding: 22px;
+
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.agencje-match-naglowek {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+
+    margin-bottom: 18px;
+}
+
+.agencje-match-etykieta {
+    display: inline-block;
+
+    margin-bottom: 5px;
+
+    color: #fb923c;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.agencje-match-naglowek h2 {
+    margin: 0 0 5px;
+
+    color: #ffffff;
+
+    font-size: 20px;
+}
+
+.agencje-match-naglowek p {
+    margin: 0;
+
+    color: #cbd5e1;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.agencje-match-licznik {
+    min-width: 90px;
+
+    padding: 10px 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    text-align: right;
+}
+
+.agencje-match-licznik strong {
+    display: block;
+
+    color: #ffffff;
+
+    font-size: 17px;
+}
+
+.agencje-match-licznik span {
+    color: #aebdca;
+
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.agencje-match-komunikat {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+
+    border: 1px solid rgba(251, 146, 60, 0.35);
+    border-radius: 9px;
+
+    background: rgba(249, 115, 22, 0.13);
+    color: #ffedd5;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.agencje-match-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.agencje-match-ladowanie {
+    grid-column: 1 / -1;
+
+    padding: 18px;
+
+    color: #cbd5e1;
+
+    font-size: 12px;
+    text-align: center;
+}
+
+.agencje-match-opcja {
+    position: relative;
+
+    min-height: 54px;
+
+    padding: 10px 42px 10px 11px;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+
+    color: #e5edf4;
+    background: rgba(255, 255, 255, 0.06);
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        border-color 150ms ease,
+        background 150ms ease,
+        transform 150ms ease;
+}
+
+.agencje-match-opcja:hover {
+    border-color: rgba(251, 146, 60, 0.55);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.agencje-match-opcja.wybrana {
+    border-color: #fb923c;
+    background: rgba(249, 115, 22, 0.16);
+
+    transform: translateY(-1px);
+}
+
+.agencje-match-kod {
+    display: grid;
+    place-items: center;
+
+    min-width: 32px;
+    height: 27px;
+
+    padding: 0 6px;
+
+    border-radius: 7px;
+
+    color: #ffffff;
+    background: #315d7f;
+
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.agencje-match-opcja.wybrana .agencje-match-kod {
+    background: #f97316;
+}
+
+.agencje-match-nazwa {
+    min-width: 0;
+
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.agencje-match-priorytet {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+
+    width: 24px;
+    height: 24px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    color: #ffffff;
+    background: #f97316;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    transform: translateY(-50%);
+}
+
+.agencje-match-stopka {
+    margin-top: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.agencje-match-stopka > span {
+    color: #aebdca;
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.agencje-match-stopka button {
+    padding: 7px 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+
+    color: #ffffff;
+    background: transparent;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.agencje-match-stopka button:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.agencje-lista-sekcja {
+    min-height: 500px;
+
+    padding: 65px 20px 90px;
+
+    background: #f3f4f6;
+}
+
+.agencje-lista-naglowek {
+    margin-bottom: 28px;
+
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.agencje-lista-naglowek h2 {
+    margin: 6px 0 0;
+
+    color: #172f49;
+
+    font-size: clamp(
+        27px,
+        4vw,
+        38px
+    );
+}
+
+.agencje-lista-naglowek p {
+    color: #667085;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.agencje-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            3,
+            minmax(0, 1fr)
+        );
+
+    gap: 22px;
+}
+
+.agencje-karta {
+    min-width: 0;
+
+    padding: 24px;
+
+    display: flex;
+    flex-direction: column;
+
+    border: 1px solid #e4e7ec;
+    border-radius: 17px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 10px 30px
+        rgba(23, 47, 73, 0.06);
+
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        border-color 180ms ease;
+}
+
+.agencje-karta:hover {
+    transform: translateY(-3px);
+
+    border-color: #d0d5dd;
+
+    box-shadow:
+        0 18px 40px
+        rgba(23, 47, 73, 0.1);
+}
+
+.agencje-karta-gora {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.agencje-karta-logo {
+    width: 68px;
+    height: 68px;
+
+    flex: 0 0 68px;
+
+    display: grid;
+    place-items: center;
+
+    overflow: hidden;
+
+    border: 1px solid #eaecf0;
+    border-radius: 14px;
+
+    background: #ffffff;
+}
+
+.agencje-karta-logo img {
+    width: 100%;
+    height: 100%;
+
+    padding: 5px;
+
+    object-fit: contain;
+}
+
+.agencje-karta-logo span {
+    color: #173a59;
+
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.agencje-karta-dane {
+    min-width: 0;
+}
+
+.agencje-karta-dane h3 {
+    margin: 0;
+
+    color: #172f49;
+
+    font-size: 17px;
+    line-height: 1.35;
+}
+
+.agencje-karta-lokalizacja {
+    margin-top: 5px;
+
+    overflow: hidden;
+
+    color: #667085;
+
+    font-size: 12px;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.agencje-karta-match {
+    margin-top: 18px;
+    padding: 14px;
+
+    border: 1px solid #dce7ef;
+    border-radius: 11px;
+
+    background: #f8fbfd;
+}
+
+.agencje-karta-match-gora {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.agencje-karta-match-gora strong {
+    color: #173a59;
+
+    font-size: 25px;
+    line-height: 1;
+    letter-spacing: -0.6px;
+}
+
+.agencje-karta-match-gora span {
+    color: #667085;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.agencje-karta-match-pasek {
+    height: 6px;
+
+    margin-top: 10px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background: #e7edf2;
+}
+
+.agencje-karta-match-pasek span {
+    display: block;
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: #397fb4;
+}
+
+.agencje-karta-match.bardzo-wysoki
+.agencje-karta-match-pasek span {
+    background: #067647;
+}
+
+.agencje-karta-match.sredni
+.agencje-karta-match-pasek span {
+    background: #f97316;
+}
+
+.agencje-karta-match.niski
+.agencje-karta-match-pasek span {
+    background: #98a2b3;
+}
+
+.agencje-karta-match small {
+    display: block;
+
+    margin-top: 8px;
+
+    color: #98a2b3;
+
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.agencje-karta-opis {
+    margin: 20px 0;
+
+    color: #475467;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.agencje-karta-uslugi {
+    margin-bottom: 22px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.agencje-karta-uslugi span {
+    padding: 6px 9px;
+
+    border-radius: 999px;
+
+    background: #f2f4f7;
+    color: #475467;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.agencje-karta-dol {
+    margin-top: auto;
+    padding-top: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    border-top: 1px solid #eaecf0;
+}
+
+.agencje-karta-dol > span {
+    color: #98a2b3;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.agencje-karta-dol a {
+    min-height: 40px;
+
+    padding: 9px 14px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: #f97316;
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.agencje-karta-dol a:hover {
+    background: #ea580c;
+}
+
+.agencje-loader {
+    padding: 70px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+
+    color: #667085;
+
+    font-size: 13px;
+}
+
+.agencje-loader-kolo {
+    width: 36px;
+    height: 36px;
+
+    border: 4px solid #e4e7ec;
+    border-top-color: #f97316;
+    border-radius: 50%;
+
+    animation:
+        agencjeLoader
+        0.8s
+        linear
+        infinite;
+}
+
+@keyframes agencjeLoader {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.agencje-pusto,
+.agencje-blad {
+    padding: 55px 25px;
+
+    border: 1px dashed #d0d5dd;
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    text-align: center;
+}
+
+.agencje-pusto h3 {
+    margin: 0 0 8px;
+
+    color: #344054;
+}
+
+.agencje-pusto p,
+.agencje-blad {
+    color: #667085;
+
+    font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+    .agencje-grid {
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+    }
+
+    .agencje-match-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .agencje-kontener {
+        width:
+            min(
+                100%,
+                calc(100% - 28px)
+            );
+    }
+
+    .agencje-hero {
+        padding:
+            55px
+            14px
+            50px;
+    }
+
+    .agencje-filtry {
+        grid-template-columns: 1fr;
+    }
+
+    .agencje-szukaj-przycisk {
+        width: 100%;
+    }
+
+    .agencje-match-naglowek {
+        flex-direction: column;
+    }
+
+    .agencje-match-licznik {
+        width: 100%;
+
+        text-align: left;
+    }
+
+    .agencje-match-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .agencje-match-stopka {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .agencje-lista-sekcja {
+        padding:
+            48px
+            14px
+            70px;
+    }
+
+    .agencje-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .agencje-lista-naglowek {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 420px) {
+    .agencje-hero h1 {
+        font-size: 34px;
+    }
+
+    .agencje-match {
+        padding: 17px;
+    }
+
+    .agencje-karta {
+        padding: 19px;
+    }
+
+    .agencje-karta-dol {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .agencje-karta-dol a {
+        width: 100%;
+    }
+}

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Profil agencji | LeadChecker</title>
+
+    <meta
+        name="description"
+        content="Poznaj agencję nieruchomości współpracującą z LeadChecker."
+    >
+
+    <meta
+        name="robots"
+        content="index, follow, max-image-preview:large"
+    >
+
+    <link
+        rel="icon"
+        href="../assets/seo/favicon.ico"
+        sizes="any"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/profil-agencji.css"
+    >
+</head>
+
+<body>
+
+<header class="naglowek">
+    <nav class="nawigacja" aria-label="Główna nawigacja">
+          <button class="hamburger" type="button" aria-label="Otwórz menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <a href="../index.html" class="logo" aria-label="LeadChecker, strona główna">
+            <img src="../assets/logo.webp" alt="LeadChecker">
+          </a>
+
+          <ul class="menu-glowne">
+            <li class="menu-rozwijane">
+              <button
+                class="menu-rozwijane-przycisk"
+                type="button"
+                aria-expanded="false"
+              >
+                <span>Dla klienta</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </button>
+
+              <ul class="menu-podmenu">
+                <li>
+                  <a href="../wycena.html">
+                    <strong>Wyceń nieruchomość</strong>
+                    <span>Sprawdź orientacyjny przedział wartości.</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="../agencje.html">
+                    <strong>Znajdź agencję</strong>
+                    <span>Przeglądaj biura dostępne w Twojej miejscowości.</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="../index.html#jak-dziala">
+                    <strong>Jak działa LeadChecker</strong>
+                    <span>Zobacz prostą ścieżkę od wyceny do kontaktu.</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <li class="menu-rozwijane">
+              <button
+                class="menu-rozwijane-przycisk"
+                type="button"
+                aria-expanded="false"
+              >
+                <span>Dla agencji</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </button>
+
+              <ul class="menu-podmenu">
+                <li>
+                  <a href="../agenci.html">
+                    <strong>Współpraca z LeadChecker</strong>
+                    <span>Sprawdź, jak działają leady i panel agencji.</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="../agencja/rejestracja.html">
+                    <strong>Dołącz jako agencja</strong>
+                    <span>Załóż konto i skonfiguruj profil biura.</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="../panel/index.html">
+                    <strong>Panel agencji</strong>
+                    <span>Przejdź do leadów, profilu i portfela.</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <li>
+              <a class="menu-link-prosty" href="../index.html#opinie">Opinie</a>
+            </li>
+          </ul>
+
+          <div class="nav-auth" data-nav-auth>
+            <div class="nav-auth-gosc" data-nav-auth-gosc>
+              <a
+                class="nav-auth-logowanie"
+                href="../agencja/logowanie.html"
+              >
+                Zaloguj się
+              </a>
+
+              <a
+                class="nav-auth-rejestracja"
+                href="../agencja/rejestracja.html"
+              >
+                Załóż konto
+              </a>
+            </div>
+
+            <div
+              class="nav-auth-konto"
+              data-nav-auth-konto
+              hidden
+            >
+              <button
+                class="nav-auth-avatar"
+                type="button"
+                data-nav-auth-avatar
+                aria-label="Menu użytkownika"
+                aria-expanded="false"
+              >
+                <img
+                  data-nav-auth-avatar-zdjecie
+                  alt="Logo agencji"
+                  hidden
+                >
+
+                <span data-nav-auth-avatar-inicjaly>LC</span>
+              </button>
+
+              <div class="nav-auth-menu">
+                <div class="nav-auth-info">
+                  <strong data-nav-auth-nazwa>Agencja</strong>
+                  <span data-nav-auth-email></span>
+                </div>
+
+                <a href="../panel/index.html">Panel agencji</a>
+                <a href="../panel/profil.html">Ustawienia użytkownika</a>
+
+                <button
+                  type="button"
+                  data-nav-auth-wyloguj
+                >
+                  Wyloguj się
+                </button>
+              </div>
+            </div>
+          </div>
+        </nav>
+</header>
+
+<main>
+
+    <section
+        class="profil-agencji-ladowanie"
+        data-profil-ladowanie
+    >
+        <div class="profil-agencji-loader"></div>
+
+        <p>
+            Ładowanie profilu agencji...
+        </p>
+    </section>
+
+    <section
+        class="profil-agencji-blad"
+        data-profil-blad
+        hidden
+    >
+        <div class="profil-agencji-kontener">
+
+            <h1>
+                Nie znaleziono agencji
+            </h1>
+
+            <p>
+                Ten profil nie istnieje lub nie jest obecnie publiczny.
+            </p>
+
+            <a
+                href="../index.html"
+                class="profil-agencji-przycisk"
+            >
+                Wróć na stronę główną
+            </a>
+
+        </div>
+    </section>
+
+    <div
+        data-profil-tresc
+        hidden
+    >
+
+        <section class="profil-agencji-hero">
+
+            <div class="profil-agencji-kontener">
+
+                <div class="profil-agencji-hero-grid">
+
+                    <div class="profil-agencji-logo-wrap">
+
+                        <div class="profil-agencji-logo">
+
+                            <img
+                                data-agencja-logo
+                                alt=""
+                                hidden
+                            >
+
+                            <span
+                                data-agencja-inicjaly
+                            >
+                                LC
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="profil-agencji-hero-tresc">
+
+                        <span class="profil-agencji-etykieta">
+                            Partner LeadChecker
+                        </span>
+
+                        <h1 data-agencja-nazwa>
+                            Agencja nieruchomości
+                        </h1>
+
+                        <div
+                            class="profil-agencji-lokalizacje"
+                            data-agencja-lokalizacje
+                        ></div>
+
+                        <div class="profil-agencji-kontakt profil-agencji-zablokowane">
+
+                            <div class="profil-agencji-kontakt-dane">
+                                <span class="profil-agencji-kontakt-pole">
+                                    +48 500 000 000
+                                </span>
+
+                                <span class="profil-agencji-kontakt-pole">
+                                    kontakt@agencja.pl
+                                </span>
+                            </div>
+
+                            <div class="profil-agencji-blokada profil-agencji-blokada-kontakt">
+                                <a
+                                    href="../wycena.html"
+                                    class="profil-agencji-odblokuj"
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    Sprawdź dopasowanie
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="profil-agencji-sekcja">
+
+            <div class="profil-agencji-kontener">
+
+                <div class="profil-agencji-grid-glowny">
+
+                    <div>
+
+                        <article class="profil-agencji-karta">
+
+                            <span class="profil-agencji-nadtytul">
+                                O agencji
+                            </span>
+
+                            <h2>
+                                Poznaj biuro
+                            </h2>
+
+                            <p
+                                class="profil-agencji-opis"
+                                data-agencja-opis
+                            ></p>
+
+                        </article>
+
+                        <article class="profil-agencji-karta">
+
+                            <span class="profil-agencji-nadtytul">
+                                Oferta
+                            </span>
+
+                            <h2>
+                                Zakres wsparcia
+                            </h2>
+
+                            <div class="profil-agencji-oferta-zablokowana">
+
+                                <div class="profil-agencji-uslugi">
+                                    <div class="profil-agencji-usluga">
+                                        Profesjonalna obsługa sprzedaży
+                                    </div>
+
+                                    <div class="profil-agencji-usluga">
+                                        Marketing nieruchomości
+                                    </div>
+
+                                    <div class="profil-agencji-usluga">
+                                        Wsparcie transakcji
+                                    </div>
+
+                                    <div class="profil-agencji-usluga">
+                                        Doradztwo dla właściciela
+                                    </div>
+                                </div>
+
+                                <div class="profil-agencji-blokada profil-agencji-blokada-oferta">
+                                    <a
+                                        href="../wycena.html"
+                                        class="profil-agencji-odblokuj"
+                                        target="_blank"
+                                        rel="noopener"
+                                    >
+                                        Sprawdź dopasowanie
+                                    </a>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <aside>
+
+                        <article class="profil-agencji-karta">
+
+                            <span class="profil-agencji-nadtytul">
+                                Obszar działania
+                            </span>
+
+                            <h2>
+                                Obsługiwane miejscowości
+                            </h2>
+
+                            <div
+                                class="profil-agencji-miasta"
+                                data-agencja-miasta
+                            ></div>
+
+                        </article>
+
+                        <article class="profil-agencji-karta profil-agencji-cta">
+
+                            <h2>
+                                Chcesz sprzedać nieruchomość?
+                            </h2>
+
+                            <p>
+                                Sprawdź wartość nieruchomości i zobacz,
+                                jakie opcje sprzedaży możesz rozważyć.
+                            </p>
+
+                            <a
+                                href="../wycena.html"
+                                class="profil-agencji-przycisk"
+                            >
+                                Rozpocznij wycenę
+                            </a>
+
+                        </article>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="profil-agencji-ogloszenia">
+
+            <div class="profil-agencji-kontener">
+
+                <div class="profil-agencji-naglowek-sekcji">
+
+                    <div>
+
+                        <span class="profil-agencji-nadtytul">
+                            Nieruchomości
+                        </span>
+
+                        <h2>
+                            Aktywne ogłoszenia
+                        </h2>
+
+                    </div>
+
+                    <p>Oferty dostępne po zgłoszeniu</p>
+
+                </div>
+
+                <div class="profil-agencji-ogloszenia-zablokowane">
+
+                    <div class="profil-agencji-ogloszenia-grid">
+
+                        <article class="profil-ogloszenie">
+                            <div class="profil-ogloszenie-zdjecie profil-ogloszenie-zdjecie-placeholder"></div>
+                            <div class="profil-ogloszenie-tresc">
+                                <h3>Mieszkanie na sprzedaż</h3>
+                                <p>Kielce • 62 m²</p>
+                                <strong>649 000 zł</strong>
+                                <span class="profil-ogloszenie-fake-link">
+                                    Zobacz ofertę
+                                </span>
+                            </div>
+                        </article>
+
+                        <article class="profil-ogloszenie">
+                            <div class="profil-ogloszenie-zdjecie profil-ogloszenie-zdjecie-placeholder"></div>
+                            <div class="profil-ogloszenie-tresc">
+                                <h3>Dom z ogrodem</h3>
+                                <p>Okolice miasta • 148 m²</p>
+                                <strong>1 090 000 zł</strong>
+                                <span class="profil-ogloszenie-fake-link">
+                                    Zobacz ofertę
+                                </span>
+                            </div>
+                        </article>
+
+                        <article class="profil-ogloszenie">
+                            <div class="profil-ogloszenie-zdjecie profil-ogloszenie-zdjecie-placeholder"></div>
+                            <div class="profil-ogloszenie-tresc">
+                                <h3>Nowoczesne mieszkanie</h3>
+                                <p>Centrum • 74 m²</p>
+                                <strong>789 000 zł</strong>
+                                <span class="profil-ogloszenie-fake-link">
+                                    Zobacz ofertę
+                                </span>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <div class="profil-agencji-blokada profil-agencji-blokada-ogloszenia">
+                        <a
+                            href="../wycena.html"
+                            class="profil-agencji-odblokuj"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            Sprawdź dopasowanie
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+></script>
+
+<script src="../js/supabase-config.js"></script>
+<script src="../js/script.js"></script>
+<script src="../js/nawigacja-auth.js"></script>
+<script src="../js/profil-agencji.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="robots"
+        content="noindex, nofollow"
+    >
+
+    <title>Ustaw nowe hasło | LeadChecker</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/reset-hasla.css"
+    >
+</head>
+
+<body>
+
+    <main class="reset-strona">
+
+        <section class="reset-karta">
+
+            <a
+                class="reset-logo"
+                href="../index.html"
+            >
+                <span class="reset-logo-lead">
+                    Lead
+                </span>
+
+                <span class="reset-logo-checker">
+                    Checker
+                </span>
+            </a>
+
+            <div class="reset-naglowek">
+
+                <span class="reset-etykieta">
+                    Bezpieczeństwo konta
+                </span>
+
+                <h1>
+                    Ustaw nowe hasło
+                </h1>
+
+                <p>
+                    Wprowadź nowe hasło do swojego konta agencji.
+                </p>
+
+            </div>
+
+            <form
+                id="nowe-haslo-formularz"
+                class="reset-formularz"
+                novalidate
+                hidden
+            >
+
+                <label for="nowe-haslo">
+                    Nowe hasło
+                </label>
+
+                <input
+                    id="nowe-haslo"
+                    type="password"
+                    autocomplete="new-password"
+                    placeholder="Minimum 8 znaków"
+                    required
+                >
+
+                <label for="nowe-haslo-powtorz">
+                    Powtórz hasło
+                </label>
+
+                <input
+                    id="nowe-haslo-powtorz"
+                    type="password"
+                    autocomplete="new-password"
+                    placeholder="Powtórz nowe hasło"
+                    required
+                >
+
+                <div
+                    id="nowe-haslo-komunikat"
+                    class="reset-komunikat"
+                    hidden
+                ></div>
+
+                <button
+                    id="nowe-haslo-przycisk"
+                    type="submit"
+                >
+                    Zapisz nowe hasło
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+    ></script>
+
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/nowe-haslo.js"></script>
+
+</body>
+</html>

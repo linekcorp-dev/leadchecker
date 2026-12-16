@@ -539,6 +539,8 @@ const przyciskPubliczny = document.getElementById(
 
         nip.value = agencja.nip || "";
         telefon.value = agencja.telefon || "";
+
+        window.telefonPL.podepnij(telefon);
         opis.value = agencja.opis || "";
 
         if (agencja.url_logo) {
@@ -922,14 +924,23 @@ const przyciskPubliczny = document.getElementById(
 
             komunikat.hidden = true;
 
-            if (telefon.value.trim().length < 9) {
+            const telefonSformatowany =
+                window.telefonPL.formatuj(
+                    telefon.value
+                );
+
+            if (!telefonSformatowany) {
                 pokazKomunikat(
-                    "Podaj poprawny numer telefonu.",
+                    `Podaj poprawny polski numer telefonu (9 cyfr), np. ${window.telefonPL.PRZYKLAD}`,
                     "blad"
                 );
 
+                telefon.focus();
+
                 return;
             }
+
+            telefon.value = telefonSformatowany;
 
             if (opis.value.trim().length < 20) {
                 pokazKomunikat(

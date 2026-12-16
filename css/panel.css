@@ -3534,3 +3534,281 @@ button:focus-visible,
     outline: 2px solid currentColor;
     outline-offset: 3px;
 }
+
+/* =========================================================
+   Pulpit biura – pierwsze kroki i szybkie akcje (biuro_flow)
+   Paleta: #0F172A (tekst), #2563EB (akcja), #10B981 (sukces)
+   ========================================================= */
+
+.pulpit-komunikat {
+    margin-bottom: 20px;
+    padding: 14px 18px;
+
+    border: 1px solid #fecdca;
+    border-radius: 10px;
+
+    color: #b42318;
+    background: #fef3f2;
+
+    font-size: 14px;
+}
+
+.pulpit-baner-saldo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 25px;
+    padding: 20px 24px;
+
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+
+    background: #eff6ff;
+}
+
+.pulpit-baner-saldo strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #0f172a;
+
+    font-size: 16px;
+}
+
+.pulpit-baner-saldo p {
+    margin: 0;
+
+    color: #475569;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pulpit-przycisk {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    padding: 11px 18px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pulpit-przycisk-glowny {
+    color: #ffffff;
+    background: #2563eb;
+}
+
+.pulpit-przycisk-glowny:hover {
+    background: #1d4ed8;
+}
+
+.pulpit-start {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 17px;
+
+    margin-bottom: 25px;
+}
+
+.pulpit-karta {
+    padding: 25px;
+
+    border: 1px solid #e5e9ee;
+    border-radius: 12px;
+
+    background: #ffffff;
+}
+
+.pulpit-karta-naglowek {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 18px;
+}
+
+.pulpit-karta-naglowek > div > span {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #98a2b3;
+
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.pulpit-karta-naglowek h2 {
+    margin: 0;
+
+    color: #0f172a;
+
+    font-size: 20px;
+}
+
+.pulpit-procent {
+    color: #2563eb;
+
+    font-size: 28px;
+    line-height: 1;
+}
+
+.pulpit-pasek {
+    height: 8px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background: #e2e8f0;
+}
+
+.pulpit-pasek-wypelnienie {
+    width: 0;
+    height: 100%;
+
+    border-radius: 999px;
+
+    background: #10b981;
+
+    transition: width 0.4s ease;
+}
+
+.pulpit-karta-opis {
+    margin: 14px 0 16px;
+
+    color: #667085;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pulpit-kroki {
+    display: grid;
+    gap: 8px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.pulpit-krok {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #edf0f3;
+    border-radius: 8px;
+
+    color: #0f172a;
+
+    font-size: 14px;
+}
+
+.pulpit-krok-znacznik {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 22px;
+    height: 22px;
+
+    border: 2px solid #cbd5e1;
+    border-radius: 50%;
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.pulpit-krok.gotowy {
+    color: #667085;
+}
+
+.pulpit-krok.gotowy .pulpit-krok-znacznik {
+    border-color: #10b981;
+    background: #10b981;
+}
+
+.pulpit-krok a {
+    margin-left: auto;
+
+    color: #2563eb;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pulpit-akcje {
+    display: grid;
+    gap: 10px;
+}
+
+.pulpit-akcja {
+    display: block;
+
+    padding: 14px 16px;
+
+    border: 1px solid #e5e9ee;
+    border-radius: 10px;
+
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.pulpit-akcja:hover {
+    border-color: #2563eb;
+    background: #f8fbff;
+}
+
+.pulpit-akcja[hidden] {
+    display: none;
+}
+
+.pulpit-akcja strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #0f172a;
+
+    font-size: 14px;
+}
+
+.pulpit-akcja span {
+    color: #667085;
+
+    font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+    .pulpit-start {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .pulpit-baner-saldo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.pulpit-komunikat[hidden],
+.pulpit-baner-saldo[hidden] {
+    display: none;
+}

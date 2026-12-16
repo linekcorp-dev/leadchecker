@@ -561,4 +561,4 @@ function nazwaStatusu(status) {
             "Nie udało się wczytać wszystkich danych pulpitu. Odśwież stronę lub spróbuj ponownie za chwilę."
         );
     }
-});
+});

@@ -106,6 +106,14 @@ test("porównanie nazw ignoruje wielkość liter, polskie znaki i prefiks 'wojew
   assert.strictEqual(r.matchLevel, "district");
 });
 
+test("nieznane województwo: miasto dopasowane po samej nazwie", function () {
+  const r = silnik.estimate(input({ voivodeship: "", district: "" }), ROWS);
+  assert.strictEqual(r.matchLevel, "city");
+
+  const kraj = silnik.estimate(input({ voivodeship: "", city: "", district: "" }), ROWS);
+  assert.strictEqual(kraj.matchLevel, "country");
+});
+
 test("rynek pierwotny bez danych dzielnicowych bierze stawkę miejską pierwotną", function () {
   const r = silnik.estimate(input({ marketType: "pierwotny", condition: "deweloperski" }), ROWS);
   assert.strictEqual(r.matchLevel, "city");

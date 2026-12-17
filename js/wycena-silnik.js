@@ -139,9 +139,10 @@
     const district = normalize(input.district);
     const otherMarket = input.marketType === "pierwotny" ? "wtorny" : "pierwotny";
 
+    // Gdy województwo jest nieznane, miasto dopasowujemy po samej nazwie.
     const levels = [
-      { level: "district", ok: Boolean(voiv && city && district) },
-      { level: "city", ok: Boolean(voiv && city) },
+      { level: "district", ok: Boolean(city && district) },
+      { level: "city", ok: Boolean(city) },
       { level: "voivodeship", ok: Boolean(voiv) },
       { level: "country", ok: true }
     ];
@@ -160,7 +161,8 @@
           if (!(Number(row.median_price_per_m2) > 0)) return false;
           if (!hasEnoughSamples(row)) return false;
           if (level === "country") return true;
-          if (normalizeVoivodeship(row.voivodeship) !== voiv) return false;
+          if (normalizeVoivodeship(row.voivodeship) === COUNTRY_KEY) return false;
+          if (voiv && normalizeVoivodeship(row.voivodeship) !== voiv) return false;
           if (level === "voivodeship") return true;
           if (normalize(row.city) !== city) return false;
           if (level === "city") return true;

@@ -194,8 +194,9 @@ begin
     <<szukaj>>
     foreach v_r in array v_rynki loop
         foreach v_p in array v_poziomy loop
-            continue when v_p = 'district' and (v_woj = '' or v_miasto is null or v_dzielnica is null);
-            continue when v_p = 'city' and (v_woj = '' or v_miasto is null);
+            -- Gdy województwo jest nieznane, miasto dopasowujemy po samej nazwie.
+            continue when v_p = 'district' and (v_miasto is null or v_dzielnica is null);
+            continue when v_p = 'city' and v_miasto is null;
             continue when v_p = 'voivodeship' and v_woj = '';
 
             select b.*
@@ -209,10 +210,10 @@ begin
                     when 'country' then public.wycena_normalizuj_woj(b.voivodeship) = 'polska'
                     when 'voivodeship' then public.wycena_normalizuj_woj(b.voivodeship) = v_woj
                          and b.city is null
-                    when 'city' then public.wycena_normalizuj_woj(b.voivodeship) = v_woj
+                    when 'city' then (v_woj = '' or public.wycena_normalizuj_woj(b.voivodeship) = v_woj)
                          and public.katalog_normalizuj(b.city) = v_miasto
                          and b.district is null
-                    else public.wycena_normalizuj_woj(b.voivodeship) = v_woj
+                    else (v_woj = '' or public.wycena_normalizuj_woj(b.voivodeship) = v_woj)
                          and public.katalog_normalizuj(b.city) = v_miasto
                          and public.katalog_normalizuj(b.district) = v_dzielnica
                   end

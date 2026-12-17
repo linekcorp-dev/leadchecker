@@ -50,7 +50,41 @@
     individualEstimate: false,
     progressStage: 1,
     metaLeadTracked: false,
-    profileAccess: null
+    profileAccess: null,
+    // LC-16: wynik silnika wyceny z Supabase (RPC oblicz_wycene)
+    valuation: null,
+    voivodeship: "",
+    voivodeshipCity: "",
+    cityList: [],
+    districtCity: ""
+  };
+
+  // LC-16: mapowanie typu i mnożniki zapasowe (gdy RPC jest niedostępne)
+  const ESTIMATOR_TYPES = {
+    apartment: "mieszkanie",
+    house: "dom",
+    plot: "dzialka"
+  };
+
+  const LEGACY_CONDITION_MULTIPLIERS = {
+    do_remontu: 0.82,
+    do_odswiezenia: 0.94,
+    dobry: 1,
+    wysoki_standard: 1.12,
+    deweloperski: 0.96
+  };
+
+  const MATCH_LEVEL_LABELS = {
+    district: "dzielnica",
+    city: "miasto",
+    voivodeship: "województwo",
+    country: "średnia krajowa"
+  };
+
+  const CONFIDENCE_LABELS = {
+    high: "wysoka",
+    medium: "średnia",
+    low: "niska"
   };
 
   const qs = (selector, scope = document) => {
@@ -588,7 +622,7 @@
   function standardMultiplier() {
     const input = qs("#standard");
     const value = input
-      ? Number(input.value)
+      ? LEGACY_CONDITION_MULTIPLIERS[input.value]
       : 1;
 
     return Number.isFinite(value) && value > 0
@@ -624,13 +658,10 @@
     );
   }
 
+  // Zapasowe liczenie z cennika Google Sheets. Gdy cennik nie jest
+  // pobrany, mapy stawek są puste i wynik wraca jako "individual".
+  // Funkcja zawsze waliduje pola formularza.
   function calculate(city) {
-    if (!state.ratesReady) {
-      throw new Error(
-        "Cennik nie został jeszcze pobrany. Odśwież stronę i spróbuj ponownie."
-      );
-    }
-
     validateYear();
 
     if (state.type === "apartment") {
@@ -1934,7 +1965,10 @@
       state.localityPlaceId = "";
       state.formattedAddress = "";
       state.cityDatabaseSelected = true;
+      state.voivodeship = city.voivodeship || "";
+      state.voivodeshipCity = city.name;
       updatePlaceIdInput();
+      refreshDistricts(city.name);
 
       const searchInput =
         qs("#addressSearch");
@@ -2049,6 +2083,8 @@
     try {
       cities =
         await loadCityDatabase();
+
+      state.cityList = cities;
 
       setCityStatus(
         "Wpisz co najmniej 2 litery i wybierz miejscowość z listy.",
@@ -2558,6 +2594,7 @@ if (!response.ok) {
     state.rateSource = "";
     state.individualEstimate = false;
     state.lead = null;
+    state.valuation = null;
 
     setVisible(
       qs("#result"),
@@ -2689,6 +2726,244 @@ if (!response.ok) {
     showType("apartment");
   }
 
+  // ---------------------------------------------------------------
+  // LC-16: silnik wyceny w Supabase
+  // ---------------------------------------------------------------
+
+  function supabaseClient() {
+    return window.klientSupabase &&
+      typeof window.klientSupabase.rpc === "function"
+      ? window.klientSupabase
+      : null;
+  }
+
+  function voivodeshipFor(city) {
+    const key = normalizeSearchText(city);
+
+    if (
+      state.voivodeship &&
+      normalizeSearchText(state.voivodeshipCity) === key
+    ) {
+      return state.voivodeship;
+    }
+
+    const found = state.cityList.find(item => {
+      return item.normalizedName === key;
+    });
+
+    return found ? found.voivodeship : "";
+  }
+
+  async function refreshDistricts(city) {
+    const field = qs("#districtField");
+    const select = qs("#district");
+    const client = supabaseClient();
+
+    if (!field || !select) {
+      return;
+    }
+
+    const key = normalizeSearchText(city);
+
+    if (key === state.districtCity) {
+      return;
+    }
+
+    state.districtCity = key;
+    select.length = 1;
+    select.value = "";
+    field.hidden = true;
+
+    if (!client || key.length < 2) {
+      return;
+    }
+
+    try {
+      const { data, error } = await client.rpc(
+        "pobierz_dzielnice_wyceny",
+        { p_miasto: city }
+      );
+
+      if (error) {
+        throw error;
+      }
+
+      if (state.districtCity !== key) {
+        return;
+      }
+
+      (Array.isArray(data) ? data : []).forEach(row => {
+        const name = row && row.district
+          ? String(row.district)
+          : "";
+
+        if (!name) {
+          return;
+        }
+
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
+      });
+
+      field.hidden = select.length <= 1;
+    } catch (error) {
+      console.error("Nie udało się pobrać dzielnic:", error);
+    }
+  }
+
+  function estimatorArea() {
+    if (state.type === "apartment") return Number(valueOf("area"));
+    if (state.type === "house") return Number(valueOf("houseArea"));
+    return Number(valueOf("plotArea"));
+  }
+
+  function estimatorInput(city) {
+    const rooms = state.type === "apartment"
+      ? valueOf("rooms")
+      : state.type === "house"
+        ? valueOf("houseRooms")
+        : "";
+
+    return {
+      voivodeship: voivodeshipFor(city),
+      city: city,
+      district: state.type === "plot" ? "" : valueOf("district"),
+      propertyType: ESTIMATOR_TYPES[state.type],
+      marketType: state.type === "plot"
+        ? "wtorny"
+        : (valueOf("marketType") || "wtorny"),
+      areaM2: estimatorArea(),
+      rooms: rooms === "" ? null : Number(rooms),
+      condition: state.type === "plot"
+        ? "dobry"
+        : (valueOf("standard") || "dobry"),
+      extras: state.type === "plot"
+        ? []
+        : checkedValues(".extra:checked")
+    };
+  }
+
+  async function fetchValuation(input) {
+    const client = supabaseClient();
+
+    if (!client) {
+      return null;
+    }
+
+    try {
+      const { data, error } = await client.rpc(
+        "oblicz_wycene",
+        { p_dane: input }
+      );
+
+      if (error) {
+        throw error;
+      }
+
+      return data && data.found ? data : null;
+    } catch (error) {
+      console.error("Silnik wyceny niedostępny, używam cennika zapasowego:", error);
+      return null;
+    }
+  }
+
+  async function linkValuationToLead(email) {
+    const client = supabaseClient();
+
+    if (!client || !state.valuation || !state.valuation.valuationId) {
+      return;
+    }
+
+    try {
+      const { error } = await client.rpc(
+        "powiaz_wycene_z_leadem",
+        {
+          p_id_wyceny: state.valuation.valuationId,
+          p_email: email
+        }
+      );
+
+      if (error) {
+        throw error;
+      }
+    } catch (error) {
+      console.error("Nie udało się powiązać wyceny z leadem:", error);
+    }
+  }
+
+  function formatPln(value) {
+    return Math.round(Number(value) || 0).toLocaleString("pl-PL") + " zł";
+  }
+
+  function valuationCard() {
+    const valuation = state.valuation;
+
+    const card = document.createElement("div");
+    card.className = "wynik-wyceny";
+
+    const label = document.createElement("p");
+    label.className = "wynik-wyceny-etykieta";
+    label.textContent = "Orientacyjna wartość Twojej nieruchomości";
+
+    const range = document.createElement("p");
+    range.className = "wynik-wyceny-przedzial";
+
+    const details = document.createElement("ul");
+    details.className = "wynik-wyceny-szczegoly";
+
+    function addDetail(name, value) {
+      const item = document.createElement("li");
+      const strong = document.createElement("strong");
+      strong.textContent = value;
+      item.append(name + ": ", strong);
+      details.appendChild(item);
+    }
+
+    if (valuation) {
+      range.textContent =
+        formatPln(valuation.priceMin) +
+        " – " +
+        formatPln(valuation.priceMax);
+
+      addDetail(
+        "Szacowana cena za m²",
+        "ok. " + formatPln(valuation.pricePerM2)
+      );
+
+      addDetail(
+        "Dokładność",
+        (CONFIDENCE_LABELS[valuation.confidence] || valuation.confidence) +
+        " (dane: " +
+        (MATCH_LEVEL_LABELS[valuation.matchLevel] || valuation.matchLevel) +
+        ")"
+      );
+    } else {
+      range.textContent =
+        formatPln(state.min) + " – " + formatPln(state.max);
+
+      addDetail("Dokładność", "orientacyjna (cennik ogólny)");
+    }
+
+    const hook = document.createElement("p");
+    hook.className = "wynik-wyceny-haczyk";
+    hook.textContent =
+      "Chcesz sprzedać bliżej górnej granicy (" +
+      formatPln(valuation ? valuation.priceMax : state.max) +
+      ")? Dobre biuro w Twojej okolicy pomoże to osiągnąć.";
+
+    const legal = document.createElement("p");
+    legal.className = "wynik-wyceny-nota";
+    legal.textContent =
+      "To wycena orientacyjna, wyliczona automatycznie na podstawie średnich cen ofertowych w okolicy. " +
+      "Nie jest operatem szacunkowym w rozumieniu ustawy o gospodarce nieruchomościami.";
+
+    card.append(label, range, details, hook, legal);
+
+    return card;
+  }
+
   function initCalculator() {
     const form =
       qs("#calculatorForm");
@@ -2719,10 +2994,23 @@ if (!response.ok) {
 
     form.noValidate = true;
 
+    const cityInput = qs("#city");
+
+    if (cityInput) {
+      cityInput.addEventListener("change", () => {
+        refreshDistricts(cityInput.value.trim());
+      });
+    }
+
     form.addEventListener(
       "submit",
-      event => {
+      async event => {
         event.preventDefault();
+
+        const submitButton = qs(
+          'button[type="submit"]',
+          form
+        );
 
         try {
           const city =
@@ -2733,8 +3021,33 @@ if (!response.ok) {
           const reason =
             reasonValue();
 
+          // Walidacja pól + zapasowy wynik z cennika Google Sheets
           const estimate =
             calculate(city);
+
+          if (submitButton) {
+            loading(submitButton, true, "Liczę wycenę");
+          }
+
+          // LC-16: właściwa wycena z silnika w Supabase
+          state.valuation =
+            await fetchValuation(
+              estimatorInput(city)
+            );
+
+          if (state.valuation) {
+            estimate.individual = false;
+            estimate.value = state.valuation.priceMid;
+            estimate.rate = state.valuation.basePricePerM2;
+            estimate.source =
+              "Silnik LC-16: " +
+              (state.valuation.benchmark &&
+               state.valuation.benchmark.sourceName
+                ? state.valuation.benchmark.sourceName
+                : "baza stawek") +
+              ", poziom: " +
+              state.valuation.matchLevel;
+          }
 
           state.individualEstimate =
             Boolean(
@@ -2765,16 +3078,20 @@ if (!response.ok) {
           state.min =
             state.individualEstimate
               ? 0
-              : Math.round(
-                  state.value * 0.9
-                );
+              : state.valuation
+                ? state.valuation.priceMin
+                : Math.round(
+                    state.value * 0.9
+                  );
 
           state.max =
             state.individualEstimate
               ? 0
-              : Math.round(
-                  state.value * 1.1
-                );
+              : state.valuation
+                ? state.valuation.priceMax
+                : Math.round(
+                    state.value * 1.1
+                  );
 
           state.cityRate =
             state.individualEstimate
@@ -2825,6 +3142,11 @@ if (!response.ok) {
           window.alert(
             error.message ||
             "Sprawdź wprowadzone dane."
+          );
+        } finally {
+          loading(
+            submitButton,
+            false
           );
         }
       }
@@ -2888,6 +3210,27 @@ if (!response.ok) {
                   state.individualEstimate
                     ? "Tak"
                     : "Nie",
+                // LC-16: dane silnika wyceny (Apps Script może je pominąć)
+                valuationId:
+                  state.valuation
+                    ? state.valuation.valuationId
+                    : "",
+                valuationLevel:
+                  state.valuation
+                    ? state.valuation.matchLevel
+                    : "",
+                valuationConfidence:
+                  state.valuation
+                    ? state.valuation.confidence
+                    : "",
+                marketType:
+                  state.type === "plot"
+                    ? "brak"
+                    : valueOf("marketType"),
+                district:
+                  state.type === "plot"
+                    ? "brak"
+                    : (valueOf("district") || "brak"),
                 reason: reasonValue(),
                 consentEstimate:
                   contact.consentEstimate,
@@ -3057,7 +3400,20 @@ if (!response.ok) {
             : "Skontaktujemy się z Tobą w sprawie dalszych szczegółów.";
 
     price.append(
-        tytul,
+        tytul
+    );
+
+    // LC-16: karta z wyceną orientacyjną po potwierdzeniu kontaktu
+    if (
+        !state.individualEstimate &&
+        state.max > 0
+    ) {
+        price.appendChild(
+            valuationCard()
+        );
+    }
+
+    price.append(
         tekst,
         kontakt
     );
@@ -3293,6 +3649,9 @@ if (!response.ok) {
             }
 
             trackMetaLead();
+            await linkValuationToLead(
+              state.lead.email
+            );
             showResult();
             return;
           }

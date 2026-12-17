@@ -1043,14 +1043,36 @@
 
                 <div class="pole-formularza">
                   <label for="standard">
-                    Standard
+                    Stan techniczny
                   </label>
 
-                  <select id="standard" name="Standard">
-                    <option value="0.9">Do remontu</option>
-                    <option value="1" selected>Średni</option>
-                    <option value="1.1">Wysoki</option>
-                    <option value="1.2">Premium</option>
+                  <select id="standard" name="Stan techniczny">
+                    <option value="do_remontu">Do remontu</option>
+                    <option value="do_odswiezenia">Do odświeżenia</option>
+                    <option value="dobry" selected>Dobry (do zamieszkania)</option>
+                    <option value="wysoki_standard">Wysoki standard / po generalnym remoncie</option>
+                    <option value="deweloperski">Stan deweloperski</option>
+                  </select>
+                </div>
+
+                <div class="pole-formularza">
+                  <label for="marketType">
+                    Rynek
+                  </label>
+
+                  <select id="marketType" name="Rynek">
+                    <option value="wtorny" selected>Wtórny (używane)</option>
+                    <option value="pierwotny">Pierwotny (od dewelopera)</option>
+                  </select>
+                </div>
+
+                <div class="pole-formularza" id="districtField" hidden>
+                  <label for="district">
+                    Dzielnica (opcjonalnie)
+                  </label>
+
+                  <select id="district" name="Dzielnica">
+                    <option value="">Nie wiem / inna</option>
                   </select>
                 </div>
 

@@ -268,8 +268,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 );
 
                 if (kategoria && kategoria.opisKlienta) {
-                    przycisk.title =
-                        `Sprzedający: „${kategoria.opisKlienta}”`;
+                    przycisk.title = kategoria.opisKlienta;
                 }
             });
 

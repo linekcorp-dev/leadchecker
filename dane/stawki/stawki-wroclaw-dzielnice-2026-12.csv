@@ -1,0 +1,43 @@
+# Dzielnice Wrocławia, mieszkania, rynek wtórny: stawka miasta × (średnia dzielnicy / średnia miasta) wg Tabelaofert 12.2026
+voivodeship;city;district;property_type;market_type;median_price_per_m2;sample_size;source_name;source_url;source_date
+dolnośląskie;Wrocław;Biskupin-Sępolno-Dąbie-Bartoszowice;mieszkanie;wtorny;14662;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Borek;mieszkanie;wtorny;13685;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Brochów;mieszkanie;wtorny;11005;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Gaj;mieszkanie;wtorny;13662;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Gajowice;mieszkanie;wtorny;14109;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Gądów-Popowice Południowe;mieszkanie;wtorny;13833;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Grabiszyn-Grabiszynek;mieszkanie;wtorny;12008;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Huby;mieszkanie;wtorny;12502;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Jagodno;mieszkanie;wtorny;11381;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Karłowice-Różanka;mieszkanie;wtorny;14101;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Klecina;mieszkanie;wtorny;14239;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Kleczków;mieszkanie;wtorny;15629;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Kowale;mieszkanie;wtorny;13288;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Krzyki-Partynice;mieszkanie;wtorny;13383;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Księże;mieszkanie;wtorny;12011;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Kuźniki;mieszkanie;wtorny;10252;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Leśnica;mieszkanie;wtorny;10976;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Lipa Piotrowska;mieszkanie;wtorny;10872;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Maślice;mieszkanie;wtorny;11812;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Muchobór Mały;mieszkanie;wtorny;12262;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Muchobór Wielki;mieszkanie;wtorny;12752;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Nadodrze;mieszkanie;wtorny;17833;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Nowy Dwór;mieszkanie;wtorny;12937;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Ołbin;mieszkanie;wtorny;12939;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Ołtaszyn;mieszkanie;wtorny;11582;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Oporów;mieszkanie;wtorny;13099;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Osobowice-Rędzin;mieszkanie;wtorny;14653;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Pilczyce-Kozanów-Popowice Północne;mieszkanie;wtorny;13067;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Plac Grunwaldzki;mieszkanie;wtorny;12411;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Polanowice-Poświętne-Ligota;mieszkanie;wtorny;11422;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Powstańców Śląskich;mieszkanie;wtorny;17536;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Przedmieście Oławskie;mieszkanie;wtorny;14190;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Psie Pole-Zawidawie;mieszkanie;wtorny;11650;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Sołtysowice;mieszkanie;wtorny;12400;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Stare Miasto;mieszkanie;wtorny;15963;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Swojczyce-Strachocin-Wojnów;mieszkanie;wtorny;16202;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Szczepin;mieszkanie;wtorny;19813;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Tarnogaj;mieszkanie;wtorny;12983;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Widawa;mieszkanie;wtorny;14114;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Wojszyce;mieszkanie;wtorny;13399;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01
+dolnośląskie;Wrocław;Żerniki;mieszkanie;wtorny;12413;;seed_wroclaw_dzielnice_tabelaofert_2026_12;https://tabelaofert.pl/ceny-mieszkan/wroclaw;2026-12-01

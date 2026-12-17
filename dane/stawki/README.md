@@ -11,6 +11,17 @@
 | `seed_pochodna_domiporta_2026_12` | Średnia krajowa = średnia województw ważona liczbą ofert. |
 | `seed_opole_dzielnice_tabelaofert_2026_12` | Dzielnice Opola: stawka miejska Opola × (średnia dzielnicy / średnia miasta) wg Tabelaofert (oferty + baza NBP), grudzień 2026. Brak danych dla Chabrów i Nowej Wsi Królewskiej – tam estymator używa stawki miasta (±9%). |
 
+### Rynek pierwotny i dzielnice Wrocławia (`stawki-nbp-pierwotny-2026q3.csv`, `stawki-wroclaw-dzielnice-2026-12.csv`)
+
+| `source_name` | Co to jest |
+|---|---|
+| `nbp_barn_2026q3_ofertowe` | NBP, Baza cen nieruchomości mieszkaniowych BaRN ([ceny_mieszkan.xlsx](https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx)), rynek pierwotny, średnie ceny **ofertowe** III kw. 2026 dla 16 miast wojewódzkich i Gdyni. Ofertowe, bo stawki wtórne w bazie też są ofertowe – po zmieszaniu z transakcyjnymi nowe mieszkania wychodziły np. we Wrocławiu taniej niż używane. |
+| `pochodna_nbp_2026q3_domiporta` | NBP nie publikuje średnich wojewódzkich. Województwo = stawka wtórna województwa × (NBP pierwotny / NBP wtórny dla stolicy, ceny ofertowe); kraj = średnia województw ważona liczbą ofert. Brak woj. kujawsko-pomorskiego (brak stawki wtórnej). |
+| `seed_wroclaw_dzielnice_tabelaofert_2026_12` | 41 dzielnic Wrocławia (rynek wtórny): stawka miasta × (średnia dzielnicy / średnia miasta) wg Tabelaofert, grudzień 2026. |
+
+Na rynku pierwotnym estymator liczy dzielnicę proporcjonalnie: `miasto_pierwotny × (dzielnica_wtórny / miasto_wtórny)`.
+Dla domów i lokali bez stawek pierwotnych używa stawki wtórnej × 1,10 z przedziałem szerszym o 3 pp. Działki nie mają podziału na rynek.
+
 ## Aktualizacja
 
 Raporty NBP wychodzą raz na kwartał. Najprościej przepisać tabelę z raportu do CSV

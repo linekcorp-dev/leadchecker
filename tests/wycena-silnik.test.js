@@ -60,7 +60,6 @@ test("mnożniki stanu technicznego", function () {
   assert.strictEqual(silnik.conditionMultiplier("dobry", "wtorny"), 1.0);
   assert.strictEqual(silnik.conditionMultiplier("wysoki_standard", "wtorny"), 1.12);
   assert.strictEqual(silnik.conditionMultiplier("deweloperski", "wtorny"), 0.96);
-  assert.strictEqual(silnik.conditionMultiplier("deweloperski", "pierwotny"), 1.0);
   assert.strictEqual(silnik.conditionMultiplier("nieznany", "wtorny"), 1.0);
 });
 
@@ -114,12 +113,37 @@ test("nieznane województwo: miasto dopasowane po samej nazwie", function () {
   assert.strictEqual(kraj.matchLevel, "country");
 });
 
-test("rynek pierwotny bez danych dzielnicowych bierze stawkę miejską pierwotną", function () {
+test("rynek pierwotny: brak stawki dzielnicowej → miasto_pierwotny × (dzielnica_wtórny / miasto_wtórny)", function () {
   const r = silnik.estimate(input({ marketType: "pierwotny", condition: "deweloperski" }), ROWS);
-  assert.strictEqual(r.matchLevel, "city");
-  assert.strictEqual(r.benchmark.marketType, "pierwotny");
+  assert.strictEqual(r.matchLevel, "district");
+  assert.strictEqual(r.baseDerived, true);
   assert.strictEqual(r.marketFallback, false);
-  assert.strictEqual(r.priceMid, 11600 * 50);
+  assert.strictEqual(r.benchmark.marketType, "pierwotny");
+  assert.strictEqual(r.basePricePerM2, 12180); // 11 600 × 10 500 / 10 000
+  assert.strictEqual(r.priceMid, 609000);
+  assert.strictEqual(r.confidence, "medium");
+  assert.strictEqual(r.priceMin, 570000);
+  assert.strictEqual(r.priceMax, 645000);
+});
+
+test("mnożniki stanu dla rynku pierwotnego (baza = stan deweloperski)", function () {
+  assert.strictEqual(silnik.conditionMultiplier("deweloperski", "pierwotny"), 1.0);
+  assert.strictEqual(silnik.conditionMultiplier("dobry", "pierwotny"), 1.1);
+  assert.strictEqual(silnik.conditionMultiplier("wysoki_standard", "pierwotny"), 1.16);
+});
+
+test("dom na rynku pierwotnym bez stawek pierwotnych → stawka wtórna × 1,10 i szerszy przedział", function () {
+  const r = silnik.estimate(input({ propertyType: "dom", marketType: "pierwotny", areaM2: 140, condition: "deweloperski" }), ROWS);
+  assert.strictEqual(r.marketFallback, true);
+  assert.strictEqual(r.basePricePerM2, 6600); // 6 000 × 1,10
+  assert.strictEqual(r.priceMid, 924000);
+  assert.strictEqual(r.spread, 0.25); // 18% kraj + 4% dom + 3% zmiana rynku
+});
+
+test("działka ignoruje podział na rynek", function () {
+  const wt = silnik.estimate(input({ propertyType: "dzialka", areaM2: 1000 }), ROWS);
+  const pi = silnik.estimate(input({ propertyType: "dzialka", marketType: "pierwotny", areaM2: 1000 }), ROWS);
+  assert.deepStrictEqual([pi.priceMin, pi.priceMax, pi.marketFallback], [wt.priceMin, wt.priceMax, false]);
 });
 
 test("brak danych dla rynku → drugi rynek i niższa pewność", function () {
@@ -128,6 +152,8 @@ test("brak danych dla rynku → drugi rynek i niższa pewność", function () {
   assert.strictEqual(r.matchLevel, "district");
   assert.strictEqual(r.marketFallback, true);
   assert.strictEqual(r.confidence, "medium");
+  assert.strictEqual(r.basePricePerM2, 11550); // 10 500 × 1,10
+  assert.strictEqual(r.spread, 0.09); // 6% + 3% za zmianę rynku
 });
 
 test("dom ma szerszy przedział i nie dostaje pewności 'high'", function () {
@@ -153,6 +179,49 @@ test("walidacja wejścia", function () {
   assert.throws(function () { silnik.estimate(input({ propertyType: "zamek" }), ROWS); });
   assert.throws(function () { silnik.estimate(input({ marketType: "czarny" }), ROWS); });
   assert.throws(function () { silnik.estimate(input({ areaM2: 0 }), ROWS); });
+});
+
+// --- Testy na stawkach z bazy (dane/stawki/*.csv) ---------------------------
+
+const path = require("path");
+const fs = require("fs");
+const { parseCsv } = require("../scripts/refresh-prices/adapters/csv-json-file");
+const { buildRows } = require("../scripts/refresh-prices/index");
+
+const SEED = ["stawki-startowe-2026-12.csv", "stawki-nbp-pierwotny-2026q3.csv", "stawki-wroclaw-dzielnice-2026-12.csv"]
+  .reduce(function (all, file) {
+    const text = fs.readFileSync(path.join(__dirname, "..", "dane", "stawki", file), "utf8");
+    return all.concat(buildRows(parseCsv(text), "csv").rows);
+  }, []);
+
+function wynik(label, r) {
+  console.log("       " + label + ": " + r.priceMin.toLocaleString("pl-PL") + " – " + r.priceMax.toLocaleString("pl-PL") +
+    " zł, ok. " + r.pricePerM2.toLocaleString("pl-PL") + " zł/m² (" + r.matchLevel + ", " + r.confidence + ")");
+}
+
+test("Opole Centrum (Śródmieście): nowe mieszkanie 50 m², stan deweloperski", function () {
+  const r = silnik.estimate(input({ district: "Śródmieście", marketType: "pierwotny", condition: "deweloperski" }), SEED);
+  // 12 033 (NBP, pierwotny Opole) × 9 005 / 10 505 (wtórny Śródmieście / Opole) = 10 315 zł/m²
+  assert.strictEqual(r.matchLevel, "district");
+  assert.strictEqual(r.baseDerived, true);
+  assert.strictEqual(r.basePricePerM2, 10315);
+  assert.strictEqual(r.priceMin, 485000);
+  assert.strictEqual(r.priceMax, 545000);
+  wynik("Opole Śródmieście, pierwotny, 50 m², deweloperski", r);
+});
+
+test("Wrocław Stare Miasto: rynek wtórny i pierwotny, 50 m², 2 pokoje", function () {
+  const loc = { voivodeship: "dolnośląskie", city: "Wrocław", district: "Stare Miasto" };
+  const wt = silnik.estimate(input(Object.assign({ condition: "dobry" }, loc)), SEED);
+  const pi = silnik.estimate(input(Object.assign({ marketType: "pierwotny", condition: "deweloperski" }, loc)), SEED);
+
+  assert.strictEqual(wt.matchLevel, "district");
+  assert.strictEqual(wt.basePricePerM2, 15963);
+  assert.strictEqual(pi.matchLevel, "district");
+  assert.strictEqual(pi.baseDerived, true);
+  assert.ok(pi.priceMid > wt.priceMid);
+  wynik("Wrocław Stare Miasto, wtórny, 50 m², dobry", wt);
+  wynik("Wrocław Stare Miasto, pierwotny, 50 m², deweloperski", pi);
 });
 
 let failed = 0;

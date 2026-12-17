@@ -1,0 +1,97 @@
+-- LC-16: stawki rynku pierwotnego (NBP) i dzielnic Wrocławia.
+-- Wygenerowane z dane/stawki/stawki-nbp-pierwotny-2026q3.csv i dane/stawki/stawki-wroclaw-dzielnice-2026-12.csv.
+--  * nbp_barn_2026q3_ofertowe – NBP, Baza cen nieruchomości mieszkaniowych BaRN, średnie ceny OFERTOWE
+--    rynku pierwotnego, III kw. 2026, 16 miast wojewódzkich + Gdynia (ofertowe, bo stawki rynku wtórnego
+--    w bazie też są ofertowe; przy transakcyjnych nowe mieszkania wychodziły np. we Wrocławiu taniej niż używane);
+--  * pochodna_nbp_2026q3_domiporta – NBP nie publikuje średnich wojewódzkich: stawka wtórna województwa
+--    × (NBP pierwotny / NBP wtórny dla stolicy województwa); kraj = średnia ważona liczbą ofert.
+--    Brak woj. kujawsko-pomorskiego (brak stawki wtórnej województwa);
+--  * seed_wroclaw_dzielnice_tabelaofert_2026_12 – stawka Wrocławia × (średnia dzielnicy / średnia miasta)
+--    wg Tabelaofert, grudzień 2026.
+
+insert into public.market_price_benchmarks (
+    voivodeship, city, district, property_type, market_type,
+    median_price_per_m2, sample_size, source_name, source_url, source_date
+)
+values
+    ('podlaskie', 'Białystok', null, 'mieszkanie', 'pierwotny', 12110, null, 'nbp_barn_2026q3_ofertowe', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('kujawsko-pomorskie', 'Bydgoszcz', null, 'mieszkanie', 'pierwotny', 11826, null, 'nbp_barn_2026q3_ofertowe', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('pomorskie', 'Gdańsk', null, 'mieszkanie', 'pierwotny', 17323, null, 'nbp_barn_2026q3_ofertowe', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('pomorskie', 'Gdynia', null, 'mieszkanie', 'pierwotny', 14235, null, 'nbp_barn_2026q3_ofertowe', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('śląskie', 'Katowice', null, 'mieszkanie', 'pierwotny', 12643, null, 'nbp_barn_2026q3_ofertowe', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('świętokrzyskie', 'Kielce', null, 'mieszkanie', 'pierwotny', 10649, null, 'nbp_barn_2026q3_ofertowe', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('małopolskie', 'Kraków', null, 'mieszkanie', 'pierwotny', 17141, null, 'nbp_barn_2026q3_ofertowe', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('lubelskie', 'Lublin', null, 'mieszkanie', 'pierwotny', 12168, null, 'nbp_barn_2026q3_ofertowe', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('łódzkie', 'Łódź', null, 'mieszkanie', 'pierwotny', 11715, null, 'nbp_barn_2026q3_ofertowe', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('warmińsko-mazurskie', 'Olsztyn', null, 'mieszkanie', 'pierwotny', 10810, null, 'nbp_barn_2026q3_ofertowe', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('opolskie', 'Opole', null, 'mieszkanie', 'pierwotny', 12033, null, 'nbp_barn_2026q3_ofertowe', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('wielkopolskie', 'Poznań', null, 'mieszkanie', 'pierwotny', 14103, null, 'nbp_barn_2026q3_ofertowe', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('podkarpackie', 'Rzeszów', null, 'mieszkanie', 'pierwotny', 11361, null, 'nbp_barn_2026q3_ofertowe', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('zachodniopomorskie', 'Szczecin', null, 'mieszkanie', 'pierwotny', 13691, null, 'nbp_barn_2026q3_ofertowe', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('mazowieckie', 'Warszawa', null, 'mieszkanie', 'pierwotny', 18839, null, 'nbp_barn_2026q3_ofertowe', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('dolnośląskie', 'Wrocław', null, 'mieszkanie', 'pierwotny', 16198, null, 'nbp_barn_2026q3_ofertowe', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('lubuskie', 'Zielona Góra', null, 'mieszkanie', 'pierwotny', 9772, null, 'nbp_barn_2026q3_ofertowe', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('podlaskie', null, null, 'mieszkanie', 'pierwotny', 11121, null, 'pochodna_nbp_2026q3_domiporta', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('pomorskie', null, null, 'mieszkanie', 'pierwotny', 13821, null, 'pochodna_nbp_2026q3_domiporta', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('śląskie', null, null, 'mieszkanie', 'pierwotny', 11656, null, 'pochodna_nbp_2026q3_domiporta', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('świętokrzyskie', null, null, 'mieszkanie', 'pierwotny', 12011, null, 'pochodna_nbp_2026q3_domiporta', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('małopolskie', null, null, 'mieszkanie', 'pierwotny', 16620, null, 'pochodna_nbp_2026q3_domiporta', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('lubelskie', null, null, 'mieszkanie', 'pierwotny', 11535, null, 'pochodna_nbp_2026q3_domiporta', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('łódzkie', null, null, 'mieszkanie', 'pierwotny', 10536, null, 'pochodna_nbp_2026q3_domiporta', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('warmińsko-mazurskie', null, null, 'mieszkanie', 'pierwotny', 8346, null, 'pochodna_nbp_2026q3_domiporta', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('opolskie', null, null, 'mieszkanie', 'pierwotny', 9655, null, 'pochodna_nbp_2026q3_domiporta', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('wielkopolskie', null, null, 'mieszkanie', 'pierwotny', 10650, null, 'pochodna_nbp_2026q3_domiporta', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('podkarpackie', null, null, 'mieszkanie', 'pierwotny', 9383, null, 'pochodna_nbp_2026q3_domiporta', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('zachodniopomorskie', null, null, 'mieszkanie', 'pierwotny', 16007, null, 'pochodna_nbp_2026q3_domiporta', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('mazowieckie', null, null, 'mieszkanie', 'pierwotny', 16258, null, 'pochodna_nbp_2026q3_domiporta', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('dolnośląskie', null, null, 'mieszkanie', 'pierwotny', 12740, null, 'pochodna_nbp_2026q3_domiporta', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('lubuskie', null, null, 'mieszkanie', 'pierwotny', 8296, null, 'pochodna_nbp_2026q3_domiporta', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('polska', null, null, 'mieszkanie', 'pierwotny', 13317, null, 'pochodna_nbp_2026q3_domiporta', 'https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx', '2026-08-31'),
+    ('dolnośląskie', 'Wrocław', 'Biskupin-Sępolno-Dąbie-Bartoszowice', 'mieszkanie', 'wtorny', 14662, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Borek', 'mieszkanie', 'wtorny', 13685, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Brochów', 'mieszkanie', 'wtorny', 11005, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Gaj', 'mieszkanie', 'wtorny', 13662, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Gajowice', 'mieszkanie', 'wtorny', 14109, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Gądów-Popowice Południowe', 'mieszkanie', 'wtorny', 13833, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Grabiszyn-Grabiszynek', 'mieszkanie', 'wtorny', 12008, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Huby', 'mieszkanie', 'wtorny', 12502, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Jagodno', 'mieszkanie', 'wtorny', 11381, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Karłowice-Różanka', 'mieszkanie', 'wtorny', 14101, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Klecina', 'mieszkanie', 'wtorny', 14239, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Kleczków', 'mieszkanie', 'wtorny', 15629, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Kowale', 'mieszkanie', 'wtorny', 13288, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Krzyki-Partynice', 'mieszkanie', 'wtorny', 13383, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Księże', 'mieszkanie', 'wtorny', 12011, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Kuźniki', 'mieszkanie', 'wtorny', 10252, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Leśnica', 'mieszkanie', 'wtorny', 10976, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Lipa Piotrowska', 'mieszkanie', 'wtorny', 10872, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Maślice', 'mieszkanie', 'wtorny', 11812, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Muchobór Mały', 'mieszkanie', 'wtorny', 12262, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Muchobór Wielki', 'mieszkanie', 'wtorny', 12752, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Nadodrze', 'mieszkanie', 'wtorny', 17833, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Nowy Dwór', 'mieszkanie', 'wtorny', 12937, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Ołbin', 'mieszkanie', 'wtorny', 12939, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Ołtaszyn', 'mieszkanie', 'wtorny', 11582, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Oporów', 'mieszkanie', 'wtorny', 13099, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Osobowice-Rędzin', 'mieszkanie', 'wtorny', 14653, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Pilczyce-Kozanów-Popowice Północne', 'mieszkanie', 'wtorny', 13067, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Plac Grunwaldzki', 'mieszkanie', 'wtorny', 12411, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Polanowice-Poświętne-Ligota', 'mieszkanie', 'wtorny', 11422, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Powstańców Śląskich', 'mieszkanie', 'wtorny', 17536, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Przedmieście Oławskie', 'mieszkanie', 'wtorny', 14190, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Psie Pole-Zawidawie', 'mieszkanie', 'wtorny', 11650, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Sołtysowice', 'mieszkanie', 'wtorny', 12400, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Stare Miasto', 'mieszkanie', 'wtorny', 15963, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Swojczyce-Strachocin-Wojnów', 'mieszkanie', 'wtorny', 16202, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Szczepin', 'mieszkanie', 'wtorny', 19813, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Tarnogaj', 'mieszkanie', 'wtorny', 12983, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Widawa', 'mieszkanie', 'wtorny', 14114, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Wojszyce', 'mieszkanie', 'wtorny', 13399, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01'),
+    ('dolnośląskie', 'Wrocław', 'Żerniki', 'mieszkanie', 'wtorny', 12413, null, 'seed_wroclaw_dzielnice_tabelaofert_2026_12', 'https://tabelaofert.pl/ceny-mieszkan/wroclaw', '2026-12-01')
+on conflict on constraint market_price_benchmarks_klucz do update
+set median_price_per_m2 = excluded.median_price_per_m2,
+    sample_size = excluded.sample_size,
+    source_name = excluded.source_name,
+    source_url = excluded.source_url,
+    source_date = excluded.source_date,
+    updated_at = now();

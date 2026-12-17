@@ -1,0 +1,35 @@
+# Rynek pierwotny, mieszkania: NBP BaRN, ceny ofertowe III kw. 2026 (miasta) i pochodne (województwa, kraj). Szczegóły: dane/stawki/README.md
+voivodeship;city;district;property_type;market_type;median_price_per_m2;sample_size;source_name;source_url;source_date
+podlaskie;Białystok;;mieszkanie;pierwotny;12110;;nbp_barn_2026q3_ofertowe;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+kujawsko-pomorskie;Bydgoszcz;;mieszkanie;pierwotny;11826;;nbp_barn_2026q3_ofertowe;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+pomorskie;Gdańsk;;mieszkanie;pierwotny;17323;;nbp_barn_2026q3_ofertowe;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+pomorskie;Gdynia;;mieszkanie;pierwotny;14235;;nbp_barn_2026q3_ofertowe;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+śląskie;Katowice;;mieszkanie;pierwotny;12643;;nbp_barn_2026q3_ofertowe;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+świętokrzyskie;Kielce;;mieszkanie;pierwotny;10649;;nbp_barn_2026q3_ofertowe;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+małopolskie;Kraków;;mieszkanie;pierwotny;17141;;nbp_barn_2026q3_ofertowe;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+lubelskie;Lublin;;mieszkanie;pierwotny;12168;;nbp_barn_2026q3_ofertowe;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+łódzkie;Łódź;;mieszkanie;pierwotny;11715;;nbp_barn_2026q3_ofertowe;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+warmińsko-mazurskie;Olsztyn;;mieszkanie;pierwotny;10810;;nbp_barn_2026q3_ofertowe;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+opolskie;Opole;;mieszkanie;pierwotny;12033;;nbp_barn_2026q3_ofertowe;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+wielkopolskie;Poznań;;mieszkanie;pierwotny;14103;;nbp_barn_2026q3_ofertowe;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+podkarpackie;Rzeszów;;mieszkanie;pierwotny;11361;;nbp_barn_2026q3_ofertowe;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+zachodniopomorskie;Szczecin;;mieszkanie;pierwotny;13691;;nbp_barn_2026q3_ofertowe;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+mazowieckie;Warszawa;;mieszkanie;pierwotny;18839;;nbp_barn_2026q3_ofertowe;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+dolnośląskie;Wrocław;;mieszkanie;pierwotny;16198;;nbp_barn_2026q3_ofertowe;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+lubuskie;Zielona Góra;;mieszkanie;pierwotny;9772;;nbp_barn_2026q3_ofertowe;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+podlaskie;;;mieszkanie;pierwotny;11121;;pochodna_nbp_2026q3_domiporta;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+pomorskie;;;mieszkanie;pierwotny;13821;;pochodna_nbp_2026q3_domiporta;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+śląskie;;;mieszkanie;pierwotny;11656;;pochodna_nbp_2026q3_domiporta;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+świętokrzyskie;;;mieszkanie;pierwotny;12011;;pochodna_nbp_2026q3_domiporta;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+małopolskie;;;mieszkanie;pierwotny;16620;;pochodna_nbp_2026q3_domiporta;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+lubelskie;;;mieszkanie;pierwotny;11535;;pochodna_nbp_2026q3_domiporta;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+łódzkie;;;mieszkanie;pierwotny;10536;;pochodna_nbp_2026q3_domiporta;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+warmińsko-mazurskie;;;mieszkanie;pierwotny;8346;;pochodna_nbp_2026q3_domiporta;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+opolskie;;;mieszkanie;pierwotny;9655;;pochodna_nbp_2026q3_domiporta;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+wielkopolskie;;;mieszkanie;pierwotny;10650;;pochodna_nbp_2026q3_domiporta;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+podkarpackie;;;mieszkanie;pierwotny;9383;;pochodna_nbp_2026q3_domiporta;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+zachodniopomorskie;;;mieszkanie;pierwotny;16007;;pochodna_nbp_2026q3_domiporta;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+mazowieckie;;;mieszkanie;pierwotny;16258;;pochodna_nbp_2026q3_domiporta;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+dolnośląskie;;;mieszkanie;pierwotny;12740;;pochodna_nbp_2026q3_domiporta;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+lubuskie;;;mieszkanie;pierwotny;8296;;pochodna_nbp_2026q3_domiporta;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31
+polska;;;mieszkanie;pierwotny;13317;;pochodna_nbp_2026q3_domiporta;https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx;2026-08-31

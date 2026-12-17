@@ -25,12 +25,23 @@
   const PROPERTY_TYPES = ["mieszkanie", "dom", "dzialka", "lokal"];
   const MARKET_TYPES = ["pierwotny", "wtorny"];
 
+  // Mnożniki stanu technicznego zależne od rynku. Stawka NBP dla rynku
+  // pierwotnego dotyczy stanu deweloperskiego, więc tam deweloperski = 1,00.
   const CONDITION_MULTIPLIERS = {
-    do_remontu: 0.82,
-    do_odswiezenia: 0.94,
-    dobry: 1.0,
-    wysoki_standard: 1.12
-    // deweloperski: zależny od rynku, patrz conditionMultiplier()
+    wtorny: {
+      do_remontu: 0.82,
+      do_odswiezenia: 0.94,
+      dobry: 1.0,
+      wysoki_standard: 1.12,
+      deweloperski: 0.96
+    },
+    pierwotny: {
+      do_remontu: 0.82,
+      do_odswiezenia: 0.94,
+      dobry: 1.1,
+      wysoki_standard: 1.16,
+      deweloperski: 1.0
+    }
   };
 
   const EXTRA_MULTIPLIERS = {
@@ -58,6 +69,11 @@
     lokal: 0.06
   };
 
+  // Gdy brak stawki dla wskazanego rynku, bierzemy stawkę drugiego rynku
+  // przeliczoną o premię rynku pierwotnego i poszerzamy przedział.
+  const PRIMARY_PREMIUM = 1.1;
+  const MARKET_FALLBACK_SPREAD = 0.03;
+
   const LEVEL_CONFIDENCE = {
     district: "high",
     city: "medium",
@@ -65,6 +81,7 @@
     country: "low"
   };
 
+  const LEVELS = ["district", "city", "voivodeship", "country"];
   const MIN_SAMPLE_SIZE = 5;
   const ROUNDING_STEP = 5000;
   const COUNTRY_KEY = "polska";
@@ -89,11 +106,8 @@
   }
 
   function conditionMultiplier(condition, marketType) {
-    if (condition === "deweloperski") {
-      return marketType === "pierwotny" ? 1.0 : 0.96;
-    }
-
-    const value = CONDITION_MULTIPLIERS[condition];
+    const table = CONDITION_MULTIPLIERS[marketType] || CONDITION_MULTIPLIERS.wtorny;
+    const value = table[condition];
 
     return typeof value === "number" ? value : 1.0;
   }
@@ -129,57 +143,110 @@
     return "district";
   }
 
+  function locationOf(input) {
+    return {
+      voiv: normalizeVoivodeship(input.voivodeship),
+      city: normalize(input.city),
+      district: normalize(input.district)
+    };
+  }
+
+  function levelAvailable(level, loc) {
+    if (level === "district") return Boolean(loc.city && loc.district);
+    if (level === "city") return Boolean(loc.city);
+    if (level === "voivodeship") return Boolean(loc.voiv);
+    return true;
+  }
+
+  // Wiersz stawki dla jednego poziomu i rynku (lub undefined).
+  function findRow(rows, propertyType, marketType, level, loc) {
+    return rows.find(function (row) {
+      if (row.property_type !== propertyType) return false;
+      if (row.market_type !== marketType) return false;
+      if (rowLevel(row) !== level) return false;
+      if (!(Number(row.median_price_per_m2) > 0)) return false;
+      if (!hasEnoughSamples(row)) return false;
+      if (level === "country") return true;
+      // Gdy województwo jest nieznane, miasto dopasowujemy po samej nazwie.
+      if (loc.voiv && normalizeVoivodeship(row.voivodeship) !== loc.voiv) return false;
+      if (level === "voivodeship") return true;
+      if (normalize(row.city) !== loc.city) return false;
+      if (level === "city") return true;
+      return normalize(row.district) === loc.district;
+    });
+  }
+
   /*
-   * Kaskada: dzielnica → miasto → województwo → kraj, najpierw dla
-   * wskazanego rynku, potem (gdy brak danych) dla drugiego rynku.
+   * Kaskada dla jednego rynku: dzielnica → miasto → województwo → kraj.
+   * Na rynku pierwotnym, gdy brak stawki dzielnicowej, liczymy ją
+   * proporcjonalnie: miasto_pierwotny × (dzielnica_wtórny / miasto_wtórny).
    */
-  function selectBenchmark(rows, input) {
-    const voiv = normalizeVoivodeship(input.voivodeship);
-    const city = normalize(input.city);
-    const district = normalize(input.district);
-    const otherMarket = input.marketType === "pierwotny" ? "wtorny" : "pierwotny";
+  function cascade(rows, propertyType, marketType, loc) {
+    for (let i = 0; i < LEVELS.length; i += 1) {
+      const level = LEVELS[i];
+      if (!levelAvailable(level, loc)) continue;
 
-    // Gdy województwo jest nieznane, miasto dopasowujemy po samej nazwie.
-    const levels = [
-      { level: "district", ok: Boolean(city && district) },
-      { level: "city", ok: Boolean(city) },
-      { level: "voivodeship", ok: Boolean(voiv) },
-      { level: "country", ok: true }
-    ];
+      const row = findRow(rows, propertyType, marketType, level, loc);
 
-    const markets = [input.marketType, otherMarket];
+      if (row) {
+        return { row: row, level: level, base: Number(row.median_price_per_m2), derived: false };
+      }
 
-    for (let m = 0; m < markets.length; m += 1) {
-      for (let l = 0; l < levels.length; l += 1) {
-        if (!levels[l].ok) continue;
+      if (level === "district" && marketType === "pierwotny") {
+        const cityPrimary = findRow(rows, propertyType, "pierwotny", "city", loc);
+        const districtSecondary = findRow(rows, propertyType, "wtorny", "district", loc);
+        const citySecondary = findRow(rows, propertyType, "wtorny", "city", loc);
 
-        const level = levels[l].level;
-        const found = rows.find(function (row) {
-          if (row.property_type !== input.propertyType) return false;
-          if (row.market_type !== markets[m]) return false;
-          if (rowLevel(row) !== level) return false;
-          if (!(Number(row.median_price_per_m2) > 0)) return false;
-          if (!hasEnoughSamples(row)) return false;
-          if (level === "country") return true;
-          if (normalizeVoivodeship(row.voivodeship) === COUNTRY_KEY) return false;
-          if (voiv && normalizeVoivodeship(row.voivodeship) !== voiv) return false;
-          if (level === "voivodeship") return true;
-          if (normalize(row.city) !== city) return false;
-          if (level === "city") return true;
-          return normalize(row.district) === district;
-        });
-
-        if (found) {
+        if (cityPrimary && districtSecondary && citySecondary) {
           return {
-            row: found,
-            level: level,
-            marketFallback: m > 0
+            row: cityPrimary,
+            level: "district",
+            base:
+              Number(cityPrimary.median_price_per_m2) *
+              Number(districtSecondary.median_price_per_m2) /
+              Number(citySecondary.median_price_per_m2),
+            derived: true
           };
         }
       }
     }
 
     return null;
+  }
+
+  /*
+   * Wybór stawki. Działki nie mają podziału na rynek. Dla pozostałych
+   * kategorii najpierw wskazany rynek; gdy brak danych – drugi rynek
+   * przeliczony premią rynku pierwotnego (×1,10 albo ÷1,10).
+   */
+  function selectBenchmark(rows, input) {
+    const loc = locationOf(input);
+
+    if (input.propertyType === "dzialka") {
+      const plot =
+        cascade(rows, "dzialka", "wtorny", loc) ||
+        cascade(rows, "dzialka", "pierwotny", loc);
+
+      return plot
+        ? Object.assign(plot, { marketFallback: false, marketFactor: 1.0 })
+        : null;
+    }
+
+    const own = cascade(rows, input.propertyType, input.marketType, loc);
+
+    if (own) {
+      return Object.assign(own, { marketFallback: false, marketFactor: 1.0 });
+    }
+
+    const otherMarket = input.marketType === "pierwotny" ? "wtorny" : "pierwotny";
+    const other = cascade(rows, input.propertyType, otherMarket, loc);
+
+    if (!other) return null;
+
+    return Object.assign(other, {
+      marketFallback: true,
+      marketFactor: input.marketType === "pierwotny" ? PRIMARY_PREMIUM : 1 / PRIMARY_PREMIUM
+    });
   }
 
   function validateInput(input) {
@@ -207,6 +274,10 @@
     return "low";
   }
 
+  function round2(value) {
+    return Math.round(value * 100) / 100;
+  }
+
   /*
    * input: { voivodeship, city, district, propertyType, marketType,
    *          areaM2, rooms, condition, extras: [] }
@@ -226,19 +297,22 @@
     }
 
     const area = Number(input.areaM2);
-    const base = Number(match.row.median_price_per_m2);
     const isPlot = input.propertyType === "dzialka";
+    const base = match.base * match.marketFactor;
 
     const multipliers = {
       condition: isPlot ? 1.0 : conditionMultiplier(input.condition, input.marketType),
       area: areaMultiplier(input.propertyType, area),
-      extras: extrasMultiplier(input.propertyType, input.extras)
+      extras: extrasMultiplier(input.propertyType, input.extras),
+      market: round2(match.marketFactor)
     };
 
     const mid = base * area * multipliers.condition * multipliers.area * multipliers.extras;
 
     const spread =
-      LEVEL_SPREAD[match.level] + (TYPE_SPREAD_EXTRA[input.propertyType] || 0);
+      LEVEL_SPREAD[match.level] +
+      (TYPE_SPREAD_EXTRA[input.propertyType] || 0) +
+      (match.marketFallback ? MARKET_FALLBACK_SPREAD : 0);
 
     const step = ROUNDING_STEP;
     const priceMin = Math.max(step, roundTo(mid * (1 - spread), step));
@@ -246,7 +320,7 @@
 
     let confidence = LEVEL_CONFIDENCE[match.level];
 
-    if (match.marketFallback) confidence = downgrade(confidence);
+    if (match.marketFallback || match.derived) confidence = downgrade(confidence);
     if (input.propertyType !== "mieszkanie" && confidence === "high") confidence = "medium";
 
     return {
@@ -258,8 +332,9 @@
       basePricePerM2: Math.round(base),
       matchLevel: match.level,
       marketFallback: match.marketFallback,
+      baseDerived: match.derived,
       confidence: confidence,
-      spread: Math.round(spread * 100) / 100,
+      spread: round2(spread),
       multipliers: multipliers,
       benchmark: {
         voivodeship: match.row.voivodeship,
@@ -279,6 +354,7 @@
     CONDITION_MULTIPLIERS: CONDITION_MULTIPLIERS,
     EXTRA_MULTIPLIERS: EXTRA_MULTIPLIERS,
     LEVEL_SPREAD: LEVEL_SPREAD,
+    PRIMARY_PREMIUM: PRIMARY_PREMIUM,
     TYPE_SPREAD_EXTRA: TYPE_SPREAD_EXTRA,
     MIN_SAMPLE_SIZE: MIN_SAMPLE_SIZE,
     normalize: normalize,

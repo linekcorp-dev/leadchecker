@@ -4,7 +4,7 @@
  * co moduł js/wycena-silnik.js na stawkach startowych z pliku CSV.
  *
  * Użycie (Node 14+):
- *   node scripts/sprawdz-zgodnosc-wyceny.js [dane/stawki/stawki-startowe-2026-12.csv]
+ *   node scripts/sprawdz-zgodnosc-wyceny.js
  *
  * Woła RPC kluczem publicznym (jak formularz), więc każde wywołanie zapisuje
  * wiersz w lead_valuations z lead_id = NULL; identyfikatory są wypisywane
@@ -34,8 +34,19 @@ const CASES = [
   { voivodeship: "opolskie", city: "Opole", district: "", propertyType: "dzialka", marketType: "wtorny", areaM2: 900, rooms: null, condition: "dobry", extras: [] },
   { voivodeship: "kujawsko-pomorskie", city: "Toruń", district: "", propertyType: "mieszkanie", marketType: "wtorny", areaM2: 55, rooms: 2, condition: "dobry", extras: [] },
   { voivodeship: "mazowieckie", city: "Warszawa", district: "", propertyType: "lokal", marketType: "wtorny", areaM2: 80, rooms: null, condition: "dobry", extras: [] },
-  { voivodeship: "", city: "", district: "", propertyType: "mieszkanie", marketType: "wtorny", areaM2: 48, rooms: 2, condition: "dobry", extras: [] }
+  { voivodeship: "", city: "", district: "", propertyType: "mieszkanie", marketType: "wtorny", areaM2: 48, rooms: 2, condition: "dobry", extras: [] },
+  { voivodeship: "opolskie", city: "Opole", district: "Śródmieście", propertyType: "mieszkanie", marketType: "pierwotny", areaM2: 50, rooms: 2, condition: "deweloperski", extras: [] },
+  { voivodeship: "opolskie", city: "Opole", district: "Zaodrze", propertyType: "mieszkanie", marketType: "pierwotny", areaM2: 70, rooms: 3, condition: "wysoki_standard", extras: ["balkon"] },
+  { voivodeship: "dolnośląskie", city: "Wrocław", district: "Stare Miasto", propertyType: "mieszkanie", marketType: "wtorny", areaM2: 50, rooms: 2, condition: "dobry", extras: [] },
+  { voivodeship: "dolnośląskie", city: "Wrocław", district: "Stare Miasto", propertyType: "mieszkanie", marketType: "pierwotny", areaM2: 50, rooms: 2, condition: "deweloperski", extras: [] },
+  { voivodeship: "podkarpackie", city: "Krosno", district: "", propertyType: "mieszkanie", marketType: "pierwotny", areaM2: 45, rooms: 2, condition: "dobry", extras: [] },
+  { voivodeship: "kujawsko-pomorskie", city: "Toruń", district: "", propertyType: "mieszkanie", marketType: "pierwotny", areaM2: 55, rooms: 2, condition: "deweloperski", extras: [] },
+  { voivodeship: "opolskie", city: "Opole", district: "", propertyType: "dom", marketType: "pierwotny", areaM2: 130, rooms: 5, condition: "deweloperski", extras: [] },
+  { voivodeship: "mazowieckie", city: "Warszawa", district: "", propertyType: "lokal", marketType: "pierwotny", areaM2: 60, rooms: null, condition: "dobry", extras: [] },
+  { voivodeship: "opolskie", city: "Opole", district: "", propertyType: "dzialka", marketType: "pierwotny", areaM2: 900, rooms: null, condition: "dobry", extras: [] }
 ];
+
+const FILES = ["stawki-startowe-2026-12.csv", "stawki-nbp-pierwotny-2026q3.csv", "stawki-wroclaw-dzielnice-2026-12.csv"];
 
 function rpc(name, body) {
   return new Promise(function (resolve, reject) {
@@ -67,9 +78,11 @@ function rpc(name, body) {
 }
 
 async function main() {
-  const file = process.argv[2] || path.join(__dirname, "..", "dane", "stawki", "stawki-startowe-2026-12.csv");
-  const rows = buildRows(parseCsv(fs.readFileSync(file, "utf8")), "csv").rows;
-  const fields = ["found", "priceMin", "priceMax", "priceMid", "pricePerM2", "matchLevel", "confidence"];
+  const rows = FILES.reduce(function (all, file) {
+    const text = fs.readFileSync(path.join(__dirname, "..", "dane", "stawki", file), "utf8");
+    return all.concat(buildRows(parseCsv(text), "csv").rows);
+  }, []);
+  const fields = ["found", "priceMin", "priceMax", "priceMid", "pricePerM2", "basePricePerM2", "matchLevel", "confidence", "marketFallback"];
   const ids = [];
   let mismatches = 0;
 

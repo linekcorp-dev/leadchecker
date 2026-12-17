@@ -8,164 +8,268 @@
 
     <meta name="robots" content="noindex, nofollow">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="../css/onboarding.css">
 </head>
 
-<body>
+<body class="ob">
 
-    <main class="onboarding">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="ikona-ai" viewBox="0 0 24 24">
+            <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/>
+            <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>
+        </symbol>
+        <symbol id="ikona-tel" viewBox="0 0 24 24">
+            <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>
+        </symbol>
+        <symbol id="ikona-opis" viewBox="0 0 24 24">
+            <path d="M4 20h4L19 9l-4-4L4 16z"/>
+            <path d="M13.5 6.5l4 4"/>
+        </symbol>
+        <symbol id="ikona-logo" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="3"/>
+            <circle cx="9" cy="10" r="2"/>
+            <path d="M21 16l-5-5L5 20"/>
+        </symbol>
+        <symbol id="ikona-dom" viewBox="0 0 24 24">
+            <path d="M3 11l9-7 9 7"/>
+            <path d="M5 10v10h14V10"/>
+            <path d="M10 20v-5h4v5"/>
+        </symbol>
+        <symbol id="ikona-tarcza" viewBox="0 0 24 24">
+            <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>
+            <path d="M9 12l2 2 4-4"/>
+        </symbol>
+        <symbol id="ikona-upload" viewBox="0 0 24 24">
+            <path d="M12 16V4"/>
+            <path d="M7 9l5-5 5 5"/>
+            <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>
+        </symbol>
+    </svg>
 
-        <section class="onboarding-panel">
+    <header class="ob-naglowek">
+        <a class="ob-logo" href="../index.html">
+            <img src="../assets/logo.webp" alt="LeadChecker">
+        </a>
 
-            <a class="onboarding-logo" href="../index.html">
-                <img
-                    src="../assets/logo.webp"
-                    alt="LeadChecker"
-                >
-            </a>
+        <p class="ob-zaufanie">
+            <svg aria-hidden="true"><use href="#ikona-ai"/></svg>
+            <span>Dopasowanie leadów wspierane przez AI</span>
+        </p>
+    </header>
 
-            <div class="onboarding-naglowek">
-                <span>Konfiguracja konta</span>
+    <main class="ob-uklad">
 
-                <h1>Uzupełnij profil agencji</h1>
+        <aside class="ob-bok" aria-label="Podsumowanie profilu">
 
-                <p>
-                    Te informacje wykorzystamy do dopasowywania
-                    odpowiednich leadów do Twojego biura.
+            <div class="ob-bok-gora">
+                <span class="ob-etykieta">
+                    <svg aria-hidden="true"><use href="#ikona-ai"/></svg>
+                    Profil biura dla AI
+                </span>
+
+                <h2>Pokaż, w czym Twoje biuro jest najlepsze</h2>
+
+                <p class="ob-bok-opis">
+                    Nasz algorytm AI porównuje profil biura z potrzebami
+                    sprzedających i podsyła Ci zgłoszenia, które
+                    najlepiej do Ciebie pasują.
                 </p>
             </div>
 
-            <form id="onboarding-formularz">
+            <div class="ob-postep-kolo">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle class="ob-kolo-tlo" cx="32" cy="32" r="27"/>
+                    <circle class="ob-kolo-wartosc" id="ob-kolo" cx="32" cy="32" r="27"/>
+                </svg>
+                <div>
+                    <strong id="ob-procent">0%</strong>
+                    <span>gotowości profilu</span>
+                </div>
+            </div>
 
-                <div class="onboarding-pole">
-                    <label for="onboarding-telefon">
-                        Numer telefonu
-                    </label>
+            <ul class="ob-kroki">
+                <li data-krok="telefon"><span class="ob-krok-znak"></span>Numer telefonu</li>
+                <li data-krok="opis"><span class="ob-krok-znak"></span>Opis biura</li>
+                <li data-krok="logo"><span class="ob-krok-znak"></span>Logo <em>opcjonalnie</em></li>
+                <li data-krok="uslugi"><span class="ob-krok-znak"></span>5 głównych usług</li>
+            </ul>
 
-                    <input
-                        type="tel"
-                        id="onboarding-telefon"
-                        autocomplete="tel"
-                        inputmode="tel"
-                        placeholder="+48 123 456 789"
-                        required
-                    >
-                    <small>
-                        Polski numer, 9 cyfr. Np. +48 123 456 789
-                    </small>
+            <div class="ob-bok-zdjecie" aria-hidden="true">
+                <div class="ob-ai-karta">
+                    <span class="ob-ai-karta-ikona">
+                        <svg><use href="#ikona-dom"/></svg>
+                    </span>
+                    <div>
+                        <span>Nowe zgłoszenie · AI match</span>
+                        <strong>Mieszkanie, 3 pokoje</strong>
+                    </div>
+                    <b>94%</b>
+                </div>
+            </div>
+
+        </aside>
+
+        <section class="ob-karta">
+
+            <div class="ob-pasek" aria-hidden="true">
+                <span data-pasek="telefon"></span>
+                <span data-pasek="opis"></span>
+                <span data-pasek="logo"></span>
+                <span data-pasek="uslugi"></span>
+            </div>
+
+            <div class="ob-tytul">
+                <span class="ob-nadtytul">Konfiguracja konta · ok. 2 minuty</span>
+
+                <h1>Uzupełnij profil biura</h1>
+
+                <p>
+                    Te informacje zobaczą sprzedający, a AI wykorzysta je
+                    do dopasowywania odpowiednich leadów do Twojego biura.
+                </p>
+            </div>
+
+            <form id="onboarding-formularz" novalidate>
+
+                <div class="ob-sekcja">
+                    <div class="ob-sekcja-ikona">
+                        <svg aria-hidden="true"><use href="#ikona-tel"/></svg>
+                    </div>
+
+                    <div class="ob-sekcja-tresc">
+                        <label class="ob-etykieta-pola" for="onboarding-telefon">
+                            Numer telefonu do kontaktu z klientami
+                        </label>
+
+                        <input
+                            class="ob-pole"
+                            type="tel"
+                            id="onboarding-telefon"
+                            autocomplete="tel"
+                            inputmode="tel"
+                            placeholder="np. +48123123123"
+                            required
+                        >
+
+                        <small class="ob-pomoc">
+                            Format: +48123123123. Możesz też wpisać sam
+                            9-cyfrowy numer, bez +48 lub 0048.
+                        </small>
+                    </div>
                 </div>
 
-                <div class="onboarding-pole">
-                    <label for="onboarding-opis">
-                        Krótki biogram firmy
-                    </label>
+                <div class="ob-sekcja">
+                    <div class="ob-sekcja-ikona">
+                        <svg aria-hidden="true"><use href="#ikona-opis"/></svg>
+                    </div>
 
-                    <textarea
-                        id="onboarding-opis"
-                        rows="5"
-                        maxlength="1000"
-                        placeholder="Tutaj dodaj opis swojego biura/agencji nieruchomości..."
-                        required
-                    ></textarea>
+                    <div class="ob-sekcja-tresc">
+                        <label class="ob-etykieta-pola" for="onboarding-opis">
+                            Krótki opis biura
+                        </label>
 
-                    <small>
-                        Minimum 20 znaków.
-                    </small>
+                        <textarea
+                            class="ob-pole"
+                            id="onboarding-opis"
+                            rows="4"
+                            maxlength="1000"
+                            placeholder="Np. Od 12 lat sprzedajemy mieszkania i domy w Opolu i okolicach. Specjalizujemy się w..."
+                            required
+                        ></textarea>
+
+                        <div class="ob-pomoc ob-pomoc-rzad">
+                            <span class="ob-wskazowka-ai">
+                                <svg aria-hidden="true"><use href="#ikona-ai"/></svg>
+                                Wpisz rejon i specjalizację, a AI lepiej dopasuje zgłoszenia.
+                            </span>
+
+                            <span id="ob-licznik-opisu">0 / 1000 (min. 20)</span>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="onboarding-pole">
-                    <label>
-                        Logo firmy
-                    </label>
+                <div class="ob-sekcja">
+                    <div class="ob-sekcja-ikona">
+                        <svg aria-hidden="true"><use href="#ikona-logo"/></svg>
+                    </div>
 
-           <div class="onboarding-logo-upload">
+                    <div class="ob-sekcja-tresc">
+                        <span class="ob-etykieta-pola">
+                            Logo biura <em>opcjonalnie</em>
+                        </span>
 
-    <input
-        class="onboarding-logo-input"
-        type="file"
-        id="onboarding-logo"
-        accept="image/jpeg,image/png,image/webp"
-    >
+                        <div class="onboarding-logo-upload">
+                            <input
+                                class="onboarding-logo-input"
+                                type="file"
+                                id="onboarding-logo"
+                                accept="image/jpeg,image/png,image/webp"
+                            >
 
-    <label
-        class="onboarding-logo-wybierz"
-        for="onboarding-logo"
-    >
+                            <label class="ob-logo-wybierz" for="onboarding-logo">
+                                <span class="ob-logo-podglad">
+                                    <img id="onboarding-logo-podglad" alt="Podgląd logo" hidden>
 
-        <div class="onboarding-logo-podglad">
-            <img
-                id="onboarding-logo-podglad"
-                alt="Podgląd logo"
-                hidden
-            >
+                                    <span id="onboarding-logo-placeholder">
+                                        <svg aria-hidden="true"><use href="#ikona-upload"/></svg>
+                                    </span>
+                                </span>
 
-            <span id="onboarding-logo-placeholder">
-                LOGO
-            </span>
-        </div>
+                                <span class="ob-logo-tekst">
+                                    <strong>Dodaj logo swojego biura</strong>
+                                    <small>JPG, PNG lub WEBP, maksymalnie 5 MB</small>
+                                </span>
 
-        <div class="onboarding-logo-tekst">
-            <strong>Dodaj logo swojej firmy</strong>
-
-            <span>
-                Kliknij tutaj, aby wybrać plik
-            </span>
-
-            <small>
-                JPG, PNG lub WEBP. Maksymalnie 5 MB.
-            </small>
-        </div>
-
-        <span class="onboarding-logo-akcja">
-            Wybierz plik
-        </span>
-
-    </label>
-
-</div>
-                </div>
-
-                <div class="onboarding-pole">
-
-                    <div class="onboarding-uslugi-naglowek">
-                        <div>
-                            <label>
-                                Wybierz 5 głównych usług
+                                <span class="ob-logo-akcja">Wybierz plik</span>
                             </label>
+                        </div>
+                    </div>
+                </div>
 
-                            <p>
-                                Na ich podstawie LeadChecker będzie
-                                dopasowywał zgłoszenia.
-                            </p>
+                <div class="ob-sekcja">
+                    <div class="ob-sekcja-ikona">
+                        <svg aria-hidden="true"><use href="#ikona-dom"/></svg>
+                    </div>
+
+                    <div class="ob-sekcja-tresc">
+                        <div class="ob-uslugi-naglowek">
+                            <div>
+                                <span class="ob-etykieta-pola">
+                                    Wybierz 5 głównych usług
+                                </span>
+
+                                <p>
+                                    Na ich podstawie AI dopasuje do Ciebie zgłoszenia sprzedających.
+                                </p>
+                            </div>
+
+                            <strong class="ob-licznik" id="onboarding-licznik">
+                                0 / 5
+                            </strong>
                         </div>
 
-                        <strong id="onboarding-licznik">
-                            0 / 5
-                        </strong>
+                        <div class="ob-uslugi" id="onboarding-uslugi">
+                            Ładowanie usług...
+                        </div>
                     </div>
-
-                    <div
-                        class="onboarding-uslugi"
-                        id="onboarding-uslugi"
-                    >
-                        Ładowanie usług...
-                    </div>
-
                 </div>
 
-                <div
-                    class="onboarding-komunikat"
-                    id="onboarding-komunikat"
-                    hidden
-                ></div>
+                <div class="onboarding-komunikat" id="onboarding-komunikat" hidden></div>
 
-                <button
-                    type="submit"
-                    class="onboarding-zapisz"
-                    id="onboarding-zapisz"
-                >
-                    Zapisz i przejdź do panelu
-                </button>
+                <div class="ob-stopka">
+                    <p>
+                        <svg aria-hidden="true"><use href="#ikona-tarcza"/></svg>
+                        Dane zmienisz później w zakładce Profil.
+                    </p>
+
+                    <button type="submit" class="ob-zapisz" id="onboarding-zapisz">
+                        Zapisz i przejdź do panelu
+                    </button>
+                </div>
 
             </form>
 

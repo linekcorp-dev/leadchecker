@@ -66,6 +66,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         );
 
         licznik.textContent = `${zaznaczone.length} / 5`;
+        licznik.classList.toggle(
+            "komplet",
+            zaznaczone.length === 5
+        );
 
         const wszystkie = listaUslug.querySelectorAll(
             'input[type="checkbox"]'
@@ -81,7 +85,83 @@ document.addEventListener("DOMContentLoaded", async () => {
                 checkbox.disabled = false;
             }
         });
+
+        aktualizujPostep();
     }
+
+    const licznikOpisu = document.getElementById(
+        "ob-licznik-opisu"
+    );
+
+    const kolo = document.getElementById("ob-kolo");
+    const procent = document.getElementById("ob-procent");
+    const OBWOD_KOLA = 2 * Math.PI * 27;
+
+    // Postęp profilu w lewej kolumnie i pasku nad formularzem.
+    function aktualizujPostep() {
+        const liczbaUslug = listaUslug.querySelectorAll(
+            'input[type="checkbox"]:checked'
+        ).length;
+
+        const kroki = {
+            telefon: Boolean(
+                window.telefonPL &&
+                window.telefonPL.czyPoprawny(telefon.value)
+            ),
+            opis: opis.value.trim().length >= 20,
+            logo: !logoPodglad.hidden,
+            uslugi: liczbaUslug === 5
+        };
+
+        const wagi = {
+            telefon: 30,
+            opis: 30,
+            logo: 10,
+            uslugi: 30
+        };
+
+        let suma = 0;
+
+        Object.keys(kroki).forEach((klucz) => {
+            if (kroki[klucz]) {
+                suma += wagi[klucz];
+            }
+
+            document
+                .querySelectorAll(
+                    `[data-krok="${klucz}"], [data-pasek="${klucz}"]`
+                )
+                .forEach((element) => {
+                    element.classList.toggle(
+                        "gotowe",
+                        kroki[klucz]
+                    );
+                });
+        });
+
+        if (kolo) {
+            kolo.style.strokeDashoffset = String(
+                OBWOD_KOLA * (1 - suma / 100)
+            );
+        }
+
+        if (procent) {
+            procent.textContent = `${suma}%`;
+        }
+
+        if (licznikOpisu) {
+            licznikOpisu.textContent =
+                `${opis.value.length} / 1000 (min. 20)`;
+        }
+    }
+
+    telefon.addEventListener("input", () => {
+        telefon.classList.remove("blad");
+        aktualizujPostep();
+    });
+
+    telefon.addEventListener("blur", aktualizujPostep);
+    opis.addEventListener("input", aktualizujPostep);
 
     async function pobierzDane() {
         const wynikSesji = await klient.auth.getSession();
@@ -121,9 +201,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             return false;
         }
 
-        telefon.value = agencja.telefon || "";
-
+        // Pole telefonu startuje puste – wzór formatu jest tylko podpowiedzią.
         window.telefonPL.podepnij(telefon);
+        telefon.placeholder = "np. +48123123123";
         opis.value = agencja.opis || "";
 
         if (agencja.url_logo) {
@@ -161,6 +241,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             nazwa.textContent = usluga.nazwa;
 
+            const znak = document.createElement("span");
+
+            znak.className = "ob-usluga-znak";
+            znak.setAttribute("aria-hidden", "true");
+
             checkbox.addEventListener(
                 "change",
                 aktualizujLicznik
@@ -168,6 +253,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             etykieta.append(
                 checkbox,
+                znak,
                 nazwa
             );
 
@@ -215,6 +301,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         logoPodglad.src = URL.createObjectURL(plik);
         logoPodglad.hidden = false;
         logoPlaceholder.hidden = true;
+
+        aktualizujPostep();
     });
 
     async function wyslijLogo() {
@@ -270,6 +358,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     "blad"
                 );
 
+                telefon.classList.add("blad");
                 telefon.focus();
 
                 return;

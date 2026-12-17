@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="../css/wybor-uslug.css">
     <link rel="stylesheet" href="../css/onboarding.css">
 </head>
 
@@ -95,7 +96,7 @@
                 <li data-krok="telefon"><span class="ob-krok-znak"></span>Numer telefonu</li>
                 <li data-krok="opis"><span class="ob-krok-znak"></span>Opis biura</li>
                 <li data-krok="logo"><span class="ob-krok-znak"></span>Logo <em>opcjonalnie</em></li>
-                <li data-krok="uslugi"><span class="ob-krok-znak"></span>5 głównych usług</li>
+                <li data-krok="uslugi"><span class="ob-krok-znak"></span>Specjalizacje (K01–K12)</li>
             </ul>
 
             <div class="ob-bok-zdjecie" aria-hidden="true">
@@ -236,25 +237,15 @@
                     </div>
 
                     <div class="ob-sekcja-tresc">
-                        <div class="ob-uslugi-naglowek">
-                            <div>
-                                <span class="ob-etykieta-pola">
-                                    Wybierz 5 głównych usług
-                                </span>
-
-                                <p>
-                                    Na ich podstawie AI dopasuje do Ciebie zgłoszenia sprzedających.
-                                </p>
-                            </div>
-
-                            <strong class="ob-licznik" id="onboarding-licznik">
-                                0 / 5
-                            </strong>
-                        </div>
-
                         <div class="ob-uslugi" id="onboarding-uslugi">
-                            Ładowanie usług...
+                            Ładowanie specjalizacji...
                         </div>
+
+                        <small class="ob-pomoc">
+                            Te same kategorie (K01–K12) wybierają sprzedający w wycenie,
+                            więc AI dopasuje Cię do zgłoszeń, w których jesteś najmocniejszy.
+                            Zmienisz je później w zakładce Profil.
+                        </small>
                     </div>
                 </div>
 
@@ -280,6 +271,8 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../js/supabase-config.js"></script>
     <script src="../js/telefon.js"></script>
+    <script src="../js/slownik-match.js"></script>
+    <script src="../js/wybor-uslug.js"></script>
     <script src="../js/onboarding.js"></script>
 
 </body>

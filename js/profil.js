@@ -655,10 +655,10 @@ const przyciskPubliczny = document.getElementById(
             (element) => Number(element.id_uslugi)
         );
 
+        // Dawna lista 5 usług jest opcjonalna: nowe biura mają tylko
+        // specjalizacje K01–K12 (agencje_match_kategorie).
         if (uslugiLegacy.length !== 5) {
-            throw new Error(
-                "Profil agencji nie ma zapisanych dokładnie 5 usług bazowych."
-            );
+            uslugiLegacy = [];
         }
     }
 
@@ -981,7 +981,10 @@ const przyciskPubliczny = document.getElementById(
                         p_telefon: telefon.value.trim(),
                         p_opis: opis.value.trim(),
                         p_url_logo: urlLogo,
-                        p_id_uslug: uslugiLegacy
+                        p_id_uslug:
+                            uslugiLegacy.length === 5
+                                ? uslugiLegacy
+                                : null
                     }
                 );
 

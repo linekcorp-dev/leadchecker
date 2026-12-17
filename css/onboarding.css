@@ -609,120 +609,35 @@ textarea.ob-pole {
     }
 }
 
-/* ---------- Usługi ---------- */
-
-.ob-uslugi-naglowek {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-}
-
-.ob-uslugi-naglowek p {
-    margin: 4px 0 0;
-    color: var(--o-szary);
-    font-size: 13px;
-}
-
-.ob-licznik {
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: var(--o-akcent-tlo);
-    color: var(--o-akcent);
-    font-size: 13px;
-    white-space: nowrap;
-    transition: background 0.2s, color 0.2s;
-}
-
-.ob-licznik.komplet {
-    background: var(--o-sukces-tlo);
-    color: #047857;
-}
+/* ---------- Specjalizacje K01–K12 (komponent wybor-uslug) ---------- */
 
 .ob-uslugi {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 6px;
     color: var(--o-szary);
     font-size: 14px;
 }
 
-@media (max-width: 560px) {
-    .ob-uslugi {
-        grid-template-columns: 1fr;
-    }
+.ob .wybor-uslug-naglowek strong {
+    font-size: 15px;
+    font-weight: 600;
 }
 
-.onboarding-usluga {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 52px;
-    padding: 10px 14px;
-    border: 1px solid var(--o-linia);
+.ob .wybor-uslug-chip {
+    min-height: 50px;
     border-radius: 12px;
-    background: #FFFFFF;
-    color: var(--o-tekst);
-    font-size: 14px;
     font-weight: 500;
-    cursor: pointer;
-    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
 }
 
-.onboarding-usluga:hover {
+.ob .wybor-uslug-chip:hover {
     border-color: #93C5FD;
 }
 
-.onboarding-usluga input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.ob-usluga-znak {
-    position: relative;
-    width: 20px;
-    height: 20px;
-    border-radius: 6px;
-    border: 1.5px solid #CBD5E1;
-    background: #FFFFFF;
-    flex-shrink: 0;
-    transition: background 0.15s, border-color 0.15s;
-}
-
-.onboarding-usluga:has(input:checked) {
-    border-color: var(--o-akcent);
-    background: var(--o-akcent-tlo);
-    color: var(--o-granat);
+.ob .wybor-uslug-chip.glowne {
+    font-weight: 600;
     box-shadow: 0 0 0 1px var(--o-akcent) inset;
 }
 
-.onboarding-usluga input:checked + .ob-usluga-znak {
-    background: var(--o-akcent);
-    border-color: var(--o-akcent);
-}
-
-.onboarding-usluga input:checked + .ob-usluga-znak::after {
-    content: "";
-    position: absolute;
-    left: 5px;
-    top: 4px;
-    width: 8px;
-    height: 4px;
-    border-left: 2px solid #FFFFFF;
-    border-bottom: 2px solid #FFFFFF;
-    transform: rotate(-45deg);
-}
-
-.onboarding-usluga input:focus-visible + .ob-usluga-znak {
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
-}
-
-.onboarding-usluga:has(input:disabled) {
-    opacity: 0.5;
-    cursor: not-allowed;
+.ob .wybor-uslug-grupa legend {
+    font-weight: 700;
 }
 
 /* ---------- Komunikat i stopka ---------- */

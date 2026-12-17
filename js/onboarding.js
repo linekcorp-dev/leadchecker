@@ -29,10 +29,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         "onboarding-uslugi"
     );
 
-    const licznik = document.getElementById(
-        "onboarding-licznik"
-    );
-
     const komunikat = document.getElementById(
         "onboarding-komunikat"
     );
@@ -60,33 +56,18 @@ document.addEventListener("DOMContentLoaded", async () => {
         komunikat.style.border = "1px solid #fecdca";
     }
 
-    function aktualizujLicznik() {
-        const zaznaczone = listaUslug.querySelectorAll(
-            'input[type="checkbox"]:checked'
-        );
+    // Wybór specjalizacji K01–K12 (★ główne / + dodatkowe).
+    // Kategorie i nazwy pochodzą z tabeli match_kategorie.
+    let wyborSpecjalizacji = null;
+    let kategorieMatch = [];
 
-        licznik.textContent = `${zaznaczone.length} / 5`;
-        licznik.classList.toggle(
-            "komplet",
-            zaznaczone.length === 5
-        );
+    const POZIOM_GLOWNE = 5;
+    const POZIOM_DODATKOWE = 3;
 
-        const wszystkie = listaUslug.querySelectorAll(
-            'input[type="checkbox"]'
-        );
-
-        wszystkie.forEach((checkbox) => {
-            if (
-                zaznaczone.length >= 5 &&
-                !checkbox.checked
-            ) {
-                checkbox.disabled = true;
-            } else {
-                checkbox.disabled = false;
-            }
-        });
-
-        aktualizujPostep();
+    function liczbaGlownych() {
+        return wyborSpecjalizacji
+            ? wyborSpecjalizacji.liczbaGlownych()
+            : 0;
     }
 
     const licznikOpisu = document.getElementById(
@@ -99,10 +80,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Postęp profilu w lewej kolumnie i pasku nad formularzem.
     function aktualizujPostep() {
-        const liczbaUslug = listaUslug.querySelectorAll(
-            'input[type="checkbox"]:checked'
-        ).length;
-
         const kroki = {
             telefon: Boolean(
                 window.telefonPL &&
@@ -110,7 +87,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             ),
             opis: opis.value.trim().length >= 20,
             logo: !logoPodglad.hidden,
-            uslugi: liczbaUslug === 5
+            uslugi: liczbaGlownych() >= 1
         };
 
         const wagi = {
@@ -216,51 +193,110 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     async function pobierzUslugi() {
-        const wynik = await klient
-            .from("uslugi")
-            .select("id, nazwa")
-            .order("id");
+        const wynik = await klient.rpc(
+            "pobierz_match_profil_agencji"
+        );
 
         if (wynik.error) {
             throw wynik.error;
         }
 
-        listaUslug.innerHTML = "";
-
-        wynik.data.forEach((usluga) => {
-            const etykieta = document.createElement("label");
-
-            etykieta.className = "onboarding-usluga";
-
-            const checkbox = document.createElement("input");
-
-            checkbox.type = "checkbox";
-            checkbox.value = String(usluga.id);
-
-            const nazwa = document.createElement("span");
-
-            nazwa.textContent = usluga.nazwa;
-
-            const znak = document.createElement("span");
-
-            znak.className = "ob-usluga-znak";
-            znak.setAttribute("aria-hidden", "true");
-
-            checkbox.addEventListener(
-                "change",
-                aktualizujLicznik
+        if (
+            !Array.isArray(wynik.data) ||
+            wynik.data.length !== 12
+        ) {
+            throw new Error(
+                "Nieprawidłowa liczba kategorii Perfect Match."
             );
+        }
 
-            etykieta.append(
-                checkbox,
-                znak,
-                nazwa
-            );
+        kategorieMatch = wynik.data;
 
-            listaUslug.appendChild(etykieta);
+        // Grupy z SLOWNIK_MATCH służą tylko do ułożenia kafelków;
+        // kody i nazwy są z bazy.
+        const slownikJs = window.SLOWNIK_MATCH || {
+            grupy: [],
+            kryteria: []
+        };
+
+        const grupaPoKodzie = {};
+
+        slownikJs.kryteria.forEach((kryterium) => {
+            grupaPoKodzie[kryterium.kod] = kryterium.grupa;
         });
 
-        aktualizujLicznik();
+        const grupy = slownikJs.grupy.slice();
+
+        const kryteria = kategorieMatch.map((kategoria) => ({
+            kod: String(kategoria.id),
+            grupa: grupaPoKodzie[kategoria.id] || "inne",
+            etykietaBiura: String(
+                kategoria.nazwa || kategoria.id
+            )
+        }));
+
+        if (kryteria.some((k) => k.grupa === "inne")) {
+            grupy.push({ kod: "inne", nazwa: "Pozostałe" });
+        }
+
+        const wybrane = {};
+
+        kategorieMatch.forEach((kategoria) => {
+            const poziom = Number(kategoria.poziom || 0);
+
+            if (poziom >= POZIOM_GLOWNE) {
+                wybrane[kategoria.id] = "primary";
+            } else if (poziom > 0) {
+                wybrane[kategoria.id] = "secondary";
+            }
+        });
+
+        wyborSpecjalizacji = window.utworzWyborUslug(
+            listaUslug,
+            {
+                slownik: { grupy, kryteria },
+                wybrane,
+                poZmianie: aktualizujPostep
+            }
+        );
+
+        listaUslug
+            .querySelectorAll(".wybor-uslug-chip")
+            .forEach((przycisk) => {
+                const kategoria = kategorieMatch.find(
+                    (k) => k.id === przycisk.dataset.kod
+                );
+
+                if (kategoria && kategoria.opisKlienta) {
+                    przycisk.title =
+                        `Sprzedający: „${kategoria.opisKlienta}”`;
+                }
+            });
+
+        aktualizujPostep();
+    }
+
+    function payloadSpecjalizacji() {
+        const poziomy = {};
+
+        wyborSpecjalizacji
+            .pobierzWybor()
+            .forEach((element) => {
+                poziomy[element.kod] =
+                    element.priorytet === "primary"
+                        ? POZIOM_GLOWNE
+                        : POZIOM_DODATKOWE;
+            });
+
+        return kategorieMatch.map((kategoria) => ({
+            id: kategoria.id,
+            poziom: poziomy[kategoria.id] || 0,
+            parametry:
+                kategoria.parametry &&
+                typeof kategoria.parametry === "object"
+                    ? kategoria.parametry
+                    : {}
+        }));
     }
 
     logo.addEventListener("change", () => {
@@ -341,12 +377,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         async (event) => {
             event.preventDefault();
 
-            const wybrane = Array.from(
-                listaUslug.querySelectorAll(
-                    'input[type="checkbox"]:checked'
-                )
-            ).map((element) => Number(element.value));
-
             const telefonSformatowany =
                 window.telefonPL.formatuj(
                     telefon.value
@@ -375,11 +405,25 @@ document.addEventListener("DOMContentLoaded", async () => {
                 return;
             }
 
-            if (wybrane.length !== 5) {
+            if (!wyborSpecjalizacji) {
                 pokazKomunikat(
-                    "Wybierz dokładnie 5 usług.",
+                    "Nie udało się załadować specjalizacji. Odśwież stronę.",
                     "blad"
                 );
+
+                return;
+            }
+
+            if (liczbaGlownych() < 1) {
+                pokazKomunikat(
+                    "Oznacz przynajmniej jedną główną specjalizację (★).",
+                    "blad"
+                );
+
+                listaUslug.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
 
                 return;
             }
@@ -396,7 +440,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                         p_telefon: telefon.value.trim(),
                         p_opis: opis.value.trim(),
                         p_url_logo: urlLogo,
-                        p_id_uslug: wybrane
+                        p_kategorie: payloadSpecjalizacji()
                     }
                 );
 

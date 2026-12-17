@@ -4977,7 +4977,7 @@ button:focus-visible {
     background: #fff7ed;
 }
 
-.wynik-wyceny-etykieta {
+.wynik-cena .wynik-wyceny-etykieta {
     margin: 0 0 6px;
 
     color: #9a3412;
@@ -4988,7 +4988,7 @@ button:focus-visible {
     letter-spacing: 0.04em;
 }
 
-.wynik-wyceny-przedzial {
+.wynik-cena .wynik-wyceny-przedzial {
     margin: 0 0 14px;
 
     color: #111827;
@@ -4998,7 +4998,7 @@ button:focus-visible {
     line-height: 1.2;
 }
 
-.wynik-wyceny-szczegoly {
+.wynik-cena .wynik-wyceny-szczegoly {
     margin: 0 0 14px;
     padding: 0;
 
@@ -5012,14 +5012,14 @@ button:focus-visible {
     margin-top: 4px;
 }
 
-.wynik-wyceny-haczyk {
+.wynik-cena .wynik-wyceny-haczyk {
     margin: 0 0 12px;
 
     color: #111827;
     font-weight: 600;
 }
 
-.wynik-wyceny-nota {
+.wynik-cena .wynik-wyceny-nota {
     margin: 0;
 
     color: #6b7280;

@@ -4966,6 +4966,67 @@ button:focus-visible {
     }
 }
 
+/* LC-16: karta wyceny orientacyjnej */
+.wynik-wyceny {
+    margin: 18px 0 20px;
+    padding: 22px 24px;
+
+    border: 1px solid #fed7aa;
+    border-radius: 14px;
+
+    background: #fff7ed;
+}
+
+.wynik-cena .wynik-wyceny-etykieta {
+    margin: 0 0 6px;
+
+    color: #9a3412;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.wynik-cena .wynik-wyceny-przedzial {
+    margin: 0 0 14px;
+
+    color: #111827;
+
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.wynik-cena .wynik-wyceny-szczegoly {
+    margin: 0 0 14px;
+    padding: 0;
+
+    list-style: none;
+
+    color: #374151;
+    font-size: 14px;
+}
+
+.wynik-wyceny-szczegoly li + li {
+    margin-top: 4px;
+}
+
+.wynik-cena .wynik-wyceny-haczyk {
+    margin: 0 0 12px;
+
+    color: #111827;
+    font-weight: 600;
+}
+
+.wynik-cena .wynik-wyceny-nota {
+    margin: 0;
+
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
 body.menu-zablokowane {
   overflow: hidden;
 }

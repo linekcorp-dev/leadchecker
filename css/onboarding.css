@@ -281,6 +281,8 @@ textarea {
 }
 
 .onboarding-uslugi-naglowek strong {
+    flex-shrink: 0;
+    white-space: nowrap;
     padding: 7px 11px;
 
     border-radius: 8px;

@@ -194,6 +194,96 @@
                     </div>
                 </section>
 
+                <div class="pulpit-komunikat" id="pulpit-komunikat" role="alert" hidden></div>
+
+                <div class="pulpit-baner-saldo" id="pulpit-baner-saldo" hidden>
+                    <div>
+                        <strong>Nie masz jeszcze LeadCoinów</strong>
+                        <p>
+                            Odblokowanie kontaktu do jednego leada kosztuje 1 LeadCoin.
+                            Doładuj portfel, aby przejąć pierwsze zgłoszenie.
+                        </p>
+                    </div>
+
+                    <a class="pulpit-przycisk pulpit-przycisk-glowny" href="portfel.html">
+                        Doładuj portfel
+                    </a>
+                </div>
+
+                <section class="pulpit-start">
+
+                    <article class="pulpit-karta" id="pulpit-karta-profil">
+                        <div class="pulpit-karta-naglowek">
+                            <div>
+                                <span>Pierwsze kroki</span>
+                                <h2>Uzupełnij profil biura</h2>
+                            </div>
+
+                            <strong class="pulpit-procent">
+                                <span id="pulpit-profil-procent">0</span>%
+                            </strong>
+                        </div>
+
+                        <div
+                            class="pulpit-pasek"
+                            role="progressbar"
+                            aria-label="Kompletność profilu"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="0"
+                            id="pulpit-profil-pasek"
+                        >
+                            <div class="pulpit-pasek-wypelnienie" id="pulpit-profil-wypelnienie"></div>
+                        </div>
+
+                        <p class="pulpit-karta-opis" id="pulpit-profil-opis">
+                            Pełny profil pomaga dopasować do Ciebie lepsze leady
+                            i buduje zaufanie sprzedających.
+                        </p>
+
+                        <ul class="pulpit-kroki" id="pulpit-profil-kroki"></ul>
+                    </article>
+
+                    <article class="pulpit-karta">
+                        <div class="pulpit-karta-naglowek">
+                            <div>
+                                <span>Na skróty</span>
+                                <h2>Szybkie akcje</h2>
+                            </div>
+                        </div>
+
+                        <nav class="pulpit-akcje" aria-label="Szybkie akcje">
+                            <a class="pulpit-akcja" href="leady.html">
+                                <strong>Przeglądaj leady</strong>
+                                <span>Zobacz zgłoszenia dopasowane do Twojego biura</span>
+                            </a>
+
+                            <a class="pulpit-akcja" href="portfel.html">
+                                <strong>Doładuj LeadCoin</strong>
+                                <span>Kup pakiet i odblokowuj kontakty</span>
+                            </a>
+
+                            <a class="pulpit-akcja" href="profil.html">
+                                <strong>Edytuj profil</strong>
+                                <span>Opis, logo, obszar działania i usługi</span>
+                            </a>
+
+                            <a
+                                class="pulpit-akcja"
+                                id="pulpit-akcja-wizytowka"
+                                href="#"
+                                target="_blank"
+                                rel="noopener"
+                                hidden
+                            >
+                                <strong>Zobacz swoją wizytówkę</strong>
+                                <span>Tak widzą Cię sprzedający</span>
+                            </a>
+                        </nav>
+                    </article>
+
+                </section>
+
                 <section class="panel-statystyki">
 
                     <article class="panel-karta-statystyka">
@@ -215,9 +305,9 @@
                     </article>
 
                     <article class="panel-karta-statystyka">
-                        <span>Ogłoszenia</span>
-                        <strong id="statystyka-ogloszenia">0</strong>
-                        <p>Aktywne oferty</p>
+                        <span>Profil biura</span>
+                        <strong><span id="statystyka-profil">0</span>%</strong>
+                        <p>Kompletność wizytówki</p>
                     </article>
 
                 </section>
@@ -270,4 +360,4 @@
 <script src="../js/pulpit.js"></script>
 <script src="../js/panel-menu.js"></script>
 </body>
-</html>
+</html>

@@ -1,0 +1,156 @@
+/* Wybór usług agencji K01–K12: ★ Główne / + Dodatkowe
+   Paleta: #0F172A, #2563EB, #10B981 */
+
+.wybor-uslug {
+    display: grid;
+    gap: 18px;
+}
+
+.wybor-uslug-naglowek {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.wybor-uslug-naglowek strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #0f172a;
+    font-size: 15px;
+}
+
+.wybor-uslug-naglowek p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.wybor-uslug-liczniki {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.wybor-uslug-licznik {
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.wybor-uslug-licznik.glowne {
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.wybor-uslug-licznik.glowne.komplet {
+    color: #ffffff;
+    background: #2563eb;
+}
+
+.wybor-uslug-licznik.dodatkowe {
+    color: #047857;
+    background: #ecfdf5;
+}
+
+.wybor-uslug-grupa {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.wybor-uslug-grupa legend {
+    margin-bottom: 10px;
+    padding: 0;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.wybor-uslug-siatka {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.wybor-uslug-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    color: #0f172a;
+    background: #ffffff;
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.wybor-uslug-chip:hover {
+    border-color: #94a3b8;
+}
+
+.wybor-uslug-chip:focus-visible {
+    outline: 3px solid #bfdbfe;
+    outline-offset: 2px;
+}
+
+.wybor-uslug-znak {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.wybor-uslug-chip.glowne {
+    border-color: #2563eb;
+    background: #eff6ff;
+    font-weight: 700;
+}
+
+.wybor-uslug-chip.glowne .wybor-uslug-znak {
+    border-color: #2563eb;
+    background: #2563eb;
+}
+
+.wybor-uslug-chip.dodatkowe {
+    border-color: #10b981;
+    background: #f0fdf9;
+}
+
+.wybor-uslug-chip.dodatkowe .wybor-uslug-znak {
+    border-color: #10b981;
+    background: #10b981;
+}
+
+@media (max-width: 560px) {
+    .wybor-uslug-naglowek {
+        flex-direction: column;
+    }
+
+    .wybor-uslug-liczniki {
+        justify-content: flex-start;
+    }
+
+    .wybor-uslug-siatka {
+        grid-template-columns: 1fr;
+    }
+}

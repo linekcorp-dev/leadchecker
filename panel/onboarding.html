@@ -46,8 +46,13 @@
                         type="tel"
                         id="onboarding-telefon"
                         autocomplete="tel"
+                        inputmode="tel"
+                        placeholder="+48 123 456 789"
                         required
                     >
+                    <small>
+                        Polski numer, 9 cyfr. Np. +48 123 456 789
+                    </small>
                 </div>
 
                 <div class="onboarding-pole">
@@ -59,7 +64,7 @@
                         id="onboarding-opis"
                         rows="5"
                         maxlength="1000"
-                        placeholder="Napisz kilka zdań o swoim biurze..."
+                        placeholder="Tutaj dodaj opis swojego biura/agencji nieruchomości..."
                         required
                     ></textarea>
 
@@ -170,6 +175,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../js/supabase-config.js"></script>
+    <script src="../js/telefon.js"></script>
     <script src="../js/onboarding.js"></script>
 
 </body>

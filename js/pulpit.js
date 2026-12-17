@@ -13,8 +13,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         "statystyka-saldo"
     );
 
-    const ogloszenia = document.getElementById(
-        "statystyka-ogloszenia"
+    const statystykaProfil = document.getElementById(
+        "statystyka-profil"
     );
 
     const lista = document.getElementById(
@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         !noweLeady ||
         !odblokowane ||
         !saldo ||
-        !ogloszenia ||
+        !statystykaProfil ||
         !lista ||
         !pustyStan
     ) {
@@ -232,6 +232,162 @@ function nazwaStatusu(status) {
         });
     }
 
+    function pokazBlad(tresc) {
+        const komunikat = document.getElementById(
+            "pulpit-komunikat"
+        );
+
+        if (!komunikat) {
+            return;
+        }
+
+        komunikat.textContent = tresc;
+        komunikat.hidden = false;
+    }
+
+    function obliczKrokiProfilu(agencja, liczbaMiejscowosci) {
+        const opis = String(agencja.opis || "").trim();
+
+        return [
+            {
+                nazwa: "Logo biura",
+                gotowe: Boolean(agencja.url_logo)
+            },
+            {
+                nazwa: "Opis biura (min. 100 znaków)",
+                gotowe: opis.length >= 100
+            },
+            {
+                nazwa: "Telefon kontaktowy",
+                gotowe: Boolean(
+                    String(agencja.telefon || "").trim()
+                )
+            },
+            {
+                nazwa: "Numer NIP",
+                gotowe: Boolean(
+                    String(agencja.nip || "").trim()
+                )
+            },
+            {
+                nazwa: "Obszar działania (miejscowości)",
+                gotowe: liczbaMiejscowosci > 0
+            },
+            {
+                nazwa: "Publiczna wizytówka",
+                gotowe:
+                    agencja.profil_publiczny === true &&
+                    Boolean(agencja.slug)
+            }
+        ];
+    }
+
+    function renderujProfil(agencja, liczbaMiejscowosci) {
+        const kroki = obliczKrokiProfilu(
+            agencja,
+            liczbaMiejscowosci
+        );
+
+        const gotowe = kroki.filter(
+            (krok) => krok.gotowe
+        ).length;
+
+        const procent = Math.round(
+            (gotowe / kroki.length) * 100
+        );
+
+        statystykaProfil.textContent = procent;
+
+        const procentKarta = document.getElementById(
+            "pulpit-profil-procent"
+        );
+
+        const pasek = document.getElementById(
+            "pulpit-profil-pasek"
+        );
+
+        const wypelnienie = document.getElementById(
+            "pulpit-profil-wypelnienie"
+        );
+
+        const opis = document.getElementById(
+            "pulpit-profil-opis"
+        );
+
+        const listaKrokow = document.getElementById(
+            "pulpit-profil-kroki"
+        );
+
+        if (procentKarta) {
+            procentKarta.textContent = procent;
+        }
+
+        if (pasek && wypelnienie) {
+            pasek.setAttribute(
+                "aria-valuenow",
+                String(procent)
+            );
+
+            wypelnienie.style.width = `${procent}%`;
+        }
+
+        if (opis && procent === 100) {
+            opis.textContent =
+                "Twój profil jest kompletny. Dbaj o aktualny opis i obszar działania.";
+        }
+
+        if (listaKrokow) {
+            listaKrokow.innerHTML = "";
+
+            kroki.forEach((krok) => {
+                const element = document.createElement("li");
+
+                element.className = krok.gotowe
+                    ? "pulpit-krok gotowy"
+                    : "pulpit-krok";
+
+                const znacznik = document.createElement("span");
+
+                znacznik.className = "pulpit-krok-znacznik";
+                znacznik.setAttribute("aria-hidden", "true");
+                znacznik.textContent = krok.gotowe ? "✓" : "";
+
+                const nazwa = document.createElement("span");
+
+                nazwa.textContent = krok.nazwa;
+
+                element.append(znacznik, nazwa);
+
+                if (!krok.gotowe) {
+                    const link = document.createElement("a");
+
+                    link.href = "profil.html";
+                    link.textContent = "Uzupełnij";
+
+                    element.appendChild(link);
+                }
+
+                listaKrokow.appendChild(element);
+            });
+        }
+
+        const wizytowka = document.getElementById(
+            "pulpit-akcja-wizytowka"
+        );
+
+        if (
+            wizytowka &&
+            agencja.profil_publiczny === true &&
+            agencja.slug
+        ) {
+            wizytowka.href =
+                "https://leadchecker.pl/agencja/" +
+                encodeURIComponent(agencja.slug);
+
+            wizytowka.hidden = false;
+        }
+    }
+
     try {
         const wynikSesji = await klient.auth.getSession();
 
@@ -247,7 +403,9 @@ function nazwaStatusu(status) {
 
         const wynikAgencji = await klient
             .from("agencje")
-            .select("id")
+            .select(
+                "id, nip, telefon, opis, url_logo, slug, profil_publiczny"
+            )
             .eq(
                 "id_wlasciciela",
                 idUzytkownika
@@ -273,7 +431,7 @@ function nazwaStatusu(status) {
             wynikNowych,
             wynikOdblokowanych,
             wynikSalda,
-            wynikOgloszen,
+            wynikMiejscowosci,
             wynikOstatnich
         ] = await Promise.all([
             klient
@@ -319,10 +477,10 @@ function nazwaStatusu(status) {
                     "id_agencji",
                     idAgencji
                 )
-                .single(),
+                .maybeSingle(),
 
             klient
-                .from("ogloszenia_agencji")
+                .from("miejscowosci_agencji")
                 .select(
                     "id",
                     {
@@ -333,10 +491,6 @@ function nazwaStatusu(status) {
                 .eq(
                     "id_agencji",
                     idAgencji
-                )
-                .eq(
-                    "status",
-                    "active"
                 ),
 
             klient.rpc(
@@ -359,8 +513,8 @@ function nazwaStatusu(status) {
             throw wynikSalda.error;
         }
 
-        if (wynikOgloszen.error) {
-            throw wynikOgloszen.error;
+        if (wynikMiejscowosci.error) {
+            throw wynikMiejscowosci.error;
         }
 
         if (wynikOstatnich.error) {
@@ -373,11 +527,26 @@ function nazwaStatusu(status) {
         odblokowane.textContent =
             wynikOdblokowanych.count || 0;
 
-        saldo.textContent =
-            wynikSalda.data.saldo || 0;
+        const aktualneSaldo =
+            Number(
+                wynikSalda.data &&
+                wynikSalda.data.saldo
+            ) || 0;
 
-        ogloszenia.textContent =
-            wynikOgloszen.count || 0;
+        saldo.textContent = aktualneSaldo;
+
+        const banerSaldo = document.getElementById(
+            "pulpit-baner-saldo"
+        );
+
+        if (banerSaldo) {
+            banerSaldo.hidden = aktualneSaldo > 0;
+        }
+
+        renderujProfil(
+            wynikAgencji.data,
+            wynikMiejscowosci.count || 0
+        );
 
         renderujLeady(
             wynikOstatnich.data || []
@@ -387,5 +556,9 @@ function nazwaStatusu(status) {
             "Błąd ładowania pulpitu:",
             error
         );
+
+        pokazBlad(
+            "Nie udało się wczytać wszystkich danych pulpitu. Odśwież stronę lub spróbuj ponownie za chwilę."
+        );
     }
-});
+});

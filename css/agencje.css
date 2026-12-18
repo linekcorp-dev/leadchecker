@@ -13,21 +13,21 @@
     background:
         radial-gradient(
             circle at 90% 5%,
-            rgba(249, 115, 22, 0.14),
+            rgb(37 99 235 / 0.25),
             transparent 30%
         ),
         linear-gradient(
             135deg,
-            #102840,
-            #173a59
+            var(--ds-granat),
+            var(--ds-grafit)
         );
 
-    color: #ffffff;
+    color: #FFFFFF;
 }
 
 .agencje-etykieta,
 .agencje-nadtytul {
-    color: #f97316;
+    color: var(--ds-akcent);
 
     font-size: 12px;
     font-weight: 700;
@@ -41,7 +41,7 @@
 
     margin: 10px 0 18px;
 
-    color: #ffffff;
+    color: #FFFFFF;
 
     font-size: clamp(38px, 5vw, 58px);
     line-height: 1.08;
@@ -49,14 +49,18 @@
     letter-spacing: -0.045em;
 }
 
+.agencje-hero .agencje-etykieta {
+    color: var(--ds-akcent-tlo);
+}
+
 .agencje-hero h1 strong {
-    color: #fb923c;
+    color: var(--ds-akcent-tlo);
 }
 
 .agencje-hero > .agencje-kontener > p {
     max-width: 700px;
 
-    color: #d0d5dd;
+    color: var(--ds-ramka-mocna);
 
     font-size: 15px;
     line-height: 1.75;
@@ -76,7 +80,7 @@
     gap: 12px;
 
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 16px;
+    border-radius: var(--ds-radius-lg);
 
     background: rgba(255, 255, 255, 0.08);
 }
@@ -90,7 +94,7 @@
 
     margin-bottom: 7px;
 
-    color: #ffffff;
+    color: #FFFFFF;
 
     font-size: 12px;
     font-weight: 700;
@@ -103,20 +107,20 @@
     padding: 0 15px;
 
     border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 10px;
+    border-radius: var(--ds-radius-sm);
 
-    background: #ffffff;
-    color: #172f49;
+    background: #FFFFFF;
+    color: var(--ds-granat);
 
     outline: none;
 }
 
 .agencje-filtr input:focus {
-    border-color: #f97316;
+    border-color: var(--ds-akcent);
 
     box-shadow:
         0 0 0 3px
-        rgba(249, 115, 22, 0.15);
+        rgba(37, 99, 235, 0.15);
 }
 
 .agencje-szukaj-przycisk {
@@ -125,10 +129,10 @@
     padding: 0 24px;
 
     border: 0;
-    border-radius: 10px;
+    border-radius: var(--ds-radius-sm);
 
-    background: #f97316;
-    color: #ffffff;
+    background: var(--ds-akcent);
+    color: #FFFFFF;
 
     font-weight: 700;
 
@@ -136,7 +140,7 @@
 }
 
 .agencje-szukaj-przycisk:hover {
-    background: #ea580c;
+    background: var(--ds-akcent-ciemny);
 }
 
 .agencje-match {
@@ -144,7 +148,7 @@
     padding: 22px;
 
     border: 1px solid rgba(255, 255, 255, 0.13);
-    border-radius: 16px;
+    border-radius: var(--ds-radius-lg);
 
     background: rgba(255, 255, 255, 0.08);
 }
@@ -163,7 +167,7 @@
 
     margin-bottom: 5px;
 
-    color: #fb923c;
+    color: var(--ds-akcent-tlo);
 
     font-size: 10px;
     font-weight: 800;
@@ -174,7 +178,7 @@
 .agencje-match-naglowek h2 {
     margin: 0 0 5px;
 
-    color: #ffffff;
+    color: #FFFFFF;
 
     font-size: 20px;
 }
@@ -182,7 +186,7 @@
 .agencje-match-naglowek p {
     margin: 0;
 
-    color: #cbd5e1;
+    color: var(--ds-ramka-mocna);
 
     font-size: 12px;
     line-height: 1.6;
@@ -194,7 +198,7 @@
     padding: 10px 12px;
 
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 10px;
+    border-radius: var(--ds-radius-sm);
 
     background: rgba(255, 255, 255, 0.08);
 
@@ -204,13 +208,13 @@
 .agencje-match-licznik strong {
     display: block;
 
-    color: #ffffff;
+    color: #FFFFFF;
 
     font-size: 17px;
 }
 
 .agencje-match-licznik span {
-    color: #aebdca;
+    color: var(--ds-tekst-4);
 
     font-size: 9px;
     font-weight: 700;
@@ -221,11 +225,11 @@
     margin-bottom: 12px;
     padding: 10px 12px;
 
-    border: 1px solid rgba(251, 146, 60, 0.35);
-    border-radius: 9px;
+    border: 1px solid rgba(37, 99, 235, 0.35);
+    border-radius: var(--ds-radius-sm);
 
-    background: rgba(249, 115, 22, 0.13);
-    color: #ffedd5;
+    background: rgba(37, 99, 235, 0.13);
+    color: var(--ds-akcent-tlo);
 
     font-size: 11px;
     line-height: 1.5;
@@ -243,7 +247,7 @@
 
     padding: 18px;
 
-    color: #cbd5e1;
+    color: var(--ds-ramka-mocna);
 
     font-size: 12px;
     text-align: center;
@@ -261,9 +265,9 @@
     gap: 9px;
 
     border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 10px;
+    border-radius: var(--ds-radius-sm);
 
-    color: #e5edf4;
+    color: var(--ds-ramka);
     background: rgba(255, 255, 255, 0.06);
 
     text-align: left;
@@ -277,13 +281,13 @@
 }
 
 .agencje-match-opcja:hover {
-    border-color: rgba(251, 146, 60, 0.55);
+    border-color: rgba(37, 99, 235, 0.55);
     background: rgba(255, 255, 255, 0.1);
 }
 
 .agencje-match-opcja.wybrana {
-    border-color: #fb923c;
-    background: rgba(249, 115, 22, 0.16);
+    border-color: var(--ds-akcent);
+    background: rgba(37, 99, 235, 0.16);
 
     transform: translateY(-1px);
 }
@@ -299,15 +303,15 @@
 
     border-radius: 7px;
 
-    color: #ffffff;
-    background: #315d7f;
+    color: #FFFFFF;
+    background: var(--ds-grafit);
 
     font-size: 9px;
     font-weight: 800;
 }
 
 .agencje-match-opcja.wybrana .agencje-match-kod {
-    background: #f97316;
+    background: var(--ds-akcent);
 }
 
 .agencje-match-nazwa {
@@ -331,8 +335,8 @@
 
     border-radius: 50%;
 
-    color: #ffffff;
-    background: #f97316;
+    color: #FFFFFF;
+    background: var(--ds-akcent);
 
     font-size: 10px;
     font-weight: 800;
@@ -350,7 +354,7 @@
 }
 
 .agencje-match-stopka > span {
-    color: #aebdca;
+    color: var(--ds-tekst-4);
 
     font-size: 10px;
     line-height: 1.5;
@@ -362,7 +366,7 @@
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 8px;
 
-    color: #ffffff;
+    color: #FFFFFF;
     background: transparent;
 
     font-size: 10px;
@@ -380,7 +384,7 @@
 
     padding: 65px 20px 90px;
 
-    background: #f3f4f6;
+    background: var(--ds-tlo);
 }
 
 .agencje-lista-naglowek {
@@ -395,7 +399,7 @@
 .agencje-lista-naglowek h2 {
     margin: 6px 0 0;
 
-    color: #172f49;
+    color: var(--ds-granat);
 
     font-size: clamp(
         27px,
@@ -405,7 +409,7 @@
 }
 
 .agencje-lista-naglowek p {
-    color: #667085;
+    color: var(--ds-tekst-3);
 
     font-size: 13px;
     font-weight: 600;
@@ -431,14 +435,14 @@
     display: flex;
     flex-direction: column;
 
-    border: 1px solid #e4e7ec;
-    border-radius: 17px;
+    border: 1px solid var(--ds-ramka);
+    border-radius: var(--ds-radius);
 
-    background: #ffffff;
+    background: #FFFFFF;
 
     box-shadow:
         0 10px 30px
-        rgba(23, 47, 73, 0.06);
+        rgba(15, 23, 42, 0.06);
 
     transition:
         transform 180ms ease,
@@ -449,11 +453,11 @@
 .agencje-karta:hover {
     transform: translateY(-3px);
 
-    border-color: #d0d5dd;
+    border-color: var(--ds-ramka-mocna);
 
     box-shadow:
         0 18px 40px
-        rgba(23, 47, 73, 0.1);
+        rgba(15, 23, 42, 0.1);
 }
 
 .agencje-karta-gora {
@@ -473,10 +477,10 @@
 
     overflow: hidden;
 
-    border: 1px solid #eaecf0;
-    border-radius: 14px;
+    border: 1px solid var(--ds-ramka);
+    border-radius: var(--ds-radius);
 
-    background: #ffffff;
+    background: #FFFFFF;
 }
 
 .agencje-karta-logo img {
@@ -489,7 +493,7 @@
 }
 
 .agencje-karta-logo span {
-    color: #173a59;
+    color: var(--ds-granat);
 
     font-size: 19px;
     font-weight: 800;
@@ -502,7 +506,7 @@
 .agencje-karta-dane h3 {
     margin: 0;
 
-    color: #172f49;
+    color: var(--ds-granat);
 
     font-size: 17px;
     line-height: 1.35;
@@ -513,7 +517,7 @@
 
     overflow: hidden;
 
-    color: #667085;
+    color: var(--ds-tekst-3);
 
     font-size: 12px;
 
@@ -525,10 +529,10 @@
     margin-top: 18px;
     padding: 14px;
 
-    border: 1px solid #dce7ef;
-    border-radius: 11px;
+    border: 1px solid var(--ds-ramka);
+    border-radius: var(--ds-radius);
 
-    background: #f8fbfd;
+    background: var(--ds-tlo);
 }
 
 .agencje-karta-match-gora {
@@ -539,7 +543,7 @@
 }
 
 .agencje-karta-match-gora strong {
-    color: #173a59;
+    color: var(--ds-granat);
 
     font-size: 25px;
     line-height: 1;
@@ -547,7 +551,7 @@
 }
 
 .agencje-karta-match-gora span {
-    color: #667085;
+    color: var(--ds-tekst-3);
 
     font-size: 9px;
     font-weight: 800;
@@ -564,7 +568,7 @@
 
     border-radius: 999px;
 
-    background: #e7edf2;
+    background: var(--ds-ramka);
 }
 
 .agencje-karta-match-pasek span {
@@ -573,22 +577,22 @@
 
     border-radius: inherit;
 
-    background: #397fb4;
+    background: var(--ds-akcent);
 }
 
 .agencje-karta-match.bardzo-wysoki
 .agencje-karta-match-pasek span {
-    background: #067647;
+    background: var(--ds-sukces);
 }
 
 .agencje-karta-match.sredni
 .agencje-karta-match-pasek span {
-    background: #f97316;
+    background: var(--ds-ostrz-tekst);
 }
 
 .agencje-karta-match.niski
 .agencje-karta-match-pasek span {
-    background: #98a2b3;
+    background: var(--ds-tekst-4);
 }
 
 .agencje-karta-match small {
@@ -596,7 +600,7 @@
 
     margin-top: 8px;
 
-    color: #98a2b3;
+    color: var(--ds-tekst-4);
 
     font-size: 9px;
     font-weight: 700;
@@ -606,7 +610,7 @@
 .agencje-karta-opis {
     margin: 20px 0;
 
-    color: #475467;
+    color: var(--ds-tekst-2);
 
     font-size: 13px;
     line-height: 1.7;
@@ -625,8 +629,8 @@
 
     border-radius: 999px;
 
-    background: #f2f4f7;
-    color: #475467;
+    background: var(--ds-neutral-tlo);
+    color: var(--ds-tekst-2);
 
     font-size: 10px;
     font-weight: 600;
@@ -641,11 +645,11 @@
     justify-content: space-between;
     gap: 12px;
 
-    border-top: 1px solid #eaecf0;
+    border-top: 1px solid var(--ds-ramka);
 }
 
 .agencje-karta-dol > span {
-    color: #98a2b3;
+    color: var(--ds-tekst-4);
 
     font-size: 10px;
     font-weight: 600;
@@ -662,15 +666,15 @@
 
     border-radius: 8px;
 
-    background: #f97316;
-    color: #ffffff;
+    background: var(--ds-akcent);
+    color: #FFFFFF;
 
     font-size: 11px;
     font-weight: 700;
 }
 
 .agencje-karta-dol a:hover {
-    background: #ea580c;
+    background: var(--ds-akcent-ciemny);
 }
 
 .agencje-loader {
@@ -681,7 +685,7 @@
     align-items: center;
     gap: 13px;
 
-    color: #667085;
+    color: var(--ds-tekst-3);
 
     font-size: 13px;
 }
@@ -690,8 +694,8 @@
     width: 36px;
     height: 36px;
 
-    border: 4px solid #e4e7ec;
-    border-top-color: #f97316;
+    border: 4px solid var(--ds-ramka);
+    border-top-color: var(--ds-akcent);
     border-radius: 50%;
 
     animation:
@@ -711,10 +715,10 @@
 .agencje-blad {
     padding: 55px 25px;
 
-    border: 1px dashed #d0d5dd;
-    border-radius: 16px;
+    border: 1px dashed var(--ds-ramka-mocna);
+    border-radius: var(--ds-radius-lg);
 
-    background: #ffffff;
+    background: #FFFFFF;
 
     text-align: center;
 }
@@ -722,12 +726,12 @@
 .agencje-pusto h3 {
     margin: 0 0 8px;
 
-    color: #344054;
+    color: var(--ds-tekst-2);
 }
 
 .agencje-pusto p,
 .agencje-blad {
-    color: #667085;
+    color: var(--ds-tekst-3);
 
     font-size: 13px;
 }

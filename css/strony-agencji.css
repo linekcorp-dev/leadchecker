@@ -1,0 +1,180 @@
+/* ==========================================================
+   LeadChecker – skórka Design Systemu dla stron dla biur
+   (agenci, agencje, agencja/profil).
+   Ładowana PO css/style.css i css/strony-sprzedajacego.css
+   (ta druga mapuje stare zmienne --lc-* na tokeny --ds-*
+   oraz stylizuje wspólny nagłówek i stopkę).
+   Działa tylko na <body class="ds-sprzedajacy ds-agencji">.
+   Tylko warstwa wizualna: bez zmian w HTML-u formularzy i JS.
+   ========================================================== */
+
+/* ---------- Typografia sekcji (zamiast czystej czerni) ---------- */
+
+.ds-agencji .co-zawiera-lead h2,
+.ds-agencji .dlaczego-warto h2,
+.ds-agencji .kogo-szukamy h2,
+.ds-agencji .opinie-agentow-naglowek h2,
+.ds-agencji .faq-agenci-naglowek h2,
+.ds-agencji .formularz-agentow-wprowadzenie h2 {
+  color: var(--ds-tekst);
+  font-weight: 700;
+}
+
+.ds-agencji .hero-agenci-etykieta,
+.ds-agencji .opinie-agentow-etykieta,
+.ds-agencji .faq-agenci-etykieta,
+.ds-agencji .formularz-agentow-etykieta {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ds-agencji .opinie-agentow-etykieta,
+.ds-agencji .faq-agenci-etykieta,
+.ds-agencji .formularz-agentow-etykieta { color: var(--ds-akcent); }
+
+/* ---------- Hero „Dla agentów” ---------- */
+
+.ds-agencji .hero-agenci {
+  background-color: var(--ds-granat);
+}
+
+/* akcenty na granacie: jasny token zamiast pomarańczu */
+.ds-agencji .hero-agenci h1 strong,
+.ds-agencji .hero-agenci-zalety span::before { color: var(--ds-akcent-tlo); }
+
+/* ---------- Przyciski (CTA = tylko #2563EB) ---------- */
+
+.ds-agencji .przycisk-glowny,
+.ds-agencji .przycisk-drugi,
+.ds-agencji .CTA-agenci a,
+.ds-agencji .formularz-agentow-przycisk {
+  min-height: var(--ds-wys-kontrolki);
+  border-radius: var(--ds-radius-sm);
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ds-agencji .przycisk-glowny,
+.ds-agencji .CTA-agenci a,
+.ds-agencji .formularz-agentow-przycisk {
+  border-color: var(--ds-akcent);
+  background: var(--ds-akcent);
+  color: #FFFFFF;
+  box-shadow: var(--ds-cien-sm);
+}
+
+.ds-agencji .przycisk-glowny:hover,
+.ds-agencji .CTA-agenci a:hover,
+.ds-agencji .formularz-agentow-przycisk:hover {
+  border-color: var(--ds-akcent-ciemny);
+  background: var(--ds-akcent-ciemny);
+  transform: none;
+}
+
+.ds-agencji .przycisk-glowny:focus-visible,
+.ds-agencji .przycisk-drugi:focus-visible,
+.ds-agencji .CTA-agenci a:focus-visible,
+.ds-agencji .formularz-agentow-przycisk:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus);
+}
+
+.ds-agencji .przycisk-drugi:hover { color: var(--ds-granat); }
+
+/* ---------- Karty: opinie, FAQ, formularz ---------- */
+
+.ds-agencji .opinia-agenta,
+.ds-agencji .formularz-agentow-panel {
+  border: 1px solid var(--ds-ramka);
+  border-radius: var(--ds-radius);
+  background: var(--ds-karta);
+  box-shadow: var(--ds-cien-sm);
+}
+
+.ds-agencji .opinia-agenta:hover {
+  border-color: var(--ds-ramka-mocna);
+  box-shadow: var(--ds-cien);
+  transform: none;
+}
+
+.ds-agencji .opinia-agenta h3 { color: var(--ds-tekst); }
+.ds-agencji .opinia-agenta-ocena { color: var(--ds-akcent); }
+
+.ds-agencji .faq-agenci-element { border-bottom-color: var(--ds-ramka); }
+.ds-agencji .faq-agenci-pytanie:hover,
+.ds-agencji .faq-agenci-element.aktywny .faq-agenci-pytanie { color: var(--ds-akcent); }
+
+.ds-agencji .kogo-szukamy li::before { border-color: var(--ds-akcent); }
+.ds-agencji .co-zawiera-lead li::before { color: var(--ds-akcent); }
+
+.ds-agencji .formularz-agentow-informacja {
+  border-left-color: var(--ds-akcent);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-akcent-tlo);
+}
+
+/* ---------- Pola formularza „Dołącz” ---------- */
+
+.ds-agencji .formularz-agentow-pole label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ds-tekst);
+}
+
+.ds-agencji .formularz-agentow-pole input,
+.ds-agencji .formularz-agentow-pole select,
+.ds-agencji .formularz-agentow-pole textarea {
+  border: 1px solid var(--ds-ramka-mocna);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-karta);
+  color: var(--ds-tekst);
+  font-family: var(--ds-font);
+  font-size: 14px;
+}
+
+.ds-agencji .formularz-agentow-pole input,
+.ds-agencji .formularz-agentow-pole select { min-height: var(--ds-wys-kontrolki); }
+
+.ds-agencji .formularz-agentow-pole input:focus,
+.ds-agencji .formularz-agentow-pole select:focus,
+.ds-agencji .formularz-agentow-pole textarea:focus {
+  outline: none;
+  border-color: var(--ds-akcent);
+  box-shadow: var(--ds-focus);
+}
+
+/* Zgoda RODO – wygląd jak .ds-zgoda (treść i pole bez zmian) */
+.ds-agencji .formularz-agentow-zgoda {
+  padding: 12px 14px;
+  border: 1px solid var(--ds-ramka);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-tlo);
+  color: var(--ds-tekst-2);
+}
+
+.ds-agencji .formularz-agentow-zgoda input { accent-color: var(--ds-akcent); }
+.ds-agencji .formularz-agentow-zgoda a { color: var(--ds-akcent); }
+
+/* ---------- Wizytówka agencji (agencja/profil.html) ---------- */
+
+.ds-agencji .wizytowka {
+  --w-granat: var(--ds-granat);
+  --w-grafit: var(--ds-grafit);
+  --w-tekst-2: var(--ds-tekst-3);
+  --w-tlo: var(--ds-tlo);
+  --w-ramka: var(--ds-ramka);
+  --w-akcent: var(--ds-akcent);
+  --w-akcent-ciemny: var(--ds-akcent-ciemny);
+  --w-akcent-tlo: var(--ds-akcent-tlo);
+  --w-sukces: var(--ds-sukces);
+  font-family: var(--ds-font);
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 720px) {
+  .ds-agencji .CTA-agenci a,
+  .ds-agencji .formularz-agentow-przycisk { width: 100%; justify-content: center; }
+}

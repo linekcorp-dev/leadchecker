@@ -9,6 +9,7 @@
     <meta name="robots" content="noindex, nofollow">
 
     <link rel="stylesheet" href="../css/panel.css">
+    <link rel="stylesheet" href="../css/panel-profil.css">
 </head>
 
 <body>
@@ -172,13 +173,15 @@
 
             </header>
 
-            <main class="panel-tresc">
+            <main class="panel-tresc profil-strona">
 
                 <section class="profil-naglowek">
                     <div>
-                        <span class="panel-sekcja-etykieta">
-                            Ustawienia
-                        </span>
+                        <nav class="profil-okruszki" aria-label="Ścieżka">
+                            <span>Ustawienia</span>
+                            <span aria-hidden="true">/</span>
+                            <span>Mój profil</span>
+                        </nav>
 
                         <h1>Mój profil</h1>
 
@@ -187,170 +190,266 @@
                             i ustawieniami dopasowywania leadów.
                         </p>
                     </div>
-                </section>
 
-                <section
-                    class="profil-publiczny-karta"
-                    id="profil-publiczny-karta"
-                    hidden
-                >
-                    <div class="profil-publiczny-tresc">
-
-                        <div class="profil-publiczny-ikona">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M14 5H19V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M19 5L11 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M19 13V19C19 20.1 18.1 21 17 21H5C3.9 21 3 20.1 3 19V7C3 5.9 3.9 5 5 5H11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-                        </div>
-
-                        <div class="profil-publiczny-info">
-
-                            <div class="profil-publiczny-naglowek">
-                                <span class="panel-sekcja-etykieta">
-                                    Profil publiczny
-                                </span>
-
-                                <span
-                                    class="profil-publiczny-status"
-                                    id="profil-publiczny-status"
-                                >
-                                    Aktywny
-                                </span>
-                            </div>
-
-                            <h2>
-                                Twój publiczny profil
-                            </h2>
-
-                            <p>
-                                To tę stronę mogą zobaczyć klienci odwiedzający
-                                profil Twojej agencji w LeadChecker.
-                            </p>
-
-                            <div
-                                class="profil-publiczny-url"
-                                id="profil-publiczny-url"
-                            ></div>
-
-                        </div>
-
-                    </div>
-
-                    <a
-                        class="profil-publiczny-przycisk"
-                        id="profil-publiczny-przycisk"
-                        href="#"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        hidden
+                    <button
+                        type="submit"
+                        form="profil-formularz"
+                        class="profil-przycisk-glowny profil-zapisz-gora"
+                        data-zapisz
                     >
-                        Zobacz profil
-                    </a>
+                        Zapisz zmiany
+                    </button>
                 </section>
+
+                <div class="profil-zakladki" role="tablist" aria-label="Sekcje profilu">
+                    <button
+                        type="button"
+                        class="profil-zakladka aktywna"
+                        role="tab"
+                        id="zakladka-przycisk-dane"
+                        aria-controls="zakladka-dane"
+                        aria-selected="true"
+                        data-zakladka="dane"
+                    >
+                        Dane i wizytówka
+                    </button>
+
+                    <button
+                        type="button"
+                        class="profil-zakladka"
+                        role="tab"
+                        id="zakladka-przycisk-match"
+                        aria-controls="zakladka-match"
+                        aria-selected="false"
+                        data-zakladka="match"
+                    >
+                        Dopasowanie Perfect Match
+                        <span class="profil-zakladka-licznik" id="profil-zakladka-licznik">0 / 12</span>
+                    </button>
+                </div>
 
                 <form id="profil-formularz">
 
-                    <section class="profil-karta">
+                    <div
+                        class="profil-zakladka-panel"
+                        id="zakladka-dane"
+                        role="tabpanel"
+                        aria-labelledby="zakladka-przycisk-dane"
+                    >
 
-                        <div class="profil-karta-naglowek">
-                            <h2>Dane agencji</h2>
+                        <section class="profil-karta profil-wizytowka">
 
-                            <p>
-                                Podstawowe informacje widoczne
-                                w systemie LeadChecker.
-                            </p>
-                        </div>
-
-                        <div class="profil-siatka">
-
-                            <div class="profil-pole">
-                                <label for="profil-nazwa">
-                                    Nazwa firmy
-                                </label>
-
-                                <input
-                                    type="text"
-                                    id="profil-nazwa"
-                                    disabled
-                                >
+                            <div class="profil-karta-naglowek">
+                                <h2>Profil publiczny i wizytówka</h2>
                             </div>
 
-                            <div class="profil-pole">
-                                <label for="profil-email">
-                                    E mail
-                                </label>
+                            <div class="profil-wizytowka-tresc">
 
-                                <input
-                                    type="email"
-                                    id="profil-email"
-                                    disabled
+                                <div class="profil-logo-upload">
+
+                                    <input
+                                        class="profil-logo-input"
+                                        type="file"
+                                        id="profil-logo"
+                                        accept="image/jpeg,image/png,image/webp"
+                                    >
+
+                                    <label
+                                        class="profil-logo-wybierz"
+                                        for="profil-logo"
+                                        title="JPG, PNG lub WEBP. Maksymalnie 5 MB."
+                                    >
+                                        <div class="profil-logo-podglad">
+
+                                            <img
+                                                id="profil-logo-podglad"
+                                                alt="Logo agencji"
+                                                hidden
+                                            >
+
+                                            <span id="profil-logo-placeholder">
+                                                LOGO
+                                            </span>
+
+                                        </div>
+
+                                        <span class="profil-logo-akcja">
+                                            Zmień logo
+                                        </span>
+                                    </label>
+
+                                </div>
+
+                                <div class="profil-wizytowka-info">
+
+                                    <div class="profil-wizytowka-nazwa">
+                                        <h3 id="profil-wizytowka-nazwa">Twoja agencja</h3>
+
+                                        <span
+                                            class="profil-publiczny-status"
+                                            id="profil-publiczny-status"
+                                        >
+                                            Aktywny
+                                        </span>
+                                    </div>
+
+                                    <div
+                                        class="profil-publiczny-karta"
+                                        id="profil-publiczny-karta"
+                                        hidden
+                                    >
+                                        <div
+                                            class="profil-publiczny-url"
+                                            id="profil-publiczny-url"
+                                        ></div>
+
+                                        <button
+                                            type="button"
+                                            class="profil-kopiuj"
+                                            id="profil-kopiuj-link"
+                                            hidden
+                                        >
+                                            Kopiuj link
+                                        </button>
+                                    </div>
+
+                                    <small class="profil-wizytowka-podpowiedz">
+                                        Logo: JPG, PNG lub WEBP, maksymalnie 5 MB.
+                                    </small>
+
+                                </div>
+
+                                <a
+                                    class="profil-publiczny-przycisk"
+                                    id="profil-publiczny-przycisk"
+                                    href="#"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    hidden
                                 >
+                                    Zobacz wizytówkę ↗
+                                </a>
+
                             </div>
 
-                            <div class="profil-pole">
-                                <label for="profil-nip">
-                                    NIP
-                                </label>
+                        </section>
 
-                                <input
-                                    type="text"
-                                    id="profil-nip"
-                                    disabled
-                                >
+                        <section class="profil-karta">
+
+                            <div class="profil-karta-naglowek">
+                                <h2>Dane agencji</h2>
+
+                                <p>
+                                    Podstawowe dane kontaktowe i formalne Twojego biura.
+                                </p>
                             </div>
 
-                            <div class="profil-pole">
-                                <label for="profil-telefon">
-                                    Numer telefonu
+                            <div class="profil-siatka">
+
+                                <div class="profil-pole">
+                                    <label for="profil-nazwa">
+                                        Nazwa firmy
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="profil-nazwa"
+                                        disabled
+                                    >
+                                </div>
+
+                                <div class="profil-pole">
+                                    <label for="profil-email">
+                                        E-mail
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="profil-email"
+                                        disabled
+                                    >
+                                </div>
+
+                                <div class="profil-pole">
+                                    <label for="profil-nip">
+                                        NIP
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="profil-nip"
+                                        disabled
+                                    >
+                                </div>
+
+                                <div class="profil-pole">
+                                    <label for="profil-telefon">
+                                        Numer telefonu
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="profil-telefon"
+                                        autocomplete="tel"
+                                        inputmode="tel"
+                                        placeholder="+48 123 456 789"
+                                        required
+                                    >
+                                </div>
+
+                            </div>
+
+                            <div class="profil-pole profil-pole-pelne">
+                                <label for="profil-opis">
+                                    Biogram firmy
                                 </label>
 
-                                <input
-                                    type="tel"
-                                    id="profil-telefon"
-                                    autocomplete="tel"
-                                    inputmode="tel"
-                                    placeholder="+48 123 456 789"
+                                <textarea
+                                    id="profil-opis"
+                                    rows="5"
+                                    maxlength="1000"
                                     required
-                                >
+                                ></textarea>
+
+                                <div class="profil-pole-stopka">
+                                    <small>
+                                        Minimum 20 znaków.
+                                    </small>
+
+                                    <small
+                                        class="profil-licznik-znakow"
+                                        id="profil-opis-licznik"
+                                        aria-live="polite"
+                                    >0 / 1000 znaków</small>
+                                </div>
                             </div>
 
-                        </div>
+                        </section>
 
-                        <div class="profil-pole profil-pole-pelne">
-                            <label for="profil-opis">
-                                Biogram firmy
-                            </label>
-
-                            <textarea
-                                id="profil-opis"
-                                rows="6"
-                                maxlength="1000"
-                                required
-                            ></textarea>
-
-                            <small>
-                                Minimum 20 znaków.
-                            </small>
-                        </div>
-
-                    </section>
-
-                         <section class="profil-karta">
+                        <section class="profil-karta">
 
                             <div class="profil-karta-naglowek">
                                 <h2>Obszar działania</h2>
 
                                 <p>
-                                    Dodaj miejscowości, w których Twoja agencja
+                                    Miejscowości, w których Twoja agencja
                                     obsługuje właścicieli nieruchomości.
                                 </p>
                             </div>
 
-                            <div class="profil-miejscowosc-dodawanie">
+                            <div class="profil-tagi">
 
-                                <div class="profil-pole">
-                                    <label for="profil-miejscowosc">
+                                <div
+                                    class="profil-miejscowosci"
+                                    id="profil-miejscowosci"
+                                ></div>
+
+                                <div class="profil-miejscowosc-dodawanie">
+
+                                    <label
+                                        class="profil-ukryte"
+                                        for="profil-miejscowosc"
+                                    >
                                         Miejscowość
                                     </label>
 
@@ -358,27 +457,23 @@
                                         type="text"
                                         id="profil-miejscowosc"
                                         list="profil-lista-miejscowosci"
-                                        placeholder="Np. Radom"
+                                        placeholder="Wpisz miejscowość, np. Radom"
                                         autocomplete="off"
                                     >
 
                                     <datalist id="profil-lista-miejscowosci"></datalist>
+
+                                    <button
+                                        class="profil-miejscowosc-dodaj"
+                                        type="button"
+                                        id="profil-miejscowosc-dodaj"
+                                    >
+                                        + Dodaj
+                                    </button>
+
                                 </div>
 
-                                <button
-                                    class="profil-miejscowosc-dodaj"
-                                    type="button"
-                                    id="profil-miejscowosc-dodaj"
-                                >
-                                    Dodaj miejscowość
-                                </button>
-
                             </div>
-
-                            <div
-                                class="profil-miejscowosci"
-                                id="profil-miejscowosci"
-                            ></div>
 
                             <p
                                 class="profil-miejscowosci-pusty"
@@ -390,133 +485,92 @@
 
                         </section>
 
-                    <section class="profil-karta">
-
-                        <div class="profil-karta-naglowek">
-                            <h2>Logo firmy</h2>
-
-                            <p>
-                                Logo będzie używane jako avatar
-                                Twojego konta.
-                            </p>
-                        </div>
-
-                        <div class="profil-logo-upload">
-
-                            <input
-                                class="profil-logo-input"
-                                type="file"
-                                id="profil-logo"
-                                accept="image/jpeg,image/png,image/webp"
-                            >
-
-                            <label
-                                class="profil-logo-wybierz"
-                                for="profil-logo"
-                            >
-
-                                <div class="profil-logo-podglad">
-
-                                    <img
-                                        id="profil-logo-podglad"
-                                        alt="Logo agencji"
-                                        hidden
-                                    >
-
-                                    <span id="profil-logo-placeholder">
-                                        LOGO
-                                    </span>
-
-                                </div>
-
-                                <div class="profil-logo-tekst">
-                                    <strong>
-                                        Zmień logo swojej firmy
-                                    </strong>
-
-                                    <span>
-                                        Kliknij, aby wybrać nowy plik
-                                    </span>
-
-                                    <small>
-                                        JPG, PNG lub WEBP. Maksymalnie 5 MB.
-                                    </small>
-                                </div>
-
-                                <span class="profil-logo-akcja">
-                                    Wybierz plik
-                                </span>
-
-                            </label>
-
-                        </div>
-
-                    </section>
-
-                    
-
-                    <section class="profil-karta profil-match-karta">
-
-                        <div class="profil-match-naglowek">
-
-                            <div>
-                                <span class="profil-match-etykieta">
-                                    Perfect Match
-                                </span>
-
-                                <h2>Profil dopasowania agencji</h2>
-
-                                <p>
-                                    Oceń poziom swojej oferty w każdej kategorii.
-                                    Te informacje będą wykorzystywane do dokładniejszego
-                                    dopasowywania klientów do Twojej agencji.
-                                </p>
-                            </div>
-
-                            <div class="profil-match-podsumowanie">
-                                <strong id="profil-match-licznik">
-                                    0 / 12
-                                </strong>
-                                <span>aktywnych kategorii</span>
-                            </div>
-
-                        </div>
-
-                        <div class="profil-match-skala">
-                            <span><strong>0</strong> Nie oferujemy</span>
-                            <span><strong>1</strong> Podstawowy</span>
-                            <span><strong>2</strong> Rozszerzony</span>
-                            <span><strong>3</strong> Profesjonalny</span>
-                            <span><strong>4</strong> Specjalizacja</span>
-                            <span><strong>5</strong> Kluczowa przewaga</span>
-                        </div>
-
-                        <div
-                            class="profil-match-lista"
-                            id="profil-match-lista"
-                        >
-                            <div class="profil-match-ladowanie">
-                                Ładowanie profilu Perfect Match...
-                            </div>
-                        </div>
-
-                    </section>
+                    </div>
 
                     <div
-                        class="profil-komunikat"
-                        id="profil-komunikat"
+                        class="profil-zakladka-panel"
+                        id="zakladka-match"
+                        role="tabpanel"
+                        aria-labelledby="zakladka-przycisk-match"
                         hidden
-                    ></div>
+                    >
 
-                    <div class="profil-zapis-stopka">
+                        <section class="profil-karta profil-match-karta">
 
-                        <button
-                            type="submit"
-                            id="profil-zapisz"
-                            class="profil-zapisz"
-                        >
-                            Zapisz zmiany
-                        </button>
+                            <div class="profil-match-naglowek">
+
+                                <div>
+                                    <h2>Profil dopasowania agencji</h2>
+
+                                    <p>
+                                        Określ poziom oferty w każdej kategorii.
+                                        Na tej podstawie dopasowujemy do Ciebie
+                                        zapytania sprzedających.
+                                    </p>
+                                </div>
+
+                                <div class="profil-match-podsumowanie">
+                                    <div>
+                                        <strong id="profil-match-licznik">
+                                            0 / 12
+                                        </strong>
+                                        <span>aktywnych kategorii</span>
+                                    </div>
+
+                                    <div class="profil-match-postep" aria-hidden="true">
+                                        <span id="profil-match-postep"></span>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="profil-match-skala">
+                                <span><strong>0</strong> Nie oferujemy</span>
+                                <span><strong>1</strong> Podstawowy</span>
+                                <span><strong>2</strong> Rozszerzony</span>
+                                <span><strong>3</strong> Profesjonalny</span>
+                                <span><strong>4</strong> Specjalizacja</span>
+                                <span><strong>5</strong> Kluczowa przewaga</span>
+                            </div>
+
+                            <div
+                                class="profil-match-lista"
+                                id="profil-match-lista"
+                            >
+                                <div class="profil-match-ladowanie">
+                                    Ładowanie profilu Perfect Match...
+                                </div>
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                    <div class="profil-zapis-pasek">
+
+                        <div
+                            class="profil-komunikat"
+                            id="profil-komunikat"
+                            hidden
+                        ></div>
+
+                        <div class="profil-zapis-stopka">
+
+                            <div class="profil-zapis-status" id="profil-zapis-status">
+                                <strong>Wszystko zapisane</strong>
+                                <span>Zmiany w obu zakładkach zapisujesz jednym przyciskiem.</span>
+                            </div>
+
+                            <button
+                                type="submit"
+                                id="profil-zapisz"
+                                class="profil-zapisz profil-przycisk-glowny"
+                                data-zapisz
+                            >
+                                Zapisz zmiany
+                            </button>
+
+                        </div>
 
                     </div>
 
@@ -533,6 +587,7 @@
     <script src="../js/panel-auth.js"></script>
     <script src="../js/telefon.js"></script>
     <script src="../js/profil.js"></script>
+    <script src="../js/profil-widok.js"></script>
     <script src="../js/panel-menu.js"></script>
 </body>
 </html>

@@ -96,6 +96,16 @@ body.ds-sprzedajacy {
   box-shadow: var(--ds-focus);
 }
 
+/* CTA pod opiniami: standardowa szerokość, wyśrodkowany */
+.ds-sprzedajacy .kontener-opinie .odbierz-wycene {
+  display: flex;
+  width: fit-content;
+  min-width: 260px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 32px;
+}
+
 /* ---------- Karty ---------- */
 
 .ds-sprzedajacy .karta-wyceny,
@@ -221,5 +231,6 @@ body.ds-sprzedajacy.strona-podziekowania {
   .ds-sprzedajacy .kontakt-formularz-karta,
   .ds-sprzedajacy .polityka-kontener { border-radius: var(--ds-radius); }
   .ds-sprzedajacy .odbierz-wycene,
+  .ds-sprzedajacy .kontener-opinie .odbierz-wycene,
   .ds-sprzedajacy .sciezka-przycisk { width: 100%; }
 }

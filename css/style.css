@@ -1995,7 +1995,7 @@ body.menu-otwarte {
       rgb(var(--lc-granat-rgb, 30 58 138) / 0.82),
       rgb(var(--lc-granat-rgb, 30 58 138) / 0.82)
     ),
-    url("../assets/Zdjęcie 6.png") center 10% / cover no-repeat;
+    url("../assets/zdjecie-6.png") center 10% / cover no-repeat;
   color: #ffffff;
   text-align: center;
 }

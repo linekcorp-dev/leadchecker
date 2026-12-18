@@ -19,7 +19,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 26px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--lc-ramka-mocna, #d1d5db);
   border-radius: 16px;
   background: #ffffff;
   box-shadow: 0 24px 70px rgba(15, 23, 42, 0.22);
@@ -32,7 +32,7 @@
 .cookies-label {
   display: inline-block;
   margin-bottom: 6px;
-  color: #f97316;
+  color: var(--lc-cta, #f97316);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -50,7 +50,7 @@
 .cookies-copy p,
 .cookies-dialog-intro,
 .cookies-option-copy p {
-  color: #4b5563;
+  color: var(--lc-tekst-2, #4b5563);
   line-height: 1.65;
 }
 
@@ -60,7 +60,7 @@
 }
 
 .cookies-copy a {
-  color: #1e3a8a;
+  color: var(--lc-granat, #1e3a8a);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -100,24 +100,24 @@
 .cookies-button:focus-visible,
 .cookies-close:focus-visible,
 .ustawienia-cookies-przycisk:focus-visible {
-  outline: 3px solid rgba(249, 115, 22, 0.28);
+  outline: 3px solid rgb(var(--lc-cta-rgb, 249 115 22) / 0.28);
   outline-offset: 2px;
 }
 
 .cookies-button-primary {
-  border-color: #f97316;
-  background: #f97316;
+  border-color: var(--lc-cta, #f97316);
+  background: var(--lc-cta, #f97316);
   color: #ffffff;
 }
 
 .cookies-button-primary:hover {
-  background: #ea580c;
+  background: var(--lc-cta-hover, #ea580c);
 }
 
 .cookies-button-secondary {
-  border-color: #1e3a8a;
+  border-color: var(--lc-granat, #1e3a8a);
   background: #ffffff;
-  color: #1e3a8a;
+  color: var(--lc-granat, #1e3a8a);
 }
 
 .cookies-button-secondary:hover {
@@ -125,13 +125,13 @@
 }
 
 .cookies-button-light {
-  border-color: #d1d5db;
-  background: #f9fafb;
-  color: #374151;
+  border-color: var(--lc-ramka-mocna, #d1d5db);
+  background: var(--lc-tlo-2, #f9fafb);
+  color: var(--lc-tekst-2, #374151);
 }
 
 .cookies-button-light:hover {
-  background: #f3f4f6;
+  background: var(--lc-tlo, #f3f4f6);
 }
 
 .cookies-overlay {
@@ -150,7 +150,7 @@
   max-height: calc(100vh - 40px);
   padding: 26px;
   overflow-y: auto;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--lc-ramka-mocna, #d1d5db);
   border-radius: 18px;
   background: #ffffff;
   box-shadow: 0 30px 90px rgba(15, 23, 42, 0.35);
@@ -167,9 +167,9 @@
   width: 42px;
   height: 42px;
   flex: 0 0 auto;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--lc-ramka-mocna, #d1d5db);
   border-radius: 10px;
-  background: #f9fafb;
+  background: var(--lc-tlo-2, #f9fafb);
   color: #111827;
   font: inherit;
   font-size: 25px;
@@ -194,7 +194,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--lc-ramka, #e5e7eb);
   border-radius: 14px;
   background: #ffffff;
 }
@@ -211,13 +211,13 @@
 }
 
 .cookies-option-disabled {
-  background: #f9fafb;
+  background: var(--lc-tlo-2, #f9fafb);
   opacity: 0.82;
 }
 
 .cookies-status {
   flex: 0 0 auto;
-  color: #1e3a8a;
+  color: var(--lc-granat, #1e3a8a);
   font-size: 12px;
   font-weight: 700;
   text-align: right;
@@ -241,7 +241,7 @@
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  background: #d1d5db;
+  background: var(--lc-ramka-mocna, #d1d5db);
   cursor: pointer;
   transition: background 0.2s ease;
 }
@@ -260,7 +260,7 @@
 }
 
 .cookies-switch input:checked + .cookies-switch-track {
-  background: #f97316;
+  background: var(--lc-cta, #f97316);
 }
 
 .cookies-switch input:checked + .cookies-switch-track::after {
@@ -268,7 +268,7 @@
 }
 
 .cookies-switch input:focus-visible + .cookies-switch-track {
-  outline: 3px solid rgba(249, 115, 22, 0.28);
+  outline: 3px solid rgb(var(--lc-cta-rgb, 249 115 22) / 0.28);
   outline-offset: 3px;
 }
 
@@ -291,7 +291,7 @@
 }
 
 .ustawienia-cookies-przycisk:hover {
-  color: #f97316;
+  color: var(--lc-cta, #f97316);
 }
 
 @media (max-width: 900px) {

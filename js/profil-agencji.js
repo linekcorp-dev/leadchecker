@@ -1,1035 +1,660 @@
+// Publiczna wizytówka agencji: agencja/profil.html?slug=<slug>
+// (oraz /agencja/<slug> przekierowane przez 404.html).
+// Właściciel zalogowany w panelu widzi podgląd także nieopublikowanego profilu.
 (function () {
     "use strict";
 
-    const supabaseClient =
-        window.klientSupabase;
+    const klient = window.klientSupabase;
+    const $ = (selektor) => document.querySelector(selektor);
 
-    const loading =
-        document.querySelector(
-            "[data-profil-ladowanie]"
-        );
+    const ladowanie = $("[data-profil-ladowanie]");
+    const blad = $("[data-profil-blad]");
+    const tresc = $("[data-profil-tresc]");
 
-    const errorBox =
-        document.querySelector(
-            "[data-profil-blad]"
-        );
+    const WZOR_SLUGA = /^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?$/;
 
-    const content =
-        document.querySelector(
-            "[data-profil-tresc]"
-        );
+    function pobierzSlug() {
+        const zParametru = String(
+            new URLSearchParams(window.location.search).get("slug") || ""
+        ).trim().toLowerCase();
 
-    let unlockChannel = null;
-
-    function getSlug() {
-        const params =
-            new URLSearchParams(
-                window.location.search
-            );
-
-        const querySlug =
-            String(
-                params.get("slug") || ""
-            )
-                .trim()
-                .toLowerCase();
-
-        if (
-            querySlug &&
-            /^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?$/.test(
-                querySlug
-            )
-        ) {
-            return querySlug;
+        if (zParametru && WZOR_SLUGA.test(zParametru)) {
+            return zParametru;
         }
 
-        const parts =
-            window.location.pathname
-                .split("/")
-                .map(function (part) {
-                    return String(
-                        part || ""
-                    )
-                        .trim()
-                        .toLowerCase();
-                })
-                .filter(Boolean);
+        const czesci = window.location.pathname
+            .split("/")
+            .map((czesc) => String(czesc || "").trim().toLowerCase())
+            .filter(Boolean);
 
-        const pathSlug =
-            parts.length
-                ? parts[
-                    parts.length - 1
-                ]
-                : "";
+        const zeSciezki = czesci[czesci.length - 1] || "";
 
         if (
-            pathSlug &&
-            pathSlug !== "agencja" &&
-            pathSlug !== "profil.html" &&
-            /^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?$/.test(
-                pathSlug
-            )
+            zeSciezki &&
+            zeSciezki !== "agencja" &&
+            zeSciezki !== "profil.html" &&
+            WZOR_SLUGA.test(zeSciezki)
         ) {
-            return pathSlug;
+            return zeSciezki;
         }
 
         return "";
     }
 
-    function profileAccessStorageKey(
-        slug
-    ) {
-        return (
-            "leadchecker_profile_access_" +
-            String(slug || "")
-        );
-    }
+    const slug = pobierzSlug();
 
-    function initials(name) {
-        return String(name || "")
+    function inicjaly(nazwa) {
+        return String(nazwa || "")
             .trim()
             .split(/\s+/)
-            .filter(Boolean)
+            .filter((slowo) => /[\p{L}\d]/u.test(slowo))
             .slice(0, 2)
-            .map(function (word) {
-                return word.charAt(0);
-            })
-            .join("")
-            .toUpperCase();
+            .map((slowo) => slowo.charAt(0).toUpperCase())
+            .join("");
     }
 
-    function showError() {
-        if (loading) {
-            loading.hidden = true;
-        }
-
-        if (content) {
-            content.hidden = true;
-        }
-
-        if (errorBox) {
-            errorBox.hidden = false;
-        }
+    function pokazBlad() {
+        ladowanie.hidden = true;
+        tresc.hidden = true;
+        blad.hidden = false;
     }
 
-    function updateSeo(profile) {
-        const name =
-            String(
-                profile.nazwa || ""
-            ).trim();
-
-        if (!name) {
-            return;
-        }
-
-        document.title =
-            name +
-            " | Agencja nieruchomości | LeadChecker";
-
-        const description =
-            document.querySelector(
-                'meta[name="description"]'
-            );
-
-        if (description) {
-            description.setAttribute(
-                "content",
-                name +
-                " w LeadChecker. Sprawdź obszar działania, zakres wsparcia i profil biura."
-            );
-        }
+    function pokazTresc() {
+        ladowanie.hidden = true;
+        blad.hidden = true;
+        tresc.hidden = false;
     }
 
-    function renderHeader(profile) {
-        const name =
-            String(
-                profile.nazwa || ""
-            ).trim();
+    function ustawTagi(kontener, pusto, lista) {
+        kontener.replaceChildren();
 
-        const logo =
-            String(
-                profile.urlLogo || ""
-            ).trim();
+        lista.forEach((tekst) => {
+            const tag = document.createElement("span");
+            tag.textContent = tekst;
+            kontener.appendChild(tag);
+        });
 
-        const nameElement =
-            document.querySelector(
-                "[data-agencja-nazwa]"
-            );
-
-        const imageElement =
-            document.querySelector(
-                "[data-agencja-logo]"
-            );
-
-        const initialsElement =
-            document.querySelector(
-                "[data-agencja-inicjaly]"
-            );
-
-        if (nameElement) {
-            nameElement.textContent =
-                name ||
-                "Agencja nieruchomości";
-        }
-
-        if (initialsElement) {
-            initialsElement.textContent =
-                initials(name) ||
-                "LC";
-        }
-
-        if (
-            imageElement &&
-            logo
-        ) {
-            imageElement.src =
-                logo;
-
-            imageElement.alt =
-                "Logo " +
-                name;
-
-            imageElement.hidden =
-                false;
-
-            if (initialsElement) {
-                initialsElement.hidden =
-                    true;
-            }
-        }
-
-        const locations =
-            Array.isArray(
-                profile.miejscowosci
-            )
-                ? profile.miejscowosci
-                : [];
-
-        const locationsElement =
-            document.querySelector(
-                "[data-agencja-lokalizacje]"
-            );
-
-        if (locationsElement) {
-            locationsElement.textContent =
-                locations.join(", ");
-        }
+        pusto.hidden = lista.length > 0;
     }
 
-    function renderDescription(profile) {
-        const descriptionElement =
-            document.querySelector(
-                "[data-agencja-opis]"
-            );
+    // ---------- Prośba o kontakt (formularz w karcie kontaktu) ----------
 
-        if (!descriptionElement) {
-            return;
-        }
+    const KLUCZ_KONTAKTU = "leadchecker_kontakt_agencji_" + slug;
+    const WAZNOSC_KONTAKTU_MS = 30 * 24 * 60 * 60 * 1000;
 
-        const description =
-            String(
-                profile.opis || ""
-            ).trim();
-
-        descriptionElement.textContent =
-            description ||
-            "Agencja nie dodała jeszcze opisu swojej działalności.";
+    function pokazKrok(nazwa) {
+        document.querySelectorAll(".wizytowka-krok").forEach((krok) => {
+            krok.hidden = krok.dataset.krok !== nazwa;
+        });
     }
 
-    function renderCities(profile) {
-        const container =
-            document.querySelector(
-                "[data-agencja-miasta]"
-            );
-
-        if (!container) {
-            return;
-        }
-
-        container.replaceChildren();
-
-        const cities =
-            Array.isArray(
-                profile.miejscowosci
-            )
-                ? profile.miejscowosci
-                : [];
-
-        cities.forEach(
-            function (city) {
-                const item =
-                    document.createElement(
-                        "span"
-                    );
-
-                item.textContent =
-                    String(
-                        city || ""
-                    );
-
-                container.appendChild(
-                    item
-                );
-            }
-        );
-    }
-
-    function configureUnlockLinks(
-        slug
-    ) {
-        const links =
-            Array.from(
-                document.querySelectorAll(
-                    ".profil-agencji-odblokuj"
-                )
-            );
-
-        const params =
-            new URLSearchParams();
-
-        params.set(
-            "agencja",
-            slug
-        );
-
-        const href =
-            "../wycena?" +
-            params.toString();
-
-        links.forEach(
-            function (link) {
-                link.href =
-                    href;
-
-                link.target =
-                    "_blank";
-
-                link.rel =
-                    "noopener";
-            }
-        );
-    }
-
-    function formatPrice(value) {
-        const number =
-            Number(value);
-
-        if (
-            !Number.isFinite(
-                number
-            )
-        ) {
-            return "";
-        }
-
-        return new Intl.NumberFormat(
-            "pl-PL",
-            {
-                style: "currency",
-                currency: "PLN",
-                maximumFractionDigits: 0
-            }
-        ).format(number);
-    }
-
-    function renderUnlockedContact(
-        profile
-    ) {
-        const wrapper =
-            document.querySelector(
-                ".profil-agencji-kontakt"
-            );
-
-        const dataBox =
-            document.querySelector(
-                ".profil-agencji-kontakt-dane"
-            );
-
-        if (
-            !wrapper ||
-            !dataBox
-        ) {
-            return;
-        }
-
-        dataBox.replaceChildren();
-
-        const phone =
-            String(
-                profile.telefon || ""
-            ).trim();
-
-        const email =
-            String(
-                profile.email || ""
-            ).trim();
-
-        if (phone) {
-            const phoneLink =
-                document.createElement(
-                    "a"
-                );
-
-            phoneLink.className =
-                "profil-agencji-kontakt-pole";
-
-            phoneLink.textContent =
-                phone;
-
-            phoneLink.href =
-                "tel:" +
-                phone.replace(
-                    /\s+/g,
-                    ""
-                );
-
-            dataBox.appendChild(
-                phoneLink
-            );
-        }
-
-        if (email) {
-            const emailLink =
-                document.createElement(
-                    "a"
-                );
-
-            emailLink.className =
-                "profil-agencji-kontakt-pole";
-
-            emailLink.textContent =
-                email;
-
-            emailLink.href =
-                "mailto:" +
-                email;
-
-            dataBox.appendChild(
-                emailLink
-            );
-        }
-
-        wrapper.classList.add(
-            "odblokowany"
-        );
-    }
-
-    function renderUnlockedServices(
-        profile
-    ) {
-        const wrapper =
-            document.querySelector(
-                ".profil-agencji-oferta-zablokowana"
-            );
-
-        if (!wrapper) {
-            return;
-        }
-
-        const container =
-            wrapper.querySelector(
-                ".profil-agencji-uslugi"
-            );
-
-        if (!container) {
-            return;
-        }
-
-        container.replaceChildren();
-
-        const services =
-            Array.isArray(
-                profile.uslugi
-            )
-                ? profile.uslugi
-                : [];
-
-        services.forEach(
-            function (service) {
-                const item =
-                    document.createElement(
-                        "div"
-                    );
-
-                item.className =
-                    "profil-agencji-usluga";
-
-                item.textContent =
-                    String(
-                        service &&
-                        service.nazwa
-                            ? service.nazwa
-                            : ""
-                    );
-
-                container.appendChild(
-                    item
-                );
-            }
-        );
-
-        if (!services.length) {
-            const item =
-                document.createElement(
-                    "div"
-                );
-
-            item.className =
-                "profil-agencji-usluga";
-
-            item.textContent =
-                "Szczegóły oferty dostępne bezpośrednio u agencji.";
-
-            container.appendChild(
-                item
-            );
-        }
-
-        wrapper.classList.add(
-            "odblokowany"
-        );
-    }
-
-    function createListingCard(
-        listing
-    ) {
-        const article =
-            document.createElement(
-                "article"
-            );
-
-        article.className =
-            "profil-ogloszenie";
-
-        const imageWrap =
-            document.createElement(
-                "div"
-            );
-
-        imageWrap.className =
-            "profil-ogloszenie-zdjecie";
-
-        const imageUrl =
-            String(
-                listing &&
-                listing.urlZdjecia
-                    ? listing.urlZdjecia
-                    : ""
-            ).trim();
-
-        if (imageUrl) {
-            const image =
-                document.createElement(
-                    "img"
-                );
-
-            image.src =
-                imageUrl;
-
-            image.alt =
-                String(
-                    listing.tytul ||
-                    "Ogłoszenie nieruchomości"
-                );
-
-            image.loading =
-                "lazy";
-
-            imageWrap.appendChild(
-                image
-            );
-        }
-
-        const body =
-            document.createElement(
-                "div"
-            );
-
-        body.className =
-            "profil-ogloszenie-tresc";
-
-        const title =
-            document.createElement(
-                "h3"
-            );
-
-        title.textContent =
-            String(
-                listing.tytul ||
-                "Nieruchomość"
-            );
-
-        const details =
-            document.createElement(
-                "p"
-            );
-
-        const parts = [];
-
-        if (listing.miejscowosc) {
-            parts.push(
-                String(
-                    listing.miejscowosc
-                )
-            );
-        }
-
-        if (listing.metrazM2) {
-            parts.push(
-                String(
-                    listing.metrazM2
-                ) +
-                " m²"
-            );
-        }
-
-        details.textContent =
-            parts.join(" • ");
-
-        const price =
-            document.createElement(
-                "strong"
-            );
-
-        price.textContent =
-            formatPrice(
-                listing.cenaPln
-            );
-
-        const sourceUrl =
-            String(
-                listing.urlZrodlowy ||
-                ""
-            ).trim();
-
-        if (sourceUrl) {
-            const link =
-                document.createElement(
-                    "a"
-                );
-
-            link.textContent =
-                "Zobacz ofertę";
-
-            link.href =
-                sourceUrl;
-
-            link.target =
-                "_blank";
-
-            link.rel =
-                "noopener noreferrer";
-
-            body.append(
-                title,
-                details,
-                price,
-                link
-            );
-        } else {
-            body.append(
-                title,
-                details,
-                price
-            );
-        }
-
-        article.append(
-            imageWrap,
-            body
-        );
-
-        return article;
-    }
-
-    function renderUnlockedListings(
-        profile
-    ) {
-        const wrapper =
-            document.querySelector(
-                ".profil-agencji-ogloszenia-zablokowane"
-            );
-
-        if (!wrapper) {
-            return;
-        }
-
-        const container =
-            wrapper.querySelector(
-                ".profil-agencji-ogloszenia-grid"
-            );
-
-        const countElement =
-            document.querySelector(
-                ".profil-agencji-naglowek-sekcji > p"
-            );
-
-        if (!container) {
-            return;
-        }
-
-        container.replaceChildren();
-
-        const listings =
-            Array.isArray(
-                profile.ogloszenia
-            )
-                ? profile.ogloszenia
-                : [];
-
-        listings.forEach(
-            function (listing) {
-                container.appendChild(
-                    createListingCard(
-                        listing
-                    )
-                );
-            }
-        );
-
-        if (!listings.length) {
-            const empty =
-                document.createElement(
-                    "div"
-                );
-
-            empty.className =
-                "profil-agencji-empty profil-agencji-empty-inline";
-
-            const heading =
-                document.createElement(
-                    "h3"
-                );
-
-            heading.textContent =
-                "Brak aktywnych ogłoszeń";
-
-            const paragraph =
-                document.createElement(
-                    "p"
-                );
-
-            paragraph.textContent =
-                "Agencja nie udostępnia obecnie aktywnych ofert nieruchomości.";
-
-            empty.append(
-                heading,
-                paragraph
-            );
-
-            container.appendChild(
-                empty
-            );
-        }
-
-        if (countElement) {
-            countElement.textContent =
-                listings.length
-                    ? String(
-                        listings.length
-                    ) +
-                    " aktywnych ofert"
-                    : "";
-        }
-
-        wrapper.classList.add(
-            "odblokowany"
-        );
-    }
-
-    function renderUnlockedProfile(
-        profile
-    ) {
-        renderUnlockedContact(
-            profile
-        );
-
-        renderUnlockedServices(
-            profile
-        );
-
-        renderUnlockedListings(
-            profile
-        );
-
-        document.body.classList.add(
-            "profil-agencji-ma-dostep"
-        );
-    }
-
-    function readStoredAccess(
-        slug
-    ) {
+    function zapamietajKontakt(dane) {
         try {
-            const raw =
-                localStorage.getItem(
-                    profileAccessStorageKey(
-                        slug
-                    )
-                );
+            localStorage.setItem(KLUCZ_KONTAKTU, JSON.stringify({
+                telefon: dane.telefon || "",
+                email: dane.email || "",
+                zapisano: Date.now()
+            }));
+        } catch (blad) {
+            // brak localStorage – kontakt pokażemy tylko w tej sesji
+        }
+    }
 
-            if (!raw) {
+    function odczytajZapamietanyKontakt() {
+        try {
+            const zapis = JSON.parse(localStorage.getItem(KLUCZ_KONTAKTU) || "null");
+
+            if (!zapis || Date.now() - Number(zapis.zapisano || 0) > WAZNOSC_KONTAKTU_MS) {
                 return null;
             }
 
-            const parsed =
-                JSON.parse(raw);
-
-            if (
-                !parsed ||
-                parsed.slug !== slug ||
-                !parsed.token
-            ) {
-                return null;
-            }
-
-            if (parsed.wygasa) {
-                const expiresAt =
-                    new Date(
-                        parsed.wygasa
-                    ).getTime();
-
-                if (
-                    Number.isFinite(
-                        expiresAt
-                    ) &&
-                    expiresAt <=
-                        Date.now()
-                ) {
-                    localStorage.removeItem(
-                        profileAccessStorageKey(
-                            slug
-                        )
-                    );
-
-                    return null;
-                }
-            }
-
-            return parsed;
-        } catch (error) {
-            console.warn(
-                "Nie udało się odczytać dostępu do profilu.",
-                error
-            );
-
+            return zapis;
+        } catch (blad) {
             return null;
         }
     }
 
-    async function tryUnlockProfile(
-        slug,
-        token
-    ) {
-        if (
-            !supabaseClient ||
-            !slug ||
-            !token
-        ) {
-            return false;
+    function odslonKontakt(dane) {
+        renderujKontakt(dane, "");
+        pokazKrok("sukces");
+    }
+
+    function ustawFormularz(trybPodgladu) {
+        const formularz = $(".wizytowka-formularz");
+        const bladEl = $("[data-blad-formularza]");
+        const przycisk = $("[data-wyslij]");
+
+        if (window.telefonPL) {
+            window.telefonPL.podepnij(formularz.elements.telefon);
         }
 
-        const result =
-            await supabaseClient.rpc(
-                "pobierz_odblokowany_profil_agencji",
-                {
-                    p_slug:
-                        slug,
-                    p_token:
-                        token
-                }
-            );
+        function pokazBladFormularza(tekst) {
+            bladEl.textContent = tekst;
+            bladEl.hidden = !tekst;
+        }
 
-        if (
-            result.error ||
-            !result.data
-        ) {
-            if (result.error) {
-                console.warn(
-                    "Dostęp do profilu nie został potwierdzony:",
-                    result.error
+        formularz.addEventListener("input", (event) => {
+            event.target.removeAttribute("aria-invalid");
+        });
+
+        formularz.addEventListener("change", (event) => {
+            event.target.removeAttribute("aria-invalid");
+        });
+
+        $("[data-pokaz-formularz]").addEventListener("click", () => {
+            pokazKrok("formularz");
+            formularz.elements.imie.focus();
+        });
+
+        $("[data-anuluj]").addEventListener("click", () => {
+            pokazBladFormularza("");
+            pokazKrok("start");
+        });
+
+        formularz.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            pokazBladFormularza("");
+
+            const pola = formularz.elements;
+            const telefon = window.telefonPL
+                ? window.telefonPL.formatuj(pola.telefon.value)
+                : pola.telefon.value.trim();
+
+            Array.from(pola).forEach((pole) => pole.removeAttribute("aria-invalid"));
+
+            const bledy = [];
+
+            if (pola.imie.value.trim().length < 2) {
+                bledy.push([pola.imie, "Podaj swoje imię."]);
+            }
+
+            if (!telefon) {
+                bledy.push([pola.telefon, "Podaj poprawny numer telefonu, np. +48 123 456 789."]);
+            }
+
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pola.email.value.trim())) {
+                bledy.push([pola.email, "Podaj poprawny adres e-mail."]);
+            }
+
+            if (!pola.zgoda.checked) {
+                bledy.push([pola.zgoda, "Zaznacz zgodę na przekazanie danych biuru."]);
+            }
+
+            if (bledy.length) {
+                bledy.forEach(([pole]) => pole.setAttribute("aria-invalid", "true"));
+                pokazBladFormularza(bledy[0][1]);
+                bledy[0][0].focus();
+                return;
+            }
+
+            if (trybPodgladu) {
+                pokazBladFormularza("To tylko podgląd. W trybie właściciela formularz nie wysyła danych.");
+                return;
+            }
+
+            przycisk.disabled = true;
+            przycisk.textContent = "Wysyłanie...";
+
+            const wynik = await klient.rpc("popros_o_kontakt_agencji", {
+                p_slug: slug,
+                p_imie: pola.imie.value.trim(),
+                p_telefon: telefon,
+                p_email: pola.email.value.trim(),
+                p_wiadomosc: pola.wiadomosc.value.trim(),
+                p_zgoda: true,
+                p_tresc_zgody: $("[data-tresc-zgody]").textContent.trim()
+            });
+
+            przycisk.disabled = false;
+            przycisk.textContent = "Skontaktuj się";
+
+            if (wynik.error || !wynik.data) {
+                console.error("Prośba o kontakt nie została zapisana:", wynik.error);
+                pokazBladFormularza(
+                    (wynik.error && /Zbyt wiele/.test(wynik.error.message || ""))
+                        ? "Zbyt wiele prób. Spróbuj ponownie za godzinę."
+                        : "Nie udało się wysłać. Sprawdź dane i spróbuj ponownie."
                 );
+                return;
+            }
+
+            zapamietajKontakt(wynik.data);
+            odslonKontakt(wynik.data);
+        });
+    }
+
+    // ---------- Render ----------
+
+    function renderujSeo(profil) {
+        const nazwa = String(profil.nazwa || "").trim();
+
+        if (!nazwa) {
+            return;
+        }
+
+        document.title = nazwa + " | Agencja nieruchomości | LeadChecker";
+
+        const opis = $('meta[name="description"]');
+
+        if (opis) {
+            opis.setAttribute(
+                "content",
+                nazwa + " w LeadChecker. Sprawdź obszar działania, specjalizacje i profil biura."
+            );
+        }
+    }
+
+    function renderujHero(profil) {
+        const nazwa = String(profil.nazwa || "").trim() || "Agencja nieruchomości";
+        const logo = String(profil.urlLogo || "").trim();
+        const obraz = $("[data-agencja-logo]");
+        const inicjalyEl = $("[data-agencja-inicjaly]");
+
+        $("[data-agencja-nazwa]").textContent = nazwa;
+        inicjalyEl.textContent = inicjaly(nazwa) || "LC";
+
+        if (logo) {
+            obraz.src = logo;
+            obraz.alt = "Logo " + nazwa;
+            obraz.hidden = false;
+            inicjalyEl.hidden = true;
+        }
+
+        const miasta = profil.miejscowosci || [];
+        const lokalizacje = $("[data-agencja-lokalizacje]");
+
+        if (miasta.length) {
+            lokalizacje.textContent =
+                miasta.slice(0, 3).join(", ") +
+                (miasta.length > 3 ? " i " + (miasta.length - 3) + " więcej" : "");
+            lokalizacje.hidden = false;
+        }
+    }
+
+    function renderujOpis(profil, podglad) {
+        const element = $("[data-agencja-opis]");
+        const opis = String(profil.opis || "").trim();
+
+        element.classList.toggle("wizytowka-placeholder", !opis);
+
+        if (opis) {
+            element.textContent = opis;
+        } else if (podglad) {
+            element.textContent = "Dodaj opis swojej agencji w ustawieniach profilu.";
+        } else {
+            element.textContent = "Agencja nie dodała jeszcze opisu swojej działalności.";
+        }
+    }
+
+    function renderujKontakt(dane, uwaga) {
+        const kontener = $("[data-agencja-kontakt]");
+        const telefon = String(dane.telefon || "").trim();
+        const email = String(dane.email || "").trim();
+
+        if (!telefon && !email) {
+            return;
+        }
+
+        kontener.replaceChildren();
+        kontener.classList.add("odblokowane");
+
+        function pole(etykieta, wartosc, href) {
+            const link = document.createElement("a");
+            link.className = "wizytowka-kontakt-pole";
+            link.href = href;
+
+            const opis = document.createElement("span");
+            opis.textContent = etykieta;
+
+            const tekst = document.createElement("strong");
+            tekst.textContent = wartosc;
+
+            link.append(opis, tekst);
+            kontener.appendChild(link);
+        }
+
+        if (telefon) {
+            pole("Telefon", telefon, "tel:" + telefon.replace(/\s+/g, ""));
+        }
+
+        if (email) {
+            pole("E-mail", email, "mailto:" + email);
+        }
+
+        $("[data-agencja-kontakt-info]").textContent = uwaga;
+
+        const nip = String(dane.nip || "").trim();
+
+        if (nip) {
+            const nipEl = $("[data-agencja-nip]");
+            nipEl.textContent = "NIP: " + nip;
+            nipEl.hidden = false;
+        }
+    }
+
+    function formatujCene(wartosc) {
+        const liczba = Number(wartosc);
+
+        if (!Number.isFinite(liczba) || liczba <= 0) {
+            return "";
+        }
+
+        return new Intl.NumberFormat("pl-PL", {
+            style: "currency",
+            currency: "PLN",
+            maximumFractionDigits: 0
+        }).format(liczba);
+    }
+
+    function renderujOgloszenia(lista) {
+        if (!Array.isArray(lista) || !lista.length) {
+            return;
+        }
+
+        const kontener = $("[data-agencja-ogloszenia]");
+        kontener.replaceChildren();
+
+        lista.forEach((ogloszenie) => {
+            const karta = document.createElement(ogloszenie.urlZrodlowy ? "a" : "article");
+            karta.className = "wizytowka-ogloszenie";
+
+            const url = String(ogloszenie.urlZrodlowy || "");
+
+            if (/^https:\/\//.test(url)) {
+                karta.href = url;
+                karta.target = "_blank";
+                karta.rel = "noopener noreferrer";
+            }
+
+            const zdjecie = String(ogloszenie.urlZdjecia || "");
+
+            if (/^https:\/\//.test(zdjecie)) {
+                const img = document.createElement("img");
+                img.src = zdjecie;
+                img.alt = "";
+                img.loading = "lazy";
+                karta.appendChild(img);
+            }
+
+            const opis = document.createElement("div");
+            const tytul = document.createElement("strong");
+            tytul.textContent = ogloszenie.tytul || "Oferta nieruchomości";
+
+            const szczegoly = document.createElement("span");
+            szczegoly.textContent = [
+                ogloszenie.miejscowosc,
+                ogloszenie.metrazM ? ogloszenie.metrazM + " m²" : "",
+                formatujCene(ogloszenie.cenaPln)
+            ].filter(Boolean).join(" · ");
+
+            opis.append(tytul, szczegoly);
+            karta.appendChild(opis);
+            kontener.appendChild(karta);
+        });
+
+        $("[data-agencja-ogloszenia-licznik]").textContent = "(" + lista.length + ")";
+        $("[data-agencja-ogloszenia-sekcja]").hidden = false;
+    }
+
+    function renderujPodglad(publiczny) {
+        const pasek = $("[data-wizytowka-podglad]");
+        pasek.hidden = false;
+
+        if (!publiczny) {
+            $("[data-wizytowka-podglad-opis]").textContent =
+                "— profil nie jest jeszcze publiczny, klienci go nie widzą";
+        }
+    }
+
+    // ---------- Dane ----------
+
+    async function pobierzPodgladWlasciciela() {
+        try {
+            const sesja = await klient.auth.getSession();
+            const uzytkownik = sesja.data && sesja.data.session && sesja.data.session.user;
+
+            if (!uzytkownik) {
+                return null;
+            }
+
+            const wynik = await klient
+                .from("agencje")
+                .select("id, nazwa, nip, email, telefon, opis, url_logo, slug, profil_publiczny")
+                .eq("id_wlasciciela", uzytkownik.id)
+                .maybeSingle();
+
+            if (wynik.error || !wynik.data || wynik.data.slug !== slug) {
+                return null;
+            }
+
+            const agencja = wynik.data;
+
+            const [miasta, match] = await Promise.all([
+                klient
+                    .from("miejscowosci_agencji")
+                    .select("miejscowosc")
+                    .eq("id_agencji", agencja.id)
+                    .order("miejscowosc"),
+                klient.rpc("pobierz_match_profil_agencji")
+            ]);
+
+            const specjalizacje = (Array.isArray(match.data) ? match.data : [])
+                .filter((kategoria) => Number(kategoria.poziom) > 0)
+                .sort((a, b) =>
+                    Number(b.poziom) - Number(a.poziom) ||
+                    Number(a.kolejnosc || 0) - Number(b.kolejnosc || 0)
+                )
+                .map((kategoria) => String(kategoria.nazwa || ""))
+                .filter(Boolean);
+
+            return {
+                publiczny: agencja.profil_publiczny === true,
+                profil: {
+                    nazwa: agencja.nazwa,
+                    opis: agencja.opis,
+                    urlLogo: agencja.url_logo,
+                    miejscowosci: (miasta.data || []).map((wiersz) => wiersz.miejscowosc),
+                    specjalizacje
+                },
+                kontakt: {
+                    telefon: agencja.telefon,
+                    email: agencja.email,
+                    nip: agencja.nip
+                }
+            };
+        } catch (blad) {
+            console.warn("Nie udało się sprawdzić podglądu właściciela.", blad);
+            return null;
+        }
+    }
+
+    async function pobierzSpecjalizacjePubliczne() {
+        try {
+            const wynik = await klient.rpc("pobierz_publiczne_agencje");
+            const agencja = (wynik.data || []).find((element) => element.slug === slug);
+
+            return ((agencja && agencja.uslugi) || [])
+                .map((usluga) => String((usluga && usluga.nazwa) || ""))
+                .filter(Boolean);
+        } catch (blad) {
+            return [];
+        }
+    }
+
+    // ---------- Odblokowanie kontaktu po wycenie (bez zmian w logice) ----------
+
+    function kluczDostepu() {
+        return "leadchecker_profile_access_" + slug;
+    }
+
+    function odczytajDostep() {
+        try {
+            const zapis = JSON.parse(localStorage.getItem(kluczDostepu()) || "null");
+
+            if (!zapis || zapis.slug !== slug || !zapis.token) {
+                return null;
+            }
+
+            if (zapis.wygasa && new Date(zapis.wygasa).getTime() <= Date.now()) {
+                localStorage.removeItem(kluczDostepu());
+                return null;
+            }
+
+            return zapis;
+        } catch (blad) {
+            return null;
+        }
+    }
+
+    async function odblokujProfil(token) {
+        if (!token) {
+            return;
+        }
+
+        const wynik = await klient.rpc("pobierz_odblokowany_profil_agencji", {
+            p_slug: slug,
+            p_token: token
+        });
+
+        if (wynik.error || !wynik.data) {
+            try {
+                localStorage.removeItem(kluczDostepu());
+            } catch (blad) {
+                // brak dostępu do localStorage
+            }
+            return;
+        }
+
+        renderujKontakt(
+            wynik.data,
+            "Dziękujemy za wycenę. Biuro ma Twoje zgłoszenie i skontaktuje się z Tobą."
+        );
+        renderujOgloszenia(wynik.data.ogloszenia);
+        pokazKrok("sukces");
+        document.body.classList.add("profil-agencji-ma-dostep");
+    }
+
+    function obsluzSygnal(dane) {
+        if (dane && dane.type === "profil_odblokowany" && dane.slug === slug && dane.token) {
+            odblokujProfil(dane.token);
+        }
+    }
+
+    function nasluchujOdblokowania() {
+        try {
+            if ("BroadcastChannel" in window) {
+                new BroadcastChannel("leadchecker_profile_unlock")
+                    .addEventListener("message", (event) => obsluzSygnal(event.data));
+            }
+        } catch (blad) {
+            // BroadcastChannel niedostępny
+        }
+
+        window.addEventListener("storage", (event) => {
+            if (event.key !== "leadchecker_profile_unlock_event" || !event.newValue) {
+                return;
             }
 
             try {
-                localStorage.removeItem(
-                    profileAccessStorageKey(
-                        slug
-                    )
-                );
-            } catch (error) {
-                console.warn(
-                    "Nie udało się usunąć nieaktualnego dostępu.",
-                    error
-                );
+                obsluzSygnal(JSON.parse(event.newValue));
+            } catch (blad) {
+                // nieprawidłowy sygnał
             }
-
-            return false;
-        }
-
-        renderUnlockedProfile(
-            result.data
-        );
-
-        return true;
+        });
     }
 
-    function handleAccessPayload(
-        payload
-    ) {
-        const slug =
-            getSlug();
+    // ---------- Akcje ----------
 
-        if (
-            !payload ||
-            payload.type !==
-                "profil_odblokowany" ||
-            payload.slug !==
-                slug ||
-            !payload.token
-        ) {
-            return;
-        }
+    function ustawPrzyciski() {
+        const kopiuj = $("[data-wizytowka-kopiuj]");
+        const adres = window.location.origin + "/agencja/profil.html?slug=" + slug;
 
-        tryUnlockProfile(
-            slug,
-            payload.token
-        );
-    }
+        kopiuj.addEventListener("click", async () => {
+            const tekstStart = "Udostępnij / Kopiuj link";
 
-    function initUnlockListeners() {
-        try {
-            if (
-                "BroadcastChannel" in window
-            ) {
-                unlockChannel =
-                    new BroadcastChannel(
-                        "leadchecker_profile_unlock"
-                    );
-
-                unlockChannel.addEventListener(
-                    "message",
-                    function (event) {
-                        handleAccessPayload(
-                            event.data
-                        );
-                    }
-                );
-            }
-        } catch (error) {
-            console.warn(
-                "BroadcastChannel nie jest dostępny.",
-                error
-            );
-        }
-
-        window.addEventListener(
-            "storage",
-            function (event) {
-                if (
-                    event.key !==
-                        "leadchecker_profile_unlock_event" ||
-                    !event.newValue
-                ) {
+            try {
+                if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+                    await navigator.share({ title: document.title, url: adres });
                     return;
                 }
 
-                try {
-                    handleAccessPayload(
-                        JSON.parse(
-                            event.newValue
-                        )
-                    );
-                } catch (error) {
-                    console.warn(
-                        "Nie udało się odczytać sygnału odblokowania.",
-                        error
-                    );
+                await navigator.clipboard.writeText(adres);
+                kopiuj.textContent = "Skopiowano link ✓";
+            } catch (blad) {
+                if (blad && blad.name === "AbortError") {
+                    return;
                 }
+                kopiuj.textContent = "Nie udało się skopiować";
             }
-        );
+
+            setTimeout(() => {
+                kopiuj.textContent = tekstStart;
+            }, 2000);
+        });
     }
 
-    async function loadProfile() {
-        if (!supabaseClient) {
-            showError();
+    async function zaladuj() {
+        if (!klient || !slug) {
+            pokazBlad();
             return;
         }
 
-        const slug =
-            getSlug();
+        ustawPrzyciski();
 
-        if (!slug) {
-            showError();
+        const [publiczny, podglad] = await Promise.all([
+            klient.rpc("pobierz_publiczny_profil_agencji", { p_slug: slug }),
+            pobierzPodgladWlasciciela()
+        ]);
+
+        const profilPubliczny = !publiczny.error && publiczny.data ? publiczny.data : null;
+
+        if (!profilPubliczny && !podglad) {
+            pokazBlad();
             return;
         }
 
-        configureUnlockLinks(
-            slug
-        );
+        const profil = podglad ? podglad.profil : profilPubliczny;
 
-        const result =
-            await supabaseClient.rpc(
-                "pobierz_publiczny_profil_agencji",
-                {
-                    p_slug:
-                        slug
-                }
+        if (!podglad) {
+            profil.specjalizacje = await pobierzSpecjalizacjePubliczne();
+        }
+
+        renderujSeo(profil);
+        renderujHero(profil);
+        renderujOpis(profil, Boolean(podglad));
+        ustawTagi($("[data-agencja-specjalizacje]"), $("[data-agencja-specjalizacje-pusto]"), profil.specjalizacje || []);
+        ustawTagi($("[data-agencja-miasta]"), $("[data-agencja-miasta-pusto]"), profil.miejscowosci || []);
+
+        ustawFormularz(Boolean(podglad));
+
+        if (podglad) {
+            renderujPodglad(podglad.publiczny && Boolean(profilPubliczny));
+            renderujKontakt(
+                podglad.kontakt,
+                "Podgląd właściciela. Klienci zobaczą te dane dopiero po wycenie nieruchomości z Twoim biurem."
             );
+        }
 
-        if (
-            result.error ||
-            !result.data
-        ) {
-            console.error(
-                "Błąd pobierania profilu:",
-                result.error
-            );
+        pokazTresc();
 
-            showError();
-
+        if (podglad) {
             return;
         }
 
-        const profile =
-            result.data;
+        const zapamietany = odczytajZapamietanyKontakt();
 
-        updateSeo(profile);
-        renderHeader(profile);
-        renderDescription(profile);
-        renderCities(profile);
-
-        if (loading) {
-            loading.hidden =
-                true;
+        if (zapamietany) {
+            odslonKontakt(zapamietany);
+            return;
         }
 
-        if (errorBox) {
-            errorBox.hidden =
-                true;
-        }
+        const dostep = odczytajDostep();
 
-        if (content) {
-            content.hidden =
-                false;
-        }
-
-        const storedAccess =
-            readStoredAccess(
-                slug
-            );
-
-        if (
-            storedAccess &&
-            storedAccess.token
-        ) {
-            await tryUnlockProfile(
-                slug,
-                storedAccess.token
-            );
+        if (dostep) {
+            await odblokujProfil(dostep.token);
         }
     }
 
-    initUnlockListeners();
-    loadProfile();
+    nasluchujOdblokowania();
+    zaladuj();
 })();

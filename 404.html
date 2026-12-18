@@ -9,6 +9,15 @@
   <link rel="icon" href="/assets/seo/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/seo/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/seo/apple-touch-icon.png">
+  <script>
+    // Ładne adresy wizytówek: /agencja/<slug> -> /agencja/profil.html?slug=<slug>
+    (function () {
+      var m = window.location.pathname.match(/^\/agencja\/([a-z0-9][a-z0-9-]*[a-z0-9]|[a-z0-9])\/?$/i);
+      if (m) {
+        window.location.replace("/agencja/profil.html?slug=" + encodeURIComponent(m[1].toLowerCase()));
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body class="strona-podziekowania">

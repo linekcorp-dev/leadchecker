@@ -580,7 +580,7 @@ const przyciskPubliczny = document.getElementById(
     async function pobierzPodpowiedziMiejscowosci() {
         try {
             const odpowiedz = await fetch(
-                "../dane/miejscowosci_polska.json"
+                "../dane/miejscowosci_polska.json?v=teryt-2026"
             );
 
             if (!odpowiedz.ok) {

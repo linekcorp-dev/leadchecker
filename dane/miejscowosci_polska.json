@@ -1,1327 +1,1028 @@
 [
-  {
-    "nazwa": "Aleksandrów Łódzki",
-    "wojewodztwo": "łódzkie",
-    "powiat": "zgierski"
-  },
-  {
-    "nazwa": "Andrychów",
-    "wojewodztwo": "małopolskie",
-    "powiat": "wadowicki"
-  },
-  {
-    "nazwa": "Augustów",
-    "wojewodztwo": "podlaskie",
-    "powiat": "augustowski"
-  },
-  {
-    "nazwa": "Bełchatów",
-    "wojewodztwo": "łódzkie",
-    "powiat": "bełchatowski"
-  },
-  {
-    "nazwa": "Biała Podlaska",
-    "wojewodztwo": "lubelskie",
-    "powiat": "Biała Podlaska"
-  },
-  {
-    "nazwa": "Białystok",
-    "wojewodztwo": "podlaskie",
-    "powiat": "Białystok"
-  },
-  {
-    "nazwa": "Bielawa",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "dzierżoniowski"
-  },
-  {
-    "nazwa": "Bielsk Podlaski",
-    "wojewodztwo": "podlaskie",
-    "powiat": "bielski"
-  },
-  {
-    "nazwa": "Bielsko-Biała",
-    "wojewodztwo": "śląskie",
-    "powiat": "Bielsko-Biała"
-  },
-  {
-    "nazwa": "Biłgoraj",
-    "wojewodztwo": "lubelskie",
-    "powiat": "biłgorajski"
-  },
-  {
-    "nazwa": "Bochnia",
-    "wojewodztwo": "małopolskie",
-    "powiat": "bocheński"
-  },
-  {
-    "nazwa": "Bogatynia",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "zgorzelecki"
-  },
-  {
-    "nazwa": "Boguszów-Gorce",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "wałbrzyski"
-  },
-  {
-    "nazwa": "Bolesławiec",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "bolesławiecki"
-  },
-  {
-    "nazwa": "Brodnica",
-    "wojewodztwo": "kujawsko-pomorskie",
-    "powiat": "brodnicki"
-  },
-  {
-    "nazwa": "Brzeg",
-    "wojewodztwo": "opolskie",
-    "powiat": "brzeski"
-  },
-  {
-    "nazwa": "Brzeg Dolny",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "wołowsko-brzeski"
-  },
-  {
-    "nazwa": "Busko-Zdrój",
-    "wojewodztwo": "świętokrzyskie",
-    "powiat": "buski"
-  },
-  {
-    "nazwa": "Bydgoszcz",
-    "wojewodztwo": "kujawsko-pomorskie",
-    "powiat": "Bydgoszcz"
-  },
-  {
-    "nazwa": "Bystrzyca Kłodzka",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "kłodzki"
-  },
-  {
-    "nazwa": "Bytom",
-    "wojewodztwo": "śląskie",
-    "powiat": "Bytom"
-  },
-  {
-    "nazwa": "Będzin",
-    "wojewodztwo": "śląskie",
-    "powiat": "będziński"
-  },
-  {
-    "nazwa": "Chełm",
-    "wojewodztwo": "lubelskie",
-    "powiat": "Chełm"
-  },
-  {
-    "nazwa": "Chełmno",
-    "wojewodztwo": "kujawsko-pomorskie",
-    "powiat": "chełmiński"
-  },
-  {
-    "nazwa": "Chełmża",
-    "wojewodztwo": "kujawsko-pomorskie",
-    "powiat": "toruński"
-  },
-  {
-    "nazwa": "Chojnice",
-    "wojewodztwo": "pomorskie",
-    "powiat": "chojnicki"
-  },
-  {
-    "nazwa": "Chojnów",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "legnicki"
-  },
-  {
-    "nazwa": "Chorzów",
-    "wojewodztwo": "śląskie",
-    "powiat": "Chorzów"
-  },
-  {
-    "nazwa": "Chrzanów",
-    "wojewodztwo": "małopolskie",
-    "powiat": "chrzanowski"
-  },
-  {
-    "nazwa": "Ciechanów",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "ciechanowski"
-  },
-  {
-    "nazwa": "Cieszyn",
-    "wojewodztwo": "śląskie",
-    "powiat": "cieszyński"
-  },
-  {
-    "nazwa": "Czechowice-Dziedzice",
-    "wojewodztwo": "śląskie",
-    "powiat": "bielski"
-  },
-  {
-    "nazwa": "Częstochowa",
-    "wojewodztwo": "śląskie",
-    "powiat": "Częstochowa"
-  },
-  {
-    "nazwa": "Dzierżoniów",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "dzierżoniowski"
-  },
-  {
-    "nazwa": "Dąbrowa Górnicza",
-    "wojewodztwo": "śląskie",
-    "powiat": "Dąbrowa Górnicza"
-  },
-  {
-    "nazwa": "Dębica",
-    "wojewodztwo": "podkarpackie",
-    "powiat": "dębicki"
-  },
-  {
-    "nazwa": "Dęblin",
-    "wojewodztwo": "lubelskie",
-    "powiat": "rycki"
-  },
-  {
-    "nazwa": "Długołęka",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "wrocławski"
-  },
-  {
-    "nazwa": "Elbląg",
-    "wojewodztwo": "warmińsko-mazurskie",
-    "powiat": "Elbląg"
-  },
-  {
-    "nazwa": "Ełk",
-    "wojewodztwo": "warmińsko-mazurskie",
-    "powiat": "ełcki"
-  },
-  {
-    "nazwa": "Gdańsk",
-    "wojewodztwo": "pomorskie",
-    "powiat": "Gdańsk"
-  },
-  {
-    "nazwa": "Gdynia",
-    "wojewodztwo": "pomorskie",
-    "powiat": "Gdynia"
-  },
-  {
-    "nazwa": "Giżycko",
-    "wojewodztwo": "warmińsko-mazurskie",
-    "powiat": "giżycki"
-  },
-  {
-    "nazwa": "Gliwice",
-    "wojewodztwo": "śląskie",
-    "powiat": "Gliwice"
-  },
-  {
-    "nazwa": "Gniezno",
-    "wojewodztwo": "wielkopolskie",
-    "powiat": "gnieźnieński"
-  },
-  {
-    "nazwa": "Goleniów",
-    "wojewodztwo": "zachodniopomorskie",
-    "powiat": "goleniowski"
-  },
-  {
-    "nazwa": "Gorlice",
-    "wojewodztwo": "małopolskie",
-    "powiat": "gorlicki"
-  },
-  {
-    "nazwa": "Gorzów Wielkopolski",
-    "wojewodztwo": "lubuskie",
-    "powiat": "Gorzów Wielkopolski"
-  },
-  {
-    "nazwa": "Gostynin",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "gostyniński"
-  },
-  {
-    "nazwa": "Grajewo",
-    "wojewodztwo": "podlaskie",
-    "powiat": "grajewski"
-  },
-  {
-    "nazwa": "Grodków",
-    "wojewodztwo": "opolskie",
-    "powiat": "brzeski"
-  },
-  {
-    "nazwa": "Grodzisk Mazowiecki",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "grodziski"
-  },
-  {
-    "nazwa": "Grudziądz",
-    "wojewodztwo": "kujawsko-pomorskie",
-    "powiat": "Grudziądz"
-  },
-  {
-    "nazwa": "Gryfino",
-    "wojewodztwo": "zachodniopomorskie",
-    "powiat": "gryfiński"
-  },
-  {
-    "nazwa": "Głogów",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "głogowski"
-  },
-  {
-    "nazwa": "Głubczyce",
-    "wojewodztwo": "opolskie",
-    "powiat": "głubczycki"
-  },
-  {
-    "nazwa": "Głuchołazy",
-    "wojewodztwo": "opolskie",
-    "powiat": "nyski"
-  },
-  {
-    "nazwa": "Hajnówka",
-    "wojewodztwo": "podlaskie",
-    "powiat": "hajnowski"
-  },
-  {
-    "nazwa": "Hel",
-    "wojewodztwo": "pomorskie",
-    "powiat": "pucki"
-  },
-  {
-    "nazwa": "Hrubieszów",
-    "wojewodztwo": "lubelskie",
-    "powiat": "hrubieszowski"
-  },
-  {
-    "nazwa": "Inowrocław",
-    "wojewodztwo": "kujawsko-pomorskie",
-    "powiat": "inowrocławski"
-  },
-  {
-    "nazwa": "Iława",
-    "wojewodztwo": "warmińsko-mazurskie",
-    "powiat": "iławski"
-  },
-  {
-    "nazwa": "Jarocin",
-    "wojewodztwo": "wielkopolskie",
-    "powiat": "jarociński"
-  },
-  {
-    "nazwa": "Jarosław",
-    "wojewodztwo": "podkarpackie",
-    "powiat": "jarosławski"
-  },
-  {
-    "nazwa": "Jastrzębie-Zdrój",
-    "wojewodztwo": "śląskie",
-    "powiat": "Jastrzębie-Zdrój"
-  },
-  {
-    "nazwa": "Jasło",
-    "wojewodztwo": "podkarpackie",
-    "powiat": "jasielski"
-  },
-  {
-    "nazwa": "Jawor",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "jaworski"
-  },
-  {
-    "nazwa": "Jaworzno",
-    "wojewodztwo": "śląskie",
-    "powiat": "Jaworzno"
-  },
-  {
-    "nazwa": "Jelenia Góra",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "Jelenia Góra"
-  },
-  {
-    "nazwa": "Józefów",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "otwocki"
-  },
-  {
-    "nazwa": "Kalisz",
-    "wojewodztwo": "wielkopolskie",
-    "powiat": "Kalisz"
-  },
-  {
-    "nazwa": "Kamienna Góra",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "kamiennogórski"
-  },
-  {
-    "nazwa": "Karpacz",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "jeleniogórski"
-  },
-  {
-    "nazwa": "Katowice",
-    "wojewodztwo": "śląskie",
-    "powiat": "Katowice"
-  },
-  {
-    "nazwa": "Kielce",
-    "wojewodztwo": "świętokrzyskie",
-    "powiat": "Kielce"
-  },
-  {
-    "nazwa": "Kluczbork",
-    "wojewodztwo": "opolskie",
-    "powiat": "kluczborski"
-  },
-  {
-    "nazwa": "Knurów",
-    "wojewodztwo": "śląskie",
-    "powiat": "gliwicki"
-  },
-  {
-    "nazwa": "Kobyłka",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "wołomiński"
-  },
-  {
-    "nazwa": "Konin",
-    "wojewodztwo": "wielkopolskie",
-    "powiat": "Konin"
-  },
-  {
-    "nazwa": "Konstancin-Jeziorna",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "piaseczyński"
-  },
-  {
-    "nazwa": "Kostrzyn nad Odrą",
-    "wojewodztwo": "lubuskie",
-    "powiat": "gorzowski"
-  },
-  {
-    "nazwa": "Koszalin",
-    "wojewodztwo": "zachodniopomorskie",
-    "powiat": "Koszalin"
-  },
-  {
-    "nazwa": "Kowary",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "jeleniogórski"
-  },
-  {
-    "nazwa": "Kozienice",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "kozienicki"
-  },
-  {
-    "nazwa": "Kołobrzeg",
-    "wojewodztwo": "zachodniopomorskie",
-    "powiat": "kołobrzeski"
-  },
-  {
-    "nazwa": "Końskie",
-    "wojewodztwo": "świętokrzyskie",
-    "powiat": "konecki"
-  },
-  {
-    "nazwa": "Kościerzyna",
-    "wojewodztwo": "pomorskie",
-    "powiat": "kościerski"
-  },
-  {
-    "nazwa": "Kraków",
-    "wojewodztwo": "małopolskie",
-    "powiat": "Kraków"
-  },
-  {
-    "nazwa": "Krapkowice",
-    "wojewodztwo": "opolskie",
-    "powiat": "krapkowicki"
-  },
-  {
-    "nazwa": "Krasnystaw",
-    "wojewodztwo": "lubelskie",
-    "powiat": "krasnostawski"
-  },
-  {
-    "nazwa": "Kraśnik",
-    "wojewodztwo": "lubelskie",
-    "powiat": "kraśnicki"
-  },
-  {
-    "nazwa": "Krosno",
-    "wojewodztwo": "podkarpackie",
-    "powiat": "Krosno"
-  },
-  {
-    "nazwa": "Krotoszyn",
-    "wojewodztwo": "wielkopolskie",
-    "powiat": "krotoszyński"
-  },
-  {
-    "nazwa": "Kutno",
-    "wojewodztwo": "łódzkie",
-    "powiat": "kutnowski"
-  },
-  {
-    "nazwa": "Kwidzyn",
-    "wojewodztwo": "pomorskie",
-    "powiat": "kwidzyński"
-  },
-  {
-    "nazwa": "Kędzierzyn-Koźle",
-    "wojewodztwo": "opolskie",
-    "powiat": "kędzierzyńsko-kozielski"
-  },
-  {
-    "nazwa": "Kętrzyn",
-    "wojewodztwo": "warmińsko-mazurskie",
-    "powiat": "kętrzyński"
-  },
-  {
-    "nazwa": "Kęty",
-    "wojewodztwo": "małopolskie",
-    "powiat": "oświęcimski"
-  },
-  {
-    "nazwa": "Kłodzko",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "kłodzki"
-  },
-  {
-    "nazwa": "Legionowo",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "legionowski"
-  },
-  {
-    "nazwa": "Legnica",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "Legnica"
-  },
-  {
-    "nazwa": "Leszno",
-    "wojewodztwo": "wielkopolskie",
-    "powiat": "Leszno"
-  },
-  {
-    "nazwa": "Limmanowa",
-    "wojewodztwo": "małopolskie",
-    "powiat": "limanowski"
-  },
-  {
-    "nazwa": "Lipno",
-    "wojewodztwo": "kujawsko-pomorskie",
-    "powiat": "lipnowski"
-  },
-  {
-    "nazwa": "Lubartów",
-    "wojewodztwo": "lubelskie",
-    "powiat": "lubartowski"
-  },
-  {
-    "nazwa": "Lubań",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "lubański"
-  },
-  {
-    "nazwa": "Lubin",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "lubiński"
-  },
-  {
-    "nazwa": "Lublin",
-    "wojewodztwo": "lubelskie",
-    "powiat": "Lublin"
-  },
-  {
-    "nazwa": "Luboń",
-    "wojewodztwo": "wielkopolskie",
-    "powiat": "poznański"
-  },
-  {
-    "nazwa": "Lębork",
-    "wojewodztwo": "pomorskie",
-    "powiat": "lęborski"
-  },
-  {
-    "nazwa": "Malbork",
-    "wojewodztwo": "pomorskie",
-    "powiat": "malborski"
-  },
-  {
-    "nazwa": "Marki",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "wołomiński"
-  },
-  {
-    "nazwa": "Mielec",
-    "wojewodztwo": "podkarpackie",
-    "powiat": "mielecki"
-  },
-  {
-    "nazwa": "Mikołów",
-    "wojewodztwo": "śląskie",
-    "powiat": "mikołowski"
-  },
-  {
-    "nazwa": "Milicz",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "milicki"
-  },
-  {
-    "nazwa": "Międzyrzecz",
-    "wojewodztwo": "lubuskie",
-    "powiat": "międzyrzecki"
-  },
-  {
-    "nazwa": "Mińsk Mazowiecki",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "miński"
-  },
-  {
-    "nazwa": "Mrągowo",
-    "wojewodztwo": "warmińsko-mazurskie",
-    "powiat": "mrągowski"
-  },
-  {
-    "nazwa": "Mysłowice",
-    "wojewodztwo": "śląskie",
-    "powiat": "Mysłowice"
-  },
-  {
-    "nazwa": "Myślenice",
-    "wojewodztwo": "małopolskie",
-    "powiat": "myślenicki"
-  },
-  {
-    "nazwa": "Mława",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "mławski"
-  },
-  {
-    "nazwa": "Nakło nad Notecią",
-    "wojewodztwo": "kujawsko-pomorskie",
-    "powiat": "nakielski"
-  },
-  {
-    "nazwa": "Namysłów",
-    "wojewodztwo": "opolskie",
-    "powiat": "namysłowski"
-  },
-  {
-    "nazwa": "Niepołomice",
-    "wojewodztwo": "małopolskie",
-    "powiat": "wielicki"
-  },
-  {
-    "nazwa": "Nisko",
-    "wojewodztwo": "podkarpackie",
-    "powiat": "niżański"
-  },
-  {
-    "nazwa": "Nowa Ruda",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "kłodzki"
-  },
-  {
-    "nazwa": "Nowa Sól",
-    "wojewodztwo": "lubuskie",
-    "powiat": "nowosolski"
-  },
-  {
-    "nazwa": "Nowy Dwór Mazowiecki",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "nowodworski"
-  },
-  {
-    "nazwa": "Nowy Sącz",
-    "wojewodztwo": "małopolskie",
-    "powiat": "Nowy Sącz"
-  },
-  {
-    "nazwa": "Nowy Targ",
-    "wojewodztwo": "małopolskie",
-    "powiat": "nowotarski"
-  },
-  {
-    "nazwa": "Nysa",
-    "wojewodztwo": "opolskie",
-    "powiat": "nyski"
-  },
-  {
-    "nazwa": "Olesno",
-    "wojewodztwo": "opolskie",
-    "powiat": "oleski"
-  },
-  {
-    "nazwa": "Oleśnica",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "oleśnicki"
-  },
-  {
-    "nazwa": "Olkusz",
-    "wojewodztwo": "małopolskie",
-    "powiat": "olkuski"
-  },
-  {
-    "nazwa": "Olsztyn",
-    "wojewodztwo": "warmińsko-mazurskie",
-    "powiat": "Olsztyn"
-  },
-  {
-    "nazwa": "Opoczno",
-    "wojewodztwo": "łódzkie",
-    "powiat": "opoczyński"
-  },
-  {
-    "nazwa": "Opole",
-    "wojewodztwo": "opolskie",
-    "powiat": "Opole"
-  },
-  {
-    "nazwa": "Opole Lubelskie",
-    "wojewodztwo": "lubelskie",
-    "powiat": "opolski"
-  },
-  {
-    "nazwa": "Ostrowiec Świętokrzyski",
-    "wojewodztwo": "świętokrzyskie",
-    "powiat": "ostrowiecki"
-  },
-  {
-    "nazwa": "Ostrołęka",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "Ostrołęka"
-  },
-  {
-    "nazwa": "Ostróda",
-    "wojewodztwo": "warmińsko-mazurskie",
-    "powiat": "ostródzki"
-  },
-  {
-    "nazwa": "Ostrów Mazowiecka",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "ostrowski"
-  },
-  {
-    "nazwa": "Ostrów Wielkopolski",
-    "wojewodztwo": "wielkopolskie",
-    "powiat": "ostrowski"
-  },
-  {
-    "nazwa": "Otwock",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "otwocki"
-  },
-  {
-    "nazwa": "Ozimek",
-    "wojewodztwo": "opolskie",
-    "powiat": "opolski"
-  },
-  {
-    "nazwa": "Oława",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "oławski"
-  },
-  {
-    "nazwa": "Oświęcim",
-    "wojewodztwo": "małopolskie",
-    "powiat": "oświęcimski"
-  },
-  {
-    "nazwa": "Pabianice",
-    "wojewodztwo": "łódzkie",
-    "powiat": "pabianicki"
-  },
-  {
-    "nazwa": "Piaseczno",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "piaseczyński"
-  },
-  {
-    "nazwa": "Piastów",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "pruszkowski"
-  },
-  {
-    "nazwa": "Piekary Śląskie",
-    "wojewodztwo": "śląskie",
-    "powiat": "Piekary Śląskie"
-  },
-  {
-    "nazwa": "Pionki",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "radomski"
-  },
-  {
-    "nazwa": "Piotrków Trybunalski",
-    "wojewodztwo": "łódzkie",
-    "powiat": "Piotrków Trybunalski"
-  },
-  {
-    "nazwa": "Piła",
-    "wojewodztwo": "wielkopolskie",
-    "powiat": "pilski"
-  },
-  {
-    "nazwa": "Police",
-    "wojewodztwo": "zachodniopomorskie",
-    "powiat": "policki"
-  },
-  {
-    "nazwa": "Polkowice",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "polkowicki"
-  },
-  {
-    "nazwa": "Poznań",
-    "wojewodztwo": "wielkopolskie",
-    "powiat": "Poznań"
-  },
-  {
-    "nazwa": "Prudnik",
-    "wojewodztwo": "opolskie",
-    "powiat": "prudnicki"
-  },
-  {
-    "nazwa": "Pruszcz Gdański",
-    "wojewodztwo": "pomorskie",
-    "powiat": "gdański"
-  },
-  {
-    "nazwa": "Pruszków",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "pruszkowski"
-  },
-  {
-    "nazwa": "Przemyśl",
-    "wojewodztwo": "podkarpackie",
-    "powiat": "Przemyśl"
-  },
-  {
-    "nazwa": "Przeworsk",
-    "wojewodztwo": "podkarpackie",
-    "powiat": "przeworski"
-  },
-  {
-    "nazwa": "Puck",
-    "wojewodztwo": "pomorskie",
-    "powiat": "pucki"
-  },
-  {
-    "nazwa": "Puławy",
-    "wojewodztwo": "lubelskie",
-    "powiat": "puławski"
-  },
-  {
-    "nazwa": "Pułtusk",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "pułtuski"
-  },
-  {
-    "nazwa": "Płock",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "Płock"
-  },
-  {
-    "nazwa": "Płońsk",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "płoński"
-  },
-  {
-    "nazwa": "Racibórz",
-    "wojewodztwo": "śląskie",
-    "powiat": "raciborski"
-  },
-  {
-    "nazwa": "Radom",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "Radom"
-  },
-  {
-    "nazwa": "Radomsko",
-    "wojewodztwo": "łódzkie",
-    "powiat": "radomszczański"
-  },
-  {
-    "nazwa": "Radzyń Podlaski",
-    "wojewodztwo": "lubelskie",
-    "powiat": "radzyński"
-  },
-  {
-    "nazwa": "Reda",
-    "wojewodztwo": "pomorskie",
-    "powiat": "wejherowski"
-  },
-  {
-    "nazwa": "Ropczyce",
-    "wojewodztwo": "podkarpackie",
-    "powiat": "ropczycko-sędziszowski"
-  },
-  {
-    "nazwa": "Ruda Śląska",
-    "wojewodztwo": "śląskie",
-    "powiat": "Ruda Śląska"
-  },
-  {
-    "nazwa": "Rumia",
-    "wojewodztwo": "pomorskie",
-    "powiat": "wejherowski"
-  },
-  {
-    "nazwa": "Rybnik",
-    "wojewodztwo": "śląskie",
-    "powiat": "Rybnik"
-  },
-  {
-    "nazwa": "Rypin",
-    "wojewodztwo": "kujawsko-pomorskie",
-    "powiat": "rypiński"
-  },
-  {
-    "nazwa": "Rzeszów",
-    "wojewodztwo": "podkarpackie",
-    "powiat": "Rzeszów"
-  },
-  {
-    "nazwa": "Sandomierz",
-    "wojewodztwo": "świętokrzyskie",
-    "powiat": "sandomierski"
-  },
-  {
-    "nazwa": "Sanok",
-    "wojewodztwo": "podkarpackie",
-    "powiat": "sanocki"
-  },
-  {
-    "nazwa": "Siedlce",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "Siedlce"
-  },
-  {
-    "nazwa": "Siemianowice Śląskie",
-    "wojewodztwo": "śląskie",
-    "powiat": "Siemianowice Śląskie"
-  },
-  {
-    "nazwa": "Sieradz",
-    "wojewodztwo": "łódzkie",
-    "powiat": "sieradzki"
-  },
-  {
-    "nazwa": "Sierpc",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "sierpecki"
-  },
-  {
-    "nazwa": "Skarżysko-Kamienna",
-    "wojewodztwo": "świętokrzyskie",
-    "powiat": "skarżyski"
-  },
-  {
-    "nazwa": "Skawina",
-    "wojewodztwo": "małopolskie",
-    "powiat": "krakowski"
-  },
-  {
-    "nazwa": "Skierniewice",
-    "wojewodztwo": "łódzkie",
-    "powiat": "Skierniewice"
-  },
-  {
-    "nazwa": "Sochaczew",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "sochaczewski"
-  },
-  {
-    "nazwa": "Sokółka",
-    "wojewodztwo": "podlaskie",
-    "powiat": "sokólski"
-  },
-  {
-    "nazwa": "Solec Kujawski",
-    "wojewodztwo": "kujawsko-pomorskie",
-    "powiat": "bydgoski"
-  },
-  {
-    "nazwa": "Sopot",
-    "wojewodztwo": "pomorskie",
-    "powiat": "Sopot"
-  },
-  {
-    "nazwa": "Sosnowiec",
-    "wojewodztwo": "śląskie",
-    "powiat": "Sosnowiec"
-  },
-  {
-    "nazwa": "Stalowa Wola",
-    "wojewodztwo": "podkarpackie",
-    "powiat": "stalowowolski"
-  },
-  {
-    "nazwa": "Starachowice",
-    "wojewodztwo": "świętokrzyskie",
-    "powiat": "starachowicki"
-  },
-  {
-    "nazwa": "Stargard",
-    "wojewodztwo": "zachodniopomorskie",
-    "powiat": "stargardzki"
-  },
-  {
-    "nazwa": "Starogard Gdański",
-    "wojewodztwo": "pomorskie",
-    "powiat": "starogardzki"
-  },
-  {
-    "nazwa": "Strzegom",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "świdnicki"
-  },
-  {
-    "nazwa": "Strzelce Opolskie",
-    "wojewodztwo": "opolskie",
-    "powiat": "strzelecki"
-  },
-  {
-    "nazwa": "Sulejówek",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "miński"
-  },
-  {
-    "nazwa": "Suwałki",
-    "wojewodztwo": "podlaskie",
-    "powiat": "Suwałki"
-  },
-  {
-    "nazwa": "Swarzędz",
-    "wojewodztwo": "wielkopolskie",
-    "powiat": "poznański"
-  },
-  {
-    "nazwa": "Syców",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "oleśnicki"
-  },
-  {
-    "nazwa": "Szczecin",
-    "wojewodztwo": "zachodniopomorskie",
-    "powiat": "Szczecin"
-  },
-  {
-    "nazwa": "Szczecinek",
-    "wojewodztwo": "zachodniopomorskie",
-    "powiat": "szczecinecki"
-  },
-  {
-    "nazwa": "Szczytno",
-    "wojewodztwo": "warmińsko-mazurskie",
-    "powiat": "szczycieński"
-  },
-  {
-    "nazwa": "Szklarska Poręba",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "jeleniogórski"
-  },
-  {
-    "nazwa": "Słubice",
-    "wojewodztwo": "lubuskie",
-    "powiat": "słubicki"
-  },
-  {
-    "nazwa": "Słupsk",
-    "wojewodztwo": "pomorskie",
-    "powiat": "Słupsk"
-  },
-  {
-    "nazwa": "Tarnobrzeg",
-    "wojewodztwo": "podkarpackie",
-    "powiat": "Tarnobrzeg"
-  },
-  {
-    "nazwa": "Tarnowskie Góry",
-    "wojewodztwo": "śląskie",
-    "powiat": "tarnogórski"
-  },
-  {
-    "nazwa": "Tarnów",
-    "wojewodztwo": "małopolskie",
-    "powiat": "Tarnów"
-  },
-  {
-    "nazwa": "Tczew",
-    "wojewodztwo": "pomorskie",
-    "powiat": "tczewski"
-  },
-  {
-    "nazwa": "Tomaszów Lubelski",
-    "wojewodztwo": "lubelskie",
-    "powiat": "tomaszowski"
-  },
-  {
-    "nazwa": "Tomaszów Mazowiecki",
-    "wojewodztwo": "łódzkie",
-    "powiat": "tomaszowski"
-  },
-  {
-    "nazwa": "Toruń",
-    "wojewodztwo": "kujawsko-pomorskie",
-    "powiat": "Toruń"
-  },
-  {
-    "nazwa": "Trzebinia",
-    "wojewodztwo": "małopolskie",
-    "powiat": "chrzanowski"
-  },
-  {
-    "nazwa": "Trzebnica",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "trzebnicki"
-  },
-  {
-    "nazwa": "Tychy",
-    "wojewodztwo": "śląskie",
-    "powiat": "Tychy"
-  },
-  {
-    "nazwa": "Wadowice",
-    "wojewodztwo": "małopolskie",
-    "powiat": "wadowicki"
-  },
-  {
-    "nazwa": "Warszawa",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "Warszawa"
-  },
-  {
-    "nazwa": "Wałbrzych",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "Wałbrzych"
-  },
-  {
-    "nazwa": "Wałcz",
-    "wojewodztwo": "zachodniopomorskie",
-    "powiat": "wałecki"
-  },
-  {
-    "nazwa": "Wejherowo",
-    "wojewodztwo": "pomorskie",
-    "powiat": "wejherowski"
-  },
-  {
-    "nazwa": "Wieliczka",
-    "wojewodztwo": "małopolskie",
-    "powiat": "wielicki"
-  },
-  {
-    "nazwa": "Wieluń",
-    "wojewodztwo": "łódzkie",
-    "powiat": "wieluński"
-  },
-  {
-    "nazwa": "Wodzisław Śląski",
-    "wojewodztwo": "śląskie",
-    "powiat": "wodzisławski"
-  },
-  {
-    "nazwa": "Wołomin",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "wołomiński"
-  },
-  {
-    "nazwa": "Wrocław",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "Wrocław"
-  },
-  {
-    "nazwa": "Września",
-    "wojewodztwo": "wielkopolskie",
-    "powiat": "wrzesiński"
-  },
-  {
-    "nazwa": "Wyszków",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "wyszkowski"
-  },
-  {
-    "nazwa": "Wągrowiec",
-    "wojewodztwo": "wielkopolskie",
-    "powiat": "wągrowiecki"
-  },
-  {
-    "nazwa": "Włocławek",
-    "wojewodztwo": "kujawsko-pomorskie",
-    "powiat": "Włocławek"
-  },
-  {
-    "nazwa": "Zabrze",
-    "wojewodztwo": "śląskie",
-    "powiat": "Zabrze"
-  },
-  {
-    "nazwa": "Zakopane",
-    "wojewodztwo": "małopolskie",
-    "powiat": "tatrzański"
-  },
-  {
-    "nazwa": "Zambrów",
-    "wojewodztwo": "podlaskie",
-    "powiat": "zambrowski"
-  },
-  {
-    "nazwa": "Zamość",
-    "wojewodztwo": "lubelskie",
-    "powiat": "Zamość"
-  },
-  {
-    "nazwa": "Zawadzkie",
-    "wojewodztwo": "opolskie",
-    "powiat": "strzelecki"
-  },
-  {
-    "nazwa": "Zawiercie",
-    "wojewodztwo": "śląskie",
-    "powiat": "zawierciański"
-  },
-  {
-    "nazwa": "Zduńska Wola",
-    "wojewodztwo": "łódzkie",
-    "powiat": "zduńskowolski"
-  },
-  {
-    "nazwa": "Zdzieszowice",
-    "wojewodztwo": "opolskie",
-    "powiat": "krapkowicki"
-  },
-  {
-    "nazwa": "Zgierz",
-    "wojewodztwo": "łódzkie",
-    "powiat": "zgierski"
-  },
-  {
-    "nazwa": "Zgorzelec",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "zgorzelecki"
-  },
-  {
-    "nazwa": "Zielona Góra",
-    "wojewodztwo": "lubuskie",
-    "powiat": "Zielona Góra"
-  },
-  {
-    "nazwa": "Ząbki",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "wołomiński"
-  },
-  {
-    "nazwa": "Ząbkowice Śląskie",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "ząbkowicki"
-  },
-  {
-    "nazwa": "Złotoryja",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "złotoryjski"
-  },
-  {
-    "nazwa": "Łańcut",
-    "wojewodztwo": "podkarpackie",
-    "powiat": "łańcucki"
-  },
-  {
-    "nazwa": "Łomża",
-    "wojewodztwo": "podlaskie",
-    "powiat": "Łomża"
-  },
-  {
-    "nazwa": "Łowicz",
-    "wojewodztwo": "łódzkie",
-    "powiat": "łowicki"
-  },
-  {
-    "nazwa": "Łuków",
-    "wojewodztwo": "lubelskie",
-    "powiat": "łukowski"
-  },
-  {
-    "nazwa": "Łódź",
-    "wojewodztwo": "łódzkie",
-    "powiat": "Łódź"
-  },
-  {
-    "nazwa": "Łęczna",
-    "wojewodztwo": "lubelskie",
-    "powiat": "łęczyński"
-  },
-  {
-    "nazwa": "Śrem",
-    "wojewodztwo": "wielkopolskie",
-    "powiat": "śremski"
-  },
-  {
-    "nazwa": "Środa Wielkopolska",
-    "wojewodztwo": "wielkopolskie",
-    "powiat": "średzki"
-  },
-  {
-    "nazwa": "Świdnica",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "świdnicki"
-  },
-  {
-    "nazwa": "Świdnik",
-    "wojewodztwo": "lubelskie",
-    "powiat": "świdnicki"
-  },
-  {
-    "nazwa": "Świebodzice",
-    "wojewodztwo": "dolnośląskie",
-    "powiat": "świdnicki"
-  },
-  {
-    "nazwa": "Świebodzin",
-    "wojewodztwo": "lubuskie",
-    "powiat": "świebodziński"
-  },
-  {
-    "nazwa": "Świecie",
-    "wojewodztwo": "kujawsko-pomorskie",
-    "powiat": "świecki"
-  },
-  {
-    "nazwa": "Świnoujście",
-    "wojewodztwo": "zachodniopomorskie",
-    "powiat": "Świnoujście"
-  },
-  {
-    "nazwa": "Świętochłowice",
-    "wojewodztwo": "śląskie",
-    "powiat": "Świętochłowice"
-  },
-  {
-    "nazwa": "Żagań",
-    "wojewodztwo": "lubuskie",
-    "powiat": "żagański"
-  },
-  {
-    "nazwa": "Żary",
-    "wojewodztwo": "lubuskie",
-    "powiat": "żarski"
-  },
-  {
-    "nazwa": "Żory",
-    "wojewodztwo": "śląskie",
-    "powiat": "Żory"
-  },
-  {
-    "nazwa": "Żyrardów",
-    "wojewodztwo": "mazowieckie",
-    "powiat": "żyrardowski"
-  }
+  {"nazwa":"Aleksandrów Kujawski","wojewodztwo":"kujawsko-pomorskie","powiat":"aleksandrowski"},
+  {"nazwa":"Aleksandrów Łódzki","wojewodztwo":"łódzkie","powiat":"zgierski"},
+  {"nazwa":"Alwernia","wojewodztwo":"małopolskie","powiat":"chrzanowski"},
+  {"nazwa":"Andrychów","wojewodztwo":"małopolskie","powiat":"wadowicki"},
+  {"nazwa":"Annopol","wojewodztwo":"lubelskie","powiat":"kraśnicki"},
+  {"nazwa":"Augustów","wojewodztwo":"podlaskie","powiat":"augustowski"},
+  {"nazwa":"Babimost","wojewodztwo":"lubuskie","powiat":"zielonogórski"},
+  {"nazwa":"Baborów","wojewodztwo":"opolskie","powiat":"głubczycki"},
+  {"nazwa":"Baranów Sandomierski","wojewodztwo":"podkarpackie","powiat":"tarnobrzeski"},
+  {"nazwa":"Barcin","wojewodztwo":"kujawsko-pomorskie","powiat":"żniński"},
+  {"nazwa":"Barczewo","wojewodztwo":"warmińsko-mazurskie","powiat":"olsztyński"},
+  {"nazwa":"Bardo","wojewodztwo":"dolnośląskie","powiat":"ząbkowicki"},
+  {"nazwa":"Barlinek","wojewodztwo":"zachodniopomorskie","powiat":"myśliborski"},
+  {"nazwa":"Bartoszyce","wojewodztwo":"warmińsko-mazurskie","powiat":"bartoszycki"},
+  {"nazwa":"Barwice","wojewodztwo":"zachodniopomorskie","powiat":"szczecinecki"},
+  {"nazwa":"Bełchatów","wojewodztwo":"łódzkie","powiat":"bełchatowski"},
+  {"nazwa":"Bełżyce","wojewodztwo":"lubelskie","powiat":"lubelski"},
+  {"nazwa":"Będzin","wojewodztwo":"śląskie","powiat":"będziński"},
+  {"nazwa":"Biała","wojewodztwo":"opolskie","powiat":"prudnicki"},
+  {"nazwa":"Biała Piska","wojewodztwo":"warmińsko-mazurskie","powiat":"piski"},
+  {"nazwa":"Biała Podlaska","wojewodztwo":"lubelskie","powiat":"Biała Podlaska"},
+  {"nazwa":"Biała Rawska","wojewodztwo":"łódzkie","powiat":"rawski"},
+  {"nazwa":"Białaczów","wojewodztwo":"łódzkie","powiat":"opoczyński"},
+  {"nazwa":"Białobrzegi","wojewodztwo":"mazowieckie","powiat":"białobrzeski"},
+  {"nazwa":"Białogard","wojewodztwo":"zachodniopomorskie","powiat":"białogardzki"},
+  {"nazwa":"Biały Bór","wojewodztwo":"zachodniopomorskie","powiat":"szczecinecki"},
+  {"nazwa":"Białystok","wojewodztwo":"podlaskie","powiat":"Białystok"},
+  {"nazwa":"Biecz","wojewodztwo":"małopolskie","powiat":"gorlicki"},
+  {"nazwa":"Bielawa","wojewodztwo":"dolnośląskie","powiat":"dzierżoniowski"},
+  {"nazwa":"Bielsk Podlaski","wojewodztwo":"podlaskie","powiat":"bielski"},
+  {"nazwa":"Bielsko-Biała","wojewodztwo":"śląskie","powiat":"Bielsko-Biała"},
+  {"nazwa":"Bieruń","wojewodztwo":"śląskie","powiat":"bieruńsko-lędziński"},
+  {"nazwa":"Bierutów","wojewodztwo":"dolnośląskie","powiat":"oleśnicki"},
+  {"nazwa":"Bieżuń","wojewodztwo":"mazowieckie","powiat":"żuromiński"},
+  {"nazwa":"Biłgoraj","wojewodztwo":"lubelskie","powiat":"biłgorajski"},
+  {"nazwa":"Bircza","wojewodztwo":"podkarpackie","powiat":"przemyski"},
+  {"nazwa":"Biskupiec","wojewodztwo":"warmińsko-mazurskie","powiat":"olsztyński"},
+  {"nazwa":"Bisztynek","wojewodztwo":"warmińsko-mazurskie","powiat":"bartoszycki"},
+  {"nazwa":"Blachownia","wojewodztwo":"śląskie","powiat":"częstochowski"},
+  {"nazwa":"Błaszki","wojewodztwo":"łódzkie","powiat":"sieradzki"},
+  {"nazwa":"Błażowa","wojewodztwo":"podkarpackie","powiat":"rzeszowski"},
+  {"nazwa":"Błonie","wojewodztwo":"mazowieckie","powiat":"warszawski zachodni"},
+  {"nazwa":"Bobolice","wojewodztwo":"zachodniopomorskie","powiat":"koszaliński"},
+  {"nazwa":"Bobowa","wojewodztwo":"małopolskie","powiat":"gorlicki"},
+  {"nazwa":"Bobrowniki","wojewodztwo":"kujawsko-pomorskie","powiat":"lipnowski"},
+  {"nazwa":"Bochnia","wojewodztwo":"małopolskie","powiat":"bocheński"},
+  {"nazwa":"Bodzanów","wojewodztwo":"mazowieckie","powiat":"płocki"},
+  {"nazwa":"Bodzentyn","wojewodztwo":"świętokrzyskie","powiat":"kielecki"},
+  {"nazwa":"Bogatynia","wojewodztwo":"dolnośląskie","powiat":"zgorzelecki"},
+  {"nazwa":"Bogoria","wojewodztwo":"świętokrzyskie","powiat":"staszowski"},
+  {"nazwa":"Boguchwała","wojewodztwo":"podkarpackie","powiat":"rzeszowski"},
+  {"nazwa":"Boguszów-Gorce","wojewodztwo":"dolnośląskie","powiat":"wałbrzyski"},
+  {"nazwa":"Bojanowo","wojewodztwo":"wielkopolskie","powiat":"rawicki"},
+  {"nazwa":"Bolesławiec","wojewodztwo":"dolnośląskie","powiat":"bolesławiecki"},
+  {"nazwa":"Bolesławiec","wojewodztwo":"łódzkie","powiat":"wieruszowski"},
+  {"nazwa":"Bolimów","wojewodztwo":"łódzkie","powiat":"skierniewicki"},
+  {"nazwa":"Bolków","wojewodztwo":"dolnośląskie","powiat":"jaworski"},
+  {"nazwa":"Borek Wielkopolski","wojewodztwo":"wielkopolskie","powiat":"gostyński"},
+  {"nazwa":"Borne Sulinowo","wojewodztwo":"zachodniopomorskie","powiat":"szczecinecki"},
+  {"nazwa":"Branice","wojewodztwo":"opolskie","powiat":"głubczycki"},
+  {"nazwa":"Braniewo","wojewodztwo":"warmińsko-mazurskie","powiat":"braniewski"},
+  {"nazwa":"Brańsk","wojewodztwo":"podlaskie","powiat":"bielski"},
+  {"nazwa":"Brodnica","wojewodztwo":"kujawsko-pomorskie","powiat":"brodnicki"},
+  {"nazwa":"Brody","wojewodztwo":"lubuskie","powiat":"żarski"},
+  {"nazwa":"Brok","wojewodztwo":"mazowieckie","powiat":"ostrowski"},
+  {"nazwa":"Brusy","wojewodztwo":"pomorskie","powiat":"chojnicki"},
+  {"nazwa":"Brwinów","wojewodztwo":"mazowieckie","powiat":"pruszkowski"},
+  {"nazwa":"Brzeg","wojewodztwo":"opolskie","powiat":"brzeski"},
+  {"nazwa":"Brzeg Dolny","wojewodztwo":"dolnośląskie","powiat":"wołowski"},
+  {"nazwa":"Brzesko","wojewodztwo":"małopolskie","powiat":"brzeski"},
+  {"nazwa":"Brzeszcze","wojewodztwo":"małopolskie","powiat":"oświęcimski"},
+  {"nazwa":"Brześć Kujawski","wojewodztwo":"kujawsko-pomorskie","powiat":"włocławski"},
+  {"nazwa":"Brzeziny","wojewodztwo":"łódzkie","powiat":"brzeziński"},
+  {"nazwa":"Brzostek","wojewodztwo":"podkarpackie","powiat":"dębicki"},
+  {"nazwa":"Brzozów","wojewodztwo":"podkarpackie","powiat":"brzozowski"},
+  {"nazwa":"Budzyń","wojewodztwo":"wielkopolskie","powiat":"chodzieski"},
+  {"nazwa":"Buk","wojewodztwo":"wielkopolskie","powiat":"poznański"},
+  {"nazwa":"Bukowno","wojewodztwo":"małopolskie","powiat":"olkuski"},
+  {"nazwa":"Busko-Zdrój","wojewodztwo":"świętokrzyskie","powiat":"buski"},
+  {"nazwa":"Bychawa","wojewodztwo":"lubelskie","powiat":"lubelski"},
+  {"nazwa":"Byczyna","wojewodztwo":"opolskie","powiat":"kluczborski"},
+  {"nazwa":"Bydgoszcz","wojewodztwo":"kujawsko-pomorskie","powiat":"Bydgoszcz"},
+  {"nazwa":"Bystrzyca Kłodzka","wojewodztwo":"dolnośląskie","powiat":"kłodzki"},
+  {"nazwa":"Bytom","wojewodztwo":"śląskie","powiat":"Bytom"},
+  {"nazwa":"Bytom Odrzański","wojewodztwo":"lubuskie","powiat":"nowosolski"},
+  {"nazwa":"Bytów","wojewodztwo":"pomorskie","powiat":"bytowski"},
+  {"nazwa":"Cedynia","wojewodztwo":"zachodniopomorskie","powiat":"gryfiński"},
+  {"nazwa":"Cegłów","wojewodztwo":"mazowieckie","powiat":"miński"},
+  {"nazwa":"Chełm","wojewodztwo":"lubelskie","powiat":"Chełm"},
+  {"nazwa":"Chełmek","wojewodztwo":"małopolskie","powiat":"oświęcimski"},
+  {"nazwa":"Chełmno","wojewodztwo":"kujawsko-pomorskie","powiat":"chełmiński"},
+  {"nazwa":"Chełmża","wojewodztwo":"kujawsko-pomorskie","powiat":"toruński"},
+  {"nazwa":"Chęciny","wojewodztwo":"świętokrzyskie","powiat":"kielecki"},
+  {"nazwa":"Chmielnik","wojewodztwo":"świętokrzyskie","powiat":"kielecki"},
+  {"nazwa":"Chocianów","wojewodztwo":"dolnośląskie","powiat":"polkowicki"},
+  {"nazwa":"Chociwel","wojewodztwo":"zachodniopomorskie","powiat":"stargardzki"},
+  {"nazwa":"Chocz","wojewodztwo":"wielkopolskie","powiat":"pleszewski"},
+  {"nazwa":"Chodecz","wojewodztwo":"kujawsko-pomorskie","powiat":"włocławski"},
+  {"nazwa":"Chodzież","wojewodztwo":"wielkopolskie","powiat":"chodzieski"},
+  {"nazwa":"Chojna","wojewodztwo":"zachodniopomorskie","powiat":"gryfiński"},
+  {"nazwa":"Chojnice","wojewodztwo":"pomorskie","powiat":"chojnicki"},
+  {"nazwa":"Chojnów","wojewodztwo":"dolnośląskie","powiat":"legnicki"},
+  {"nazwa":"Choroszcz","wojewodztwo":"podlaskie","powiat":"białostocki"},
+  {"nazwa":"Chorzele","wojewodztwo":"mazowieckie","powiat":"przasnyski"},
+  {"nazwa":"Chorzów","wojewodztwo":"śląskie","powiat":"Chorzów"},
+  {"nazwa":"Choszczno","wojewodztwo":"zachodniopomorskie","powiat":"choszczeński"},
+  {"nazwa":"Chrzanów","wojewodztwo":"małopolskie","powiat":"chrzanowski"},
+  {"nazwa":"Ciechanowiec","wojewodztwo":"podlaskie","powiat":"wysokomazowiecki"},
+  {"nazwa":"Ciechanów","wojewodztwo":"mazowieckie","powiat":"ciechanowski"},
+  {"nazwa":"Ciechocinek","wojewodztwo":"kujawsko-pomorskie","powiat":"aleksandrowski"},
+  {"nazwa":"Ciepielów","wojewodztwo":"mazowieckie","powiat":"lipski"},
+  {"nazwa":"Cieszanów","wojewodztwo":"podkarpackie","powiat":"lubaczowski"},
+  {"nazwa":"Cieszyn","wojewodztwo":"śląskie","powiat":"cieszyński"},
+  {"nazwa":"Ciężkowice","wojewodztwo":"małopolskie","powiat":"tarnowski"},
+  {"nazwa":"Cybinka","wojewodztwo":"lubuskie","powiat":"słubicki"},
+  {"nazwa":"Czaplinek","wojewodztwo":"zachodniopomorskie","powiat":"drawski"},
+  {"nazwa":"Czarna Białostocka","wojewodztwo":"podlaskie","powiat":"białostocki"},
+  {"nazwa":"Czarna Woda","wojewodztwo":"pomorskie","powiat":"starogardzki"},
+  {"nazwa":"Czarne","wojewodztwo":"pomorskie","powiat":"człuchowski"},
+  {"nazwa":"Czarnków","wojewodztwo":"wielkopolskie","powiat":"czarnkowsko-trzcianecki"},
+  {"nazwa":"Czarny Dunajec","wojewodztwo":"małopolskie","powiat":"nowotarski"},
+  {"nazwa":"Czchów","wojewodztwo":"małopolskie","powiat":"brzeski"},
+  {"nazwa":"Czechowice-Dziedzice","wojewodztwo":"śląskie","powiat":"bielski"},
+  {"nazwa":"Czeladź","wojewodztwo":"śląskie","powiat":"będziński"},
+  {"nazwa":"Czemierniki","wojewodztwo":"lubelskie","powiat":"radzyński"},
+  {"nazwa":"Czempiń","wojewodztwo":"wielkopolskie","powiat":"kościański"},
+  {"nazwa":"Czerniejewo","wojewodztwo":"wielkopolskie","powiat":"gnieźnieński"},
+  {"nazwa":"Czersk","wojewodztwo":"pomorskie","powiat":"chojnicki"},
+  {"nazwa":"Czerwieńsk","wojewodztwo":"lubuskie","powiat":"zielonogórski"},
+  {"nazwa":"Czerwińsk nad Wisłą","wojewodztwo":"mazowieckie","powiat":"płoński"},
+  {"nazwa":"Czerwionka-Leszczyny","wojewodztwo":"śląskie","powiat":"rybnicki"},
+  {"nazwa":"Częstochowa","wojewodztwo":"śląskie","powiat":"Częstochowa"},
+  {"nazwa":"Człopa","wojewodztwo":"zachodniopomorskie","powiat":"wałecki"},
+  {"nazwa":"Człuchów","wojewodztwo":"pomorskie","powiat":"człuchowski"},
+  {"nazwa":"Czyżew","wojewodztwo":"podlaskie","powiat":"wysokomazowiecki"},
+  {"nazwa":"Ćmielów","wojewodztwo":"świętokrzyskie","powiat":"ostrowiecki"},
+  {"nazwa":"Daleszyce","wojewodztwo":"świętokrzyskie","powiat":"kielecki"},
+  {"nazwa":"Darłowo","wojewodztwo":"zachodniopomorskie","powiat":"sławieński"},
+  {"nazwa":"Dąbie","wojewodztwo":"wielkopolskie","powiat":"kolski"},
+  {"nazwa":"Dąbrowa Białostocka","wojewodztwo":"podlaskie","powiat":"sokólski"},
+  {"nazwa":"Dąbrowa Górnicza","wojewodztwo":"śląskie","powiat":"Dąbrowa Górnicza"},
+  {"nazwa":"Dąbrowa Tarnowska","wojewodztwo":"małopolskie","powiat":"dąbrowski"},
+  {"nazwa":"Dąbrowice","wojewodztwo":"łódzkie","powiat":"kutnowski"},
+  {"nazwa":"Debrzno","wojewodztwo":"pomorskie","powiat":"człuchowski"},
+  {"nazwa":"Dębica","wojewodztwo":"podkarpackie","powiat":"dębicki"},
+  {"nazwa":"Dęblin","wojewodztwo":"lubelskie","powiat":"rycki"},
+  {"nazwa":"Dębno","wojewodztwo":"zachodniopomorskie","powiat":"myśliborski"},
+  {"nazwa":"Dobczyce","wojewodztwo":"małopolskie","powiat":"myślenicki"},
+  {"nazwa":"Dobiegniew","wojewodztwo":"lubuskie","powiat":"strzelecko-drezdenecki"},
+  {"nazwa":"Dobra","wojewodztwo":"wielkopolskie","powiat":"turecki"},
+  {"nazwa":"Dobra","wojewodztwo":"zachodniopomorskie","powiat":"łobeski"},
+  {"nazwa":"Dobre","wojewodztwo":"mazowieckie","powiat":"miński"},
+  {"nazwa":"Dobre Miasto","wojewodztwo":"warmińsko-mazurskie","powiat":"olsztyński"},
+  {"nazwa":"Dobrodzień","wojewodztwo":"opolskie","powiat":"oleski"},
+  {"nazwa":"Dobrzany","wojewodztwo":"zachodniopomorskie","powiat":"stargardzki"},
+  {"nazwa":"Dobrzyca","wojewodztwo":"wielkopolskie","powiat":"pleszewski"},
+  {"nazwa":"Dobrzyń nad Wisłą","wojewodztwo":"kujawsko-pomorskie","powiat":"lipnowski"},
+  {"nazwa":"Dolsk","wojewodztwo":"wielkopolskie","powiat":"śremski"},
+  {"nazwa":"Drawno","wojewodztwo":"zachodniopomorskie","powiat":"choszczeński"},
+  {"nazwa":"Drawsko Pomorskie","wojewodztwo":"zachodniopomorskie","powiat":"drawski"},
+  {"nazwa":"Drezdenko","wojewodztwo":"lubuskie","powiat":"strzelecko-drezdenecki"},
+  {"nazwa":"Drobin","wojewodztwo":"mazowieckie","powiat":"płocki"},
+  {"nazwa":"Drohiczyn","wojewodztwo":"podlaskie","powiat":"siemiatycki"},
+  {"nazwa":"Drzewica","wojewodztwo":"łódzkie","powiat":"opoczyński"},
+  {"nazwa":"Dubiecko","wojewodztwo":"podkarpackie","powiat":"przemyski"},
+  {"nazwa":"Dukla","wojewodztwo":"podkarpackie","powiat":"krośnieński"},
+  {"nazwa":"Duszniki-Zdrój","wojewodztwo":"dolnośląskie","powiat":"kłodzki"},
+  {"nazwa":"Dynów","wojewodztwo":"podkarpackie","powiat":"rzeszowski"},
+  {"nazwa":"Działdowo","wojewodztwo":"warmińsko-mazurskie","powiat":"działdowski"},
+  {"nazwa":"Działoszyce","wojewodztwo":"świętokrzyskie","powiat":"pińczowski"},
+  {"nazwa":"Działoszyn","wojewodztwo":"łódzkie","powiat":"pajęczański"},
+  {"nazwa":"Dzierzgoń","wojewodztwo":"pomorskie","powiat":"sztumski"},
+  {"nazwa":"Dzierżoniów","wojewodztwo":"dolnośląskie","powiat":"dzierżoniowski"},
+  {"nazwa":"Dziwnów","wojewodztwo":"zachodniopomorskie","powiat":"kamieński"},
+  {"nazwa":"Elbląg","wojewodztwo":"warmińsko-mazurskie","powiat":"Elbląg"},
+  {"nazwa":"Ełk","wojewodztwo":"warmińsko-mazurskie","powiat":"ełcki"},
+  {"nazwa":"Frampol","wojewodztwo":"lubelskie","powiat":"biłgorajski"},
+  {"nazwa":"Frombork","wojewodztwo":"warmińsko-mazurskie","powiat":"braniewski"},
+  {"nazwa":"Garwolin","wojewodztwo":"mazowieckie","powiat":"garwoliński"},
+  {"nazwa":"Gąbin","wojewodztwo":"mazowieckie","powiat":"płocki"},
+  {"nazwa":"Gąsawa","wojewodztwo":"kujawsko-pomorskie","powiat":"żniński"},
+  {"nazwa":"Gdańsk","wojewodztwo":"pomorskie","powiat":"Gdańsk"},
+  {"nazwa":"Gdynia","wojewodztwo":"pomorskie","powiat":"Gdynia"},
+  {"nazwa":"Gielniów","wojewodztwo":"mazowieckie","powiat":"przysuski"},
+  {"nazwa":"Giżycko","wojewodztwo":"warmińsko-mazurskie","powiat":"giżycki"},
+  {"nazwa":"Glinojeck","wojewodztwo":"mazowieckie","powiat":"ciechanowski"},
+  {"nazwa":"Gliwice","wojewodztwo":"śląskie","powiat":"Gliwice"},
+  {"nazwa":"Głogów","wojewodztwo":"dolnośląskie","powiat":"głogowski"},
+  {"nazwa":"Głogów Małopolski","wojewodztwo":"podkarpackie","powiat":"rzeszowski"},
+  {"nazwa":"Głogówek","wojewodztwo":"opolskie","powiat":"prudnicki"},
+  {"nazwa":"Głowaczów","wojewodztwo":"mazowieckie","powiat":"kozienicki"},
+  {"nazwa":"Głowno","wojewodztwo":"łódzkie","powiat":"zgierski"},
+  {"nazwa":"Głubczyce","wojewodztwo":"opolskie","powiat":"głubczycki"},
+  {"nazwa":"Głuchołazy","wojewodztwo":"opolskie","powiat":"nyski"},
+  {"nazwa":"Głuszyca","wojewodztwo":"dolnośląskie","powiat":"wałbrzyski"},
+  {"nazwa":"Gniew","wojewodztwo":"pomorskie","powiat":"tczewski"},
+  {"nazwa":"Gniewkowo","wojewodztwo":"kujawsko-pomorskie","powiat":"inowrocławski"},
+  {"nazwa":"Gniezno","wojewodztwo":"wielkopolskie","powiat":"gnieźnieński"},
+  {"nazwa":"Gogolin","wojewodztwo":"opolskie","powiat":"krapkowicki"},
+  {"nazwa":"Golczewo","wojewodztwo":"zachodniopomorskie","powiat":"kamieński"},
+  {"nazwa":"Goleniów","wojewodztwo":"zachodniopomorskie","powiat":"goleniowski"},
+  {"nazwa":"Golina","wojewodztwo":"wielkopolskie","powiat":"koniński"},
+  {"nazwa":"Golub-Dobrzyń","wojewodztwo":"kujawsko-pomorskie","powiat":"golubsko-dobrzyński"},
+  {"nazwa":"Gołańcz","wojewodztwo":"wielkopolskie","powiat":"wągrowiecki"},
+  {"nazwa":"Gołdap","wojewodztwo":"warmińsko-mazurskie","powiat":"gołdapski"},
+  {"nazwa":"Goniądz","wojewodztwo":"podlaskie","powiat":"moniecki"},
+  {"nazwa":"Goraj","wojewodztwo":"lubelskie","powiat":"biłgorajski"},
+  {"nazwa":"Gorlice","wojewodztwo":"małopolskie","powiat":"gorlicki"},
+  {"nazwa":"Gorzów Śląski","wojewodztwo":"opolskie","powiat":"oleski"},
+  {"nazwa":"Gorzów Wielkopolski","wojewodztwo":"lubuskie","powiat":"Gorzów Wielkopolski"},
+  {"nazwa":"Gostynin","wojewodztwo":"mazowieckie","powiat":"gostyniński"},
+  {"nazwa":"Gostyń","wojewodztwo":"wielkopolskie","powiat":"gostyński"},
+  {"nazwa":"Gościno","wojewodztwo":"zachodniopomorskie","powiat":"kołobrzeski"},
+  {"nazwa":"Gowarczów","wojewodztwo":"świętokrzyskie","powiat":"konecki"},
+  {"nazwa":"Gozdnica","wojewodztwo":"lubuskie","powiat":"żagański"},
+  {"nazwa":"Góra","wojewodztwo":"dolnośląskie","powiat":"górowski"},
+  {"nazwa":"Góra Kalwaria","wojewodztwo":"mazowieckie","powiat":"piaseczyński"},
+  {"nazwa":"Górowo Iławeckie","wojewodztwo":"warmińsko-mazurskie","powiat":"bartoszycki"},
+  {"nazwa":"Górzno","wojewodztwo":"kujawsko-pomorskie","powiat":"brodnicki"},
+  {"nazwa":"Grabów","wojewodztwo":"łódzkie","powiat":"łęczycki"},
+  {"nazwa":"Grabów nad Prosną","wojewodztwo":"wielkopolskie","powiat":"ostrzeszowski"},
+  {"nazwa":"Grajewo","wojewodztwo":"podlaskie","powiat":"grajewski"},
+  {"nazwa":"Grodków","wojewodztwo":"opolskie","powiat":"brzeski"},
+  {"nazwa":"Grodzisk Mazowiecki","wojewodztwo":"mazowieckie","powiat":"grodziski"},
+  {"nazwa":"Grodzisk Wielkopolski","wojewodztwo":"wielkopolskie","powiat":"grodziski"},
+  {"nazwa":"Grójec","wojewodztwo":"mazowieckie","powiat":"grójecki"},
+  {"nazwa":"Grudziądz","wojewodztwo":"kujawsko-pomorskie","powiat":"Grudziądz"},
+  {"nazwa":"Grybów","wojewodztwo":"małopolskie","powiat":"nowosądecki"},
+  {"nazwa":"Gryfice","wojewodztwo":"zachodniopomorskie","powiat":"gryficki"},
+  {"nazwa":"Gryfino","wojewodztwo":"zachodniopomorskie","powiat":"gryfiński"},
+  {"nazwa":"Gryfów Śląski","wojewodztwo":"dolnośląskie","powiat":"lwówecki"},
+  {"nazwa":"Gubin","wojewodztwo":"lubuskie","powiat":"krośnieński"},
+  {"nazwa":"Hajnówka","wojewodztwo":"podlaskie","powiat":"hajnowski"},
+  {"nazwa":"Halinów","wojewodztwo":"mazowieckie","powiat":"miński"},
+  {"nazwa":"Hel","wojewodztwo":"pomorskie","powiat":"pucki"},
+  {"nazwa":"Hrubieszów","wojewodztwo":"lubelskie","powiat":"hrubieszowski"},
+  {"nazwa":"Iława","wojewodztwo":"warmińsko-mazurskie","powiat":"iławski"},
+  {"nazwa":"Iłowa","wojewodztwo":"lubuskie","powiat":"żagański"},
+  {"nazwa":"Iłża","wojewodztwo":"mazowieckie","powiat":"radomski"},
+  {"nazwa":"Imielin","wojewodztwo":"śląskie","powiat":"bieruńsko-lędziński"},
+  {"nazwa":"Inowłódz","wojewodztwo":"łódzkie","powiat":"tomaszowski"},
+  {"nazwa":"Inowrocław","wojewodztwo":"kujawsko-pomorskie","powiat":"inowrocławski"},
+  {"nazwa":"Ińsko","wojewodztwo":"zachodniopomorskie","powiat":"stargardzki"},
+  {"nazwa":"Iwaniska","wojewodztwo":"świętokrzyskie","powiat":"opatowski"},
+  {"nazwa":"Iwonicz-Zdrój","wojewodztwo":"podkarpackie","powiat":"krośnieński"},
+  {"nazwa":"Izbica","wojewodztwo":"lubelskie","powiat":"krasnostawski"},
+  {"nazwa":"Izbica Kujawska","wojewodztwo":"kujawsko-pomorskie","powiat":"włocławski"},
+  {"nazwa":"Jabłonowo Pomorskie","wojewodztwo":"kujawsko-pomorskie","powiat":"brodnicki"},
+  {"nazwa":"Jadów","wojewodztwo":"mazowieckie","powiat":"wołomiński"},
+  {"nazwa":"Janikowo","wojewodztwo":"kujawsko-pomorskie","powiat":"inowrocławski"},
+  {"nazwa":"Janowiec Wielkopolski","wojewodztwo":"kujawsko-pomorskie","powiat":"żniński"},
+  {"nazwa":"Janów","wojewodztwo":"śląskie","powiat":"częstochowski"},
+  {"nazwa":"Janów Lubelski","wojewodztwo":"lubelskie","powiat":"janowski"},
+  {"nazwa":"Janów Podlaski","wojewodztwo":"lubelskie","powiat":"bialski"},
+  {"nazwa":"Jaraczewo","wojewodztwo":"wielkopolskie","powiat":"jarociński"},
+  {"nazwa":"Jarocin","wojewodztwo":"wielkopolskie","powiat":"jarociński"},
+  {"nazwa":"Jarosław","wojewodztwo":"podkarpackie","powiat":"jarosławski"},
+  {"nazwa":"Jasień","wojewodztwo":"lubuskie","powiat":"żarski"},
+  {"nazwa":"Jasło","wojewodztwo":"podkarpackie","powiat":"jasielski"},
+  {"nazwa":"Jastarnia","wojewodztwo":"pomorskie","powiat":"pucki"},
+  {"nazwa":"Jastrowie","wojewodztwo":"wielkopolskie","powiat":"złotowski"},
+  {"nazwa":"Jastrząb","wojewodztwo":"mazowieckie","powiat":"szydłowiecki"},
+  {"nazwa":"Jastrzębie-Zdrój","wojewodztwo":"śląskie","powiat":"Jastrzębie-Zdrój"},
+  {"nazwa":"Jawor","wojewodztwo":"dolnośląskie","powiat":"jaworski"},
+  {"nazwa":"Jawornik Polski","wojewodztwo":"podkarpackie","powiat":"przeworski"},
+  {"nazwa":"Jaworzno","wojewodztwo":"śląskie","powiat":"Jaworzno"},
+  {"nazwa":"Jaworzyna Śląska","wojewodztwo":"dolnośląskie","powiat":"świdnicki"},
+  {"nazwa":"Jedlicze","wojewodztwo":"podkarpackie","powiat":"krośnieński"},
+  {"nazwa":"Jedlina-Zdrój","wojewodztwo":"dolnośląskie","powiat":"wałbrzyski"},
+  {"nazwa":"Jedlnia-Letnisko","wojewodztwo":"mazowieckie","powiat":"radomski"},
+  {"nazwa":"Jedwabne","wojewodztwo":"podlaskie","powiat":"łomżyński"},
+  {"nazwa":"Jelcz-Laskowice","wojewodztwo":"dolnośląskie","powiat":"oławski"},
+  {"nazwa":"Jelenia Góra","wojewodztwo":"dolnośląskie","powiat":"Jelenia Góra"},
+  {"nazwa":"Jeziorany","wojewodztwo":"warmińsko-mazurskie","powiat":"olsztyński"},
+  {"nazwa":"Jeżów","wojewodztwo":"łódzkie","powiat":"brzeziński"},
+  {"nazwa":"Jędrzejów","wojewodztwo":"świętokrzyskie","powiat":"jędrzejowski"},
+  {"nazwa":"Jordanów","wojewodztwo":"małopolskie","powiat":"suski"},
+  {"nazwa":"Józefów","wojewodztwo":"lubelskie","powiat":"biłgorajski"},
+  {"nazwa":"Józefów","wojewodztwo":"mazowieckie","powiat":"otwocki"},
+  {"nazwa":"Józefów nad Wisłą","wojewodztwo":"lubelskie","powiat":"opolski"},
+  {"nazwa":"Jutrosin","wojewodztwo":"wielkopolskie","powiat":"rawicki"},
+  {"nazwa":"Kaczory","wojewodztwo":"wielkopolskie","powiat":"pilski"},
+  {"nazwa":"Kalety","wojewodztwo":"śląskie","powiat":"tarnogórski"},
+  {"nazwa":"Kalisz","wojewodztwo":"wielkopolskie","powiat":"Kalisz"},
+  {"nazwa":"Kalisz Pomorski","wojewodztwo":"zachodniopomorskie","powiat":"drawski"},
+  {"nazwa":"Kalwaria Zebrzydowska","wojewodztwo":"małopolskie","powiat":"wadowicki"},
+  {"nazwa":"Kałuszyn","wojewodztwo":"mazowieckie","powiat":"miński"},
+  {"nazwa":"Kamieniec Ząbkowicki","wojewodztwo":"dolnośląskie","powiat":"ząbkowicki"},
+  {"nazwa":"Kamienna Góra","wojewodztwo":"dolnośląskie","powiat":"kamiennogórski"},
+  {"nazwa":"Kamień Krajeński","wojewodztwo":"kujawsko-pomorskie","powiat":"sępoleński"},
+  {"nazwa":"Kamień Pomorski","wojewodztwo":"zachodniopomorskie","powiat":"kamieński"},
+  {"nazwa":"Kamieńsk","wojewodztwo":"łódzkie","powiat":"radomszczański"},
+  {"nazwa":"Kamionka","wojewodztwo":"lubelskie","powiat":"lubartowski"},
+  {"nazwa":"Kańczuga","wojewodztwo":"podkarpackie","powiat":"przeworski"},
+  {"nazwa":"Karczew","wojewodztwo":"mazowieckie","powiat":"otwocki"},
+  {"nazwa":"Kargowa","wojewodztwo":"lubuskie","powiat":"zielonogórski"},
+  {"nazwa":"Karlino","wojewodztwo":"zachodniopomorskie","powiat":"białogardzki"},
+  {"nazwa":"Karpacz","wojewodztwo":"dolnośląskie","powiat":"karkonoski"},
+  {"nazwa":"Kartuzy","wojewodztwo":"pomorskie","powiat":"kartuski"},
+  {"nazwa":"Katowice","wojewodztwo":"śląskie","powiat":"Katowice"},
+  {"nazwa":"Kazanów","wojewodztwo":"mazowieckie","powiat":"zwoleński"},
+  {"nazwa":"Kazimierz Dolny","wojewodztwo":"lubelskie","powiat":"puławski"},
+  {"nazwa":"Kazimierza Wielka","wojewodztwo":"świętokrzyskie","powiat":"kazimierski"},
+  {"nazwa":"Kąty Wrocławskie","wojewodztwo":"dolnośląskie","powiat":"wrocławski"},
+  {"nazwa":"Kcynia","wojewodztwo":"kujawsko-pomorskie","powiat":"nakielski"},
+  {"nazwa":"Kędzierzyn-Koźle","wojewodztwo":"opolskie","powiat":"kędzierzyńsko-kozielski"},
+  {"nazwa":"Kępice","wojewodztwo":"pomorskie","powiat":"słupski"},
+  {"nazwa":"Kępno","wojewodztwo":"wielkopolskie","powiat":"kępiński"},
+  {"nazwa":"Kętrzyn","wojewodztwo":"warmińsko-mazurskie","powiat":"kętrzyński"},
+  {"nazwa":"Kęty","wojewodztwo":"małopolskie","powiat":"oświęcimski"},
+  {"nazwa":"Kielce","wojewodztwo":"świętokrzyskie","powiat":"Kielce"},
+  {"nazwa":"Kiernozia","wojewodztwo":"łódzkie","powiat":"łowicki"},
+  {"nazwa":"Kietrz","wojewodztwo":"opolskie","powiat":"głubczycki"},
+  {"nazwa":"Kikół","wojewodztwo":"kujawsko-pomorskie","powiat":"lipnowski"},
+  {"nazwa":"Kisielice","wojewodztwo":"warmińsko-mazurskie","powiat":"iławski"},
+  {"nazwa":"Kleczew","wojewodztwo":"wielkopolskie","powiat":"koniński"},
+  {"nazwa":"Kleszczele","wojewodztwo":"podlaskie","powiat":"hajnowski"},
+  {"nazwa":"Klimontów","wojewodztwo":"świętokrzyskie","powiat":"sandomierski"},
+  {"nazwa":"Kluczbork","wojewodztwo":"opolskie","powiat":"kluczborski"},
+  {"nazwa":"Kłecko","wojewodztwo":"wielkopolskie","powiat":"gnieźnieński"},
+  {"nazwa":"Kłobuck","wojewodztwo":"śląskie","powiat":"kłobucki"},
+  {"nazwa":"Kłodawa","wojewodztwo":"wielkopolskie","powiat":"kolski"},
+  {"nazwa":"Kłodzko","wojewodztwo":"dolnośląskie","powiat":"kłodzki"},
+  {"nazwa":"Knurów","wojewodztwo":"śląskie","powiat":"gliwicki"},
+  {"nazwa":"Knyszyn","wojewodztwo":"podlaskie","powiat":"moniecki"},
+  {"nazwa":"Kobylin","wojewodztwo":"wielkopolskie","powiat":"krotoszyński"},
+  {"nazwa":"Kobylnica","wojewodztwo":"pomorskie","powiat":"słupski"},
+  {"nazwa":"Kobyłka","wojewodztwo":"mazowieckie","powiat":"wołomiński"},
+  {"nazwa":"Kock","wojewodztwo":"lubelskie","powiat":"lubartowski"},
+  {"nazwa":"Kolbuszowa","wojewodztwo":"podkarpackie","powiat":"kolbuszowski"},
+  {"nazwa":"Kolno","wojewodztwo":"podlaskie","powiat":"kolneński"},
+  {"nazwa":"Kolonowskie","wojewodztwo":"opolskie","powiat":"strzelecki"},
+  {"nazwa":"Koluszki","wojewodztwo":"łódzkie","powiat":"łódzki wschodni"},
+  {"nazwa":"Kołaczyce","wojewodztwo":"podkarpackie","powiat":"jasielski"},
+  {"nazwa":"Koło","wojewodztwo":"wielkopolskie","powiat":"kolski"},
+  {"nazwa":"Kołobrzeg","wojewodztwo":"zachodniopomorskie","powiat":"kołobrzeski"},
+  {"nazwa":"Koniecpol","wojewodztwo":"śląskie","powiat":"częstochowski"},
+  {"nazwa":"Konin","wojewodztwo":"wielkopolskie","powiat":"Konin"},
+  {"nazwa":"Konstancin-Jeziorna","wojewodztwo":"mazowieckie","powiat":"piaseczyński"},
+  {"nazwa":"Konstantynów Łódzki","wojewodztwo":"łódzkie","powiat":"pabianicki"},
+  {"nazwa":"Końskie","wojewodztwo":"świętokrzyskie","powiat":"konecki"},
+  {"nazwa":"Końskowola","wojewodztwo":"lubelskie","powiat":"puławski"},
+  {"nazwa":"Koprzywnica","wojewodztwo":"świętokrzyskie","powiat":"sandomierski"},
+  {"nazwa":"Korfantów","wojewodztwo":"opolskie","powiat":"nyski"},
+  {"nazwa":"Koronowo","wojewodztwo":"kujawsko-pomorskie","powiat":"bydgoski"},
+  {"nazwa":"Korsze","wojewodztwo":"warmińsko-mazurskie","powiat":"kętrzyński"},
+  {"nazwa":"Kosów Lacki","wojewodztwo":"mazowieckie","powiat":"sokołowski"},
+  {"nazwa":"Kostrzyn","wojewodztwo":"wielkopolskie","powiat":"poznański"},
+  {"nazwa":"Kostrzyn nad Odrą","wojewodztwo":"lubuskie","powiat":"gorzowski"},
+  {"nazwa":"Koszalin","wojewodztwo":"zachodniopomorskie","powiat":"Koszalin"},
+  {"nazwa":"Koszyce","wojewodztwo":"małopolskie","powiat":"proszowicki"},
+  {"nazwa":"Kościan","wojewodztwo":"wielkopolskie","powiat":"kościański"},
+  {"nazwa":"Kościerzyna","wojewodztwo":"pomorskie","powiat":"kościerski"},
+  {"nazwa":"Kowal","wojewodztwo":"kujawsko-pomorskie","powiat":"włocławski"},
+  {"nazwa":"Kowalewo Pomorskie","wojewodztwo":"kujawsko-pomorskie","powiat":"golubsko-dobrzyński"},
+  {"nazwa":"Kowary","wojewodztwo":"dolnośląskie","powiat":"karkonoski"},
+  {"nazwa":"Koziegłowy","wojewodztwo":"śląskie","powiat":"myszkowski"},
+  {"nazwa":"Kozienice","wojewodztwo":"mazowieckie","powiat":"kozienicki"},
+  {"nazwa":"Koźmin Wielkopolski","wojewodztwo":"wielkopolskie","powiat":"krotoszyński"},
+  {"nazwa":"Koźminek","wojewodztwo":"wielkopolskie","powiat":"kaliski"},
+  {"nazwa":"Kożuchów","wojewodztwo":"lubuskie","powiat":"nowosolski"},
+  {"nazwa":"Kórnik","wojewodztwo":"wielkopolskie","powiat":"poznański"},
+  {"nazwa":"Krajenka","wojewodztwo":"wielkopolskie","powiat":"złotowski"},
+  {"nazwa":"Kraków","wojewodztwo":"małopolskie","powiat":"Kraków"},
+  {"nazwa":"Krapkowice","wojewodztwo":"opolskie","powiat":"krapkowicki"},
+  {"nazwa":"Krasnobród","wojewodztwo":"lubelskie","powiat":"zamojski"},
+  {"nazwa":"Krasnystaw","wojewodztwo":"lubelskie","powiat":"krasnostawski"},
+  {"nazwa":"Kraśnik","wojewodztwo":"lubelskie","powiat":"kraśnicki"},
+  {"nazwa":"Krobia","wojewodztwo":"wielkopolskie","powiat":"gostyński"},
+  {"nazwa":"Krosno","wojewodztwo":"podkarpackie","powiat":"Krosno"},
+  {"nazwa":"Krosno Odrzańskie","wojewodztwo":"lubuskie","powiat":"krośnieński"},
+  {"nazwa":"Krośniewice","wojewodztwo":"łódzkie","powiat":"kutnowski"},
+  {"nazwa":"Krotoszyn","wojewodztwo":"wielkopolskie","powiat":"krotoszyński"},
+  {"nazwa":"Kruszwica","wojewodztwo":"kujawsko-pomorskie","powiat":"inowrocławski"},
+  {"nazwa":"Krynica Morska","wojewodztwo":"pomorskie","powiat":"nowodworski"},
+  {"nazwa":"Krynica-Zdrój","wojewodztwo":"małopolskie","powiat":"nowosądecki"},
+  {"nazwa":"Krynki","wojewodztwo":"podlaskie","powiat":"sokólski"},
+  {"nazwa":"Krzanowice","wojewodztwo":"śląskie","powiat":"raciborski"},
+  {"nazwa":"Krzepice","wojewodztwo":"śląskie","powiat":"kłobucki"},
+  {"nazwa":"Krzeszowice","wojewodztwo":"małopolskie","powiat":"krakowski"},
+  {"nazwa":"Krzywiń","wojewodztwo":"wielkopolskie","powiat":"kościański"},
+  {"nazwa":"Krzyż Wielkopolski","wojewodztwo":"wielkopolskie","powiat":"czarnkowsko-trzcianecki"},
+  {"nazwa":"Książ Wielki","wojewodztwo":"małopolskie","powiat":"miechowski"},
+  {"nazwa":"Książ Wielkopolski","wojewodztwo":"wielkopolskie","powiat":"śremski"},
+  {"nazwa":"Kudowa-Zdrój","wojewodztwo":"dolnośląskie","powiat":"kłodzki"},
+  {"nazwa":"Kunów","wojewodztwo":"świętokrzyskie","powiat":"ostrowiecki"},
+  {"nazwa":"Kurów","wojewodztwo":"lubelskie","powiat":"puławski"},
+  {"nazwa":"Kutno","wojewodztwo":"łódzkie","powiat":"kutnowski"},
+  {"nazwa":"Kuźnia Raciborska","wojewodztwo":"śląskie","powiat":"raciborski"},
+  {"nazwa":"Kwidzyn","wojewodztwo":"pomorskie","powiat":"kwidzyński"},
+  {"nazwa":"Latowicz","wojewodztwo":"mazowieckie","powiat":"miński"},
+  {"nazwa":"Lądek-Zdrój","wojewodztwo":"dolnośląskie","powiat":"kłodzki"},
+  {"nazwa":"Legionowo","wojewodztwo":"mazowieckie","powiat":"legionowski"},
+  {"nazwa":"Legnica","wojewodztwo":"dolnośląskie","powiat":"Legnica"},
+  {"nazwa":"Lesko","wojewodztwo":"podkarpackie","powiat":"leski"},
+  {"nazwa":"Leszno","wojewodztwo":"wielkopolskie","powiat":"Leszno"},
+  {"nazwa":"Leśna","wojewodztwo":"dolnośląskie","powiat":"lubański"},
+  {"nazwa":"Leśnica","wojewodztwo":"opolskie","powiat":"strzelecki"},
+  {"nazwa":"Lewin Brzeski","wojewodztwo":"opolskie","powiat":"brzeski"},
+  {"nazwa":"Leżajsk","wojewodztwo":"podkarpackie","powiat":"leżajski"},
+  {"nazwa":"Lębork","wojewodztwo":"pomorskie","powiat":"lęborski"},
+  {"nazwa":"Lędziny","wojewodztwo":"śląskie","powiat":"bieruńsko-lędziński"},
+  {"nazwa":"Libiąż","wojewodztwo":"małopolskie","powiat":"chrzanowski"},
+  {"nazwa":"Lidzbark","wojewodztwo":"warmińsko-mazurskie","powiat":"działdowski"},
+  {"nazwa":"Lidzbark Warmiński","wojewodztwo":"warmińsko-mazurskie","powiat":"lidzbarski"},
+  {"nazwa":"Limanowa","wojewodztwo":"małopolskie","powiat":"limanowski"},
+  {"nazwa":"Lipiany","wojewodztwo":"zachodniopomorskie","powiat":"pyrzycki"},
+  {"nazwa":"Lipno","wojewodztwo":"kujawsko-pomorskie","powiat":"lipnowski"},
+  {"nazwa":"Lipsk","wojewodztwo":"podlaskie","powiat":"augustowski"},
+  {"nazwa":"Lipsko","wojewodztwo":"mazowieckie","powiat":"lipski"},
+  {"nazwa":"Lubaczów","wojewodztwo":"podkarpackie","powiat":"lubaczowski"},
+  {"nazwa":"Lubań","wojewodztwo":"dolnośląskie","powiat":"lubański"},
+  {"nazwa":"Lubartów","wojewodztwo":"lubelskie","powiat":"lubartowski"},
+  {"nazwa":"Lubawa","wojewodztwo":"warmińsko-mazurskie","powiat":"iławski"},
+  {"nazwa":"Lubawka","wojewodztwo":"dolnośląskie","powiat":"kamiennogórski"},
+  {"nazwa":"Lubień Kujawski","wojewodztwo":"kujawsko-pomorskie","powiat":"włocławski"},
+  {"nazwa":"Lubin","wojewodztwo":"dolnośląskie","powiat":"lubiński"},
+  {"nazwa":"Lublin","wojewodztwo":"lubelskie","powiat":"Lublin"},
+  {"nazwa":"Lubliniec","wojewodztwo":"śląskie","powiat":"lubliniecki"},
+  {"nazwa":"Lubniewice","wojewodztwo":"lubuskie","powiat":"sulęciński"},
+  {"nazwa":"Lubomierz","wojewodztwo":"dolnośląskie","powiat":"lwówecki"},
+  {"nazwa":"Luboń","wojewodztwo":"wielkopolskie","powiat":"poznański"},
+  {"nazwa":"Lubowidz","wojewodztwo":"mazowieckie","powiat":"żuromiński"},
+  {"nazwa":"Lubraniec","wojewodztwo":"kujawsko-pomorskie","powiat":"włocławski"},
+  {"nazwa":"Lubsko","wojewodztwo":"lubuskie","powiat":"żarski"},
+  {"nazwa":"Lubycza Królewska","wojewodztwo":"lubelskie","powiat":"tomaszowski"},
+  {"nazwa":"Lutomiersk","wojewodztwo":"łódzkie","powiat":"pabianicki"},
+  {"nazwa":"Lututów","wojewodztwo":"łódzkie","powiat":"wieruszowski"},
+  {"nazwa":"Lwówek","wojewodztwo":"wielkopolskie","powiat":"nowotomyski"},
+  {"nazwa":"Lwówek Śląski","wojewodztwo":"dolnośląskie","powiat":"lwówecki"},
+  {"nazwa":"Łabiszyn","wojewodztwo":"kujawsko-pomorskie","powiat":"żniński"},
+  {"nazwa":"Łagów","wojewodztwo":"świętokrzyskie","powiat":"kielecki"},
+  {"nazwa":"Łańcut","wojewodztwo":"podkarpackie","powiat":"łańcucki"},
+  {"nazwa":"Łapy","wojewodztwo":"podlaskie","powiat":"białostocki"},
+  {"nazwa":"Łasin","wojewodztwo":"kujawsko-pomorskie","powiat":"grudziądzki"},
+  {"nazwa":"Łask","wojewodztwo":"łódzkie","powiat":"łaski"},
+  {"nazwa":"Łaskarzew","wojewodztwo":"mazowieckie","powiat":"garwoliński"},
+  {"nazwa":"Łaszczów","wojewodztwo":"lubelskie","powiat":"tomaszowski"},
+  {"nazwa":"Łaziska Górne","wojewodztwo":"śląskie","powiat":"mikołowski"},
+  {"nazwa":"Łazy","wojewodztwo":"śląskie","powiat":"zawierciański"},
+  {"nazwa":"Łeba","wojewodztwo":"pomorskie","powiat":"lęborski"},
+  {"nazwa":"Łęczna","wojewodztwo":"lubelskie","powiat":"łęczyński"},
+  {"nazwa":"Łęczyca","wojewodztwo":"łódzkie","powiat":"łęczycki"},
+  {"nazwa":"Łęknica","wojewodztwo":"lubuskie","powiat":"żarski"},
+  {"nazwa":"Łobez","wojewodztwo":"zachodniopomorskie","powiat":"łobeski"},
+  {"nazwa":"Łobżenica","wojewodztwo":"wielkopolskie","powiat":"pilski"},
+  {"nazwa":"Łochów","wojewodztwo":"mazowieckie","powiat":"węgrowski"},
+  {"nazwa":"Łomianki","wojewodztwo":"mazowieckie","powiat":"warszawski zachodni"},
+  {"nazwa":"Łomża","wojewodztwo":"podlaskie","powiat":"Łomża"},
+  {"nazwa":"Łopuszno","wojewodztwo":"świętokrzyskie","powiat":"kielecki"},
+  {"nazwa":"Łosice","wojewodztwo":"mazowieckie","powiat":"łosicki"},
+  {"nazwa":"Łowicz","wojewodztwo":"łódzkie","powiat":"łowicki"},
+  {"nazwa":"Łódź","wojewodztwo":"łódzkie","powiat":"Łódź"},
+  {"nazwa":"Łuków","wojewodztwo":"lubelskie","powiat":"łukowski"},
+  {"nazwa":"Maciejowice","wojewodztwo":"mazowieckie","powiat":"garwoliński"},
+  {"nazwa":"Magnuszew","wojewodztwo":"mazowieckie","powiat":"kozienicki"},
+  {"nazwa":"Maków Mazowiecki","wojewodztwo":"mazowieckie","powiat":"makowski"},
+  {"nazwa":"Maków Podhalański","wojewodztwo":"małopolskie","powiat":"suski"},
+  {"nazwa":"Malbork","wojewodztwo":"pomorskie","powiat":"malborski"},
+  {"nazwa":"Małkinia Górna","wojewodztwo":"mazowieckie","powiat":"ostrowski"},
+  {"nazwa":"Małogoszcz","wojewodztwo":"świętokrzyskie","powiat":"jędrzejowski"},
+  {"nazwa":"Małomice","wojewodztwo":"lubuskie","powiat":"żagański"},
+  {"nazwa":"Margonin","wojewodztwo":"wielkopolskie","powiat":"chodzieski"},
+  {"nazwa":"Marki","wojewodztwo":"mazowieckie","powiat":"wołomiński"},
+  {"nazwa":"Maszewo","wojewodztwo":"zachodniopomorskie","powiat":"goleniowski"},
+  {"nazwa":"Miasteczko Krajeńskie","wojewodztwo":"wielkopolskie","powiat":"pilski"},
+  {"nazwa":"Miasteczko Śląskie","wojewodztwo":"śląskie","powiat":"tarnogórski"},
+  {"nazwa":"Miastko","wojewodztwo":"pomorskie","powiat":"bytowski"},
+  {"nazwa":"Michałowo","wojewodztwo":"podlaskie","powiat":"białostocki"},
+  {"nazwa":"Miechów","wojewodztwo":"małopolskie","powiat":"miechowski"},
+  {"nazwa":"Miejska Górka","wojewodztwo":"wielkopolskie","powiat":"rawicki"},
+  {"nazwa":"Mielec","wojewodztwo":"podkarpackie","powiat":"mielecki"},
+  {"nazwa":"Mielno","wojewodztwo":"zachodniopomorskie","powiat":"koszaliński"},
+  {"nazwa":"Mieroszów","wojewodztwo":"dolnośląskie","powiat":"wałbrzyski"},
+  {"nazwa":"Mieszkowice","wojewodztwo":"zachodniopomorskie","powiat":"gryfiński"},
+  {"nazwa":"Mieścisko","wojewodztwo":"wielkopolskie","powiat":"wągrowiecki"},
+  {"nazwa":"Międzybórz","wojewodztwo":"dolnośląskie","powiat":"oleśnicki"},
+  {"nazwa":"Międzychód","wojewodztwo":"wielkopolskie","powiat":"międzychodzki"},
+  {"nazwa":"Międzylesie","wojewodztwo":"dolnośląskie","powiat":"kłodzki"},
+  {"nazwa":"Międzyrzec Podlaski","wojewodztwo":"lubelskie","powiat":"bialski"},
+  {"nazwa":"Międzyrzecz","wojewodztwo":"lubuskie","powiat":"międzyrzecki"},
+  {"nazwa":"Międzyzdroje","wojewodztwo":"zachodniopomorskie","powiat":"kamieński"},
+  {"nazwa":"Miękinia","wojewodztwo":"dolnośląskie","powiat":"średzki"},
+  {"nazwa":"Mikołajki","wojewodztwo":"warmińsko-mazurskie","powiat":"mrągowski"},
+  {"nazwa":"Mikołów","wojewodztwo":"śląskie","powiat":"mikołowski"},
+  {"nazwa":"Mikstat","wojewodztwo":"wielkopolskie","powiat":"ostrzeszowski"},
+  {"nazwa":"Milanówek","wojewodztwo":"mazowieckie","powiat":"grodziski"},
+  {"nazwa":"Milicz","wojewodztwo":"dolnośląskie","powiat":"milicki"},
+  {"nazwa":"Miłakowo","wojewodztwo":"warmińsko-mazurskie","powiat":"ostródzki"},
+  {"nazwa":"Miłomłyn","wojewodztwo":"warmińsko-mazurskie","powiat":"ostródzki"},
+  {"nazwa":"Miłosław","wojewodztwo":"wielkopolskie","powiat":"wrzesiński"},
+  {"nazwa":"Mińsk Mazowiecki","wojewodztwo":"mazowieckie","powiat":"miński"},
+  {"nazwa":"Mirosławiec","wojewodztwo":"zachodniopomorskie","powiat":"wałecki"},
+  {"nazwa":"Mirsk","wojewodztwo":"dolnośląskie","powiat":"lwówecki"},
+  {"nazwa":"Mława","wojewodztwo":"mazowieckie","powiat":"mławski"},
+  {"nazwa":"Młynary","wojewodztwo":"warmińsko-mazurskie","powiat":"elbląski"},
+  {"nazwa":"Modliborzyce","wojewodztwo":"lubelskie","powiat":"janowski"},
+  {"nazwa":"Mogielnica","wojewodztwo":"mazowieckie","powiat":"grójecki"},
+  {"nazwa":"Mogilno","wojewodztwo":"kujawsko-pomorskie","powiat":"mogileński"},
+  {"nazwa":"Mońki","wojewodztwo":"podlaskie","powiat":"moniecki"},
+  {"nazwa":"Morawica","wojewodztwo":"świętokrzyskie","powiat":"kielecki"},
+  {"nazwa":"Morąg","wojewodztwo":"warmińsko-mazurskie","powiat":"ostródzki"},
+  {"nazwa":"Mordy","wojewodztwo":"mazowieckie","powiat":"siedlecki"},
+  {"nazwa":"Moryń","wojewodztwo":"zachodniopomorskie","powiat":"gryfiński"},
+  {"nazwa":"Mosina","wojewodztwo":"wielkopolskie","powiat":"poznański"},
+  {"nazwa":"Mrągowo","wojewodztwo":"warmińsko-mazurskie","powiat":"mrągowski"},
+  {"nazwa":"Mrocza","wojewodztwo":"kujawsko-pomorskie","powiat":"nakielski"},
+  {"nazwa":"Mrozy","wojewodztwo":"mazowieckie","powiat":"miński"},
+  {"nazwa":"Mszana Dolna","wojewodztwo":"małopolskie","powiat":"limanowski"},
+  {"nazwa":"Mszczonów","wojewodztwo":"mazowieckie","powiat":"żyrardowski"},
+  {"nazwa":"Murowana Goślina","wojewodztwo":"wielkopolskie","powiat":"poznański"},
+  {"nazwa":"Muszyna","wojewodztwo":"małopolskie","powiat":"nowosądecki"},
+  {"nazwa":"Mysłowice","wojewodztwo":"śląskie","powiat":"Mysłowice"},
+  {"nazwa":"Myszków","wojewodztwo":"śląskie","powiat":"myszkowski"},
+  {"nazwa":"Myszyniec","wojewodztwo":"mazowieckie","powiat":"ostrołęcki"},
+  {"nazwa":"Myślenice","wojewodztwo":"małopolskie","powiat":"myślenicki"},
+  {"nazwa":"Myślibórz","wojewodztwo":"zachodniopomorskie","powiat":"myśliborski"},
+  {"nazwa":"Nakło nad Notecią","wojewodztwo":"kujawsko-pomorskie","powiat":"nakielski"},
+  {"nazwa":"Nałęczów","wojewodztwo":"lubelskie","powiat":"puławski"},
+  {"nazwa":"Namysłów","wojewodztwo":"opolskie","powiat":"namysłowski"},
+  {"nazwa":"Narol","wojewodztwo":"podkarpackie","powiat":"lubaczowski"},
+  {"nazwa":"Nasielsk","wojewodztwo":"mazowieckie","powiat":"nowodworski"},
+  {"nazwa":"Nekla","wojewodztwo":"wielkopolskie","powiat":"wrzesiński"},
+  {"nazwa":"Nidzica","wojewodztwo":"warmińsko-mazurskie","powiat":"nidzicki"},
+  {"nazwa":"Niemcza","wojewodztwo":"dolnośląskie","powiat":"dzierżoniowski"},
+  {"nazwa":"Niemodlin","wojewodztwo":"opolskie","powiat":"opolski"},
+  {"nazwa":"Niepołomice","wojewodztwo":"małopolskie","powiat":"wielicki"},
+  {"nazwa":"Nieszawa","wojewodztwo":"kujawsko-pomorskie","powiat":"aleksandrowski"},
+  {"nazwa":"Nisko","wojewodztwo":"podkarpackie","powiat":"niżański"},
+  {"nazwa":"Nowa Dęba","wojewodztwo":"podkarpackie","powiat":"tarnobrzeski"},
+  {"nazwa":"Nowa Ruda","wojewodztwo":"dolnośląskie","powiat":"kłodzki"},
+  {"nazwa":"Nowa Sarzyna","wojewodztwo":"podkarpackie","powiat":"leżajski"},
+  {"nazwa":"Nowa Słupia","wojewodztwo":"świętokrzyskie","powiat":"kielecki"},
+  {"nazwa":"Nowa Sól","wojewodztwo":"lubuskie","powiat":"nowosolski"},
+  {"nazwa":"Nowe","wojewodztwo":"kujawsko-pomorskie","powiat":"świecki"},
+  {"nazwa":"Nowe Brzesko","wojewodztwo":"małopolskie","powiat":"proszowicki"},
+  {"nazwa":"Nowe Miasteczko","wojewodztwo":"lubuskie","powiat":"nowosolski"},
+  {"nazwa":"Nowe Miasto","wojewodztwo":"mazowieckie","powiat":"płoński"},
+  {"nazwa":"Nowe Miasto Lubawskie","wojewodztwo":"warmińsko-mazurskie","powiat":"nowomiejski"},
+  {"nazwa":"Nowe Miasto nad Pilicą","wojewodztwo":"mazowieckie","powiat":"grójecki"},
+  {"nazwa":"Nowe Skalmierzyce","wojewodztwo":"wielkopolskie","powiat":"ostrowski"},
+  {"nazwa":"Nowe Warpno","wojewodztwo":"zachodniopomorskie","powiat":"policki"},
+  {"nazwa":"Nowogard","wojewodztwo":"zachodniopomorskie","powiat":"goleniowski"},
+  {"nazwa":"Nowogrodziec","wojewodztwo":"dolnośląskie","powiat":"bolesławiecki"},
+  {"nazwa":"Nowogród","wojewodztwo":"podlaskie","powiat":"łomżyński"},
+  {"nazwa":"Nowogród Bobrzański","wojewodztwo":"lubuskie","powiat":"zielonogórski"},
+  {"nazwa":"Nowy Dwór Gdański","wojewodztwo":"pomorskie","powiat":"nowodworski"},
+  {"nazwa":"Nowy Dwór Mazowiecki","wojewodztwo":"mazowieckie","powiat":"nowodworski"},
+  {"nazwa":"Nowy Korczyn","wojewodztwo":"świętokrzyskie","powiat":"buski"},
+  {"nazwa":"Nowy Sącz","wojewodztwo":"małopolskie","powiat":"Nowy Sącz"},
+  {"nazwa":"Nowy Staw","wojewodztwo":"pomorskie","powiat":"malborski"},
+  {"nazwa":"Nowy Targ","wojewodztwo":"małopolskie","powiat":"nowotarski"},
+  {"nazwa":"Nowy Tomyśl","wojewodztwo":"wielkopolskie","powiat":"nowotomyski"},
+  {"nazwa":"Nowy Wiśnicz","wojewodztwo":"małopolskie","powiat":"bocheński"},
+  {"nazwa":"Nysa","wojewodztwo":"opolskie","powiat":"nyski"},
+  {"nazwa":"Oborniki","wojewodztwo":"wielkopolskie","powiat":"obornicki"},
+  {"nazwa":"Oborniki Śląskie","wojewodztwo":"dolnośląskie","powiat":"trzebnicki"},
+  {"nazwa":"Obrzycko","wojewodztwo":"wielkopolskie","powiat":"szamotulski"},
+  {"nazwa":"Odolanów","wojewodztwo":"wielkopolskie","powiat":"ostrowski"},
+  {"nazwa":"Odrzywół","wojewodztwo":"mazowieckie","powiat":"przysuski"},
+  {"nazwa":"Ogrodzieniec","wojewodztwo":"śląskie","powiat":"zawierciański"},
+  {"nazwa":"Okonek","wojewodztwo":"wielkopolskie","powiat":"złotowski"},
+  {"nazwa":"Olecko","wojewodztwo":"warmińsko-mazurskie","powiat":"olecki"},
+  {"nazwa":"Olesno","wojewodztwo":"opolskie","powiat":"oleski"},
+  {"nazwa":"Oleszyce","wojewodztwo":"podkarpackie","powiat":"lubaczowski"},
+  {"nazwa":"Oleśnica","wojewodztwo":"dolnośląskie","powiat":"oleśnicki"},
+  {"nazwa":"Oleśnica","wojewodztwo":"świętokrzyskie","powiat":"staszowski"},
+  {"nazwa":"Olkusz","wojewodztwo":"małopolskie","powiat":"olkuski"},
+  {"nazwa":"Olsztyn","wojewodztwo":"śląskie","powiat":"częstochowski"},
+  {"nazwa":"Olsztyn","wojewodztwo":"warmińsko-mazurskie","powiat":"Olsztyn"},
+  {"nazwa":"Olsztynek","wojewodztwo":"warmińsko-mazurskie","powiat":"olsztyński"},
+  {"nazwa":"Olszyna","wojewodztwo":"dolnośląskie","powiat":"lubański"},
+  {"nazwa":"Oława","wojewodztwo":"dolnośląskie","powiat":"oławski"},
+  {"nazwa":"Opalenica","wojewodztwo":"wielkopolskie","powiat":"nowotomyski"},
+  {"nazwa":"Opatowiec","wojewodztwo":"świętokrzyskie","powiat":"kazimierski"},
+  {"nazwa":"Opatów","wojewodztwo":"świętokrzyskie","powiat":"opatowski"},
+  {"nazwa":"Opatówek","wojewodztwo":"wielkopolskie","powiat":"kaliski"},
+  {"nazwa":"Opoczno","wojewodztwo":"łódzkie","powiat":"opoczyński"},
+  {"nazwa":"Opole","wojewodztwo":"opolskie","powiat":"Opole"},
+  {"nazwa":"Opole Lubelskie","wojewodztwo":"lubelskie","powiat":"opolski"},
+  {"nazwa":"Orneta","wojewodztwo":"warmińsko-mazurskie","powiat":"lidzbarski"},
+  {"nazwa":"Orzesze","wojewodztwo":"śląskie","powiat":"mikołowski"},
+  {"nazwa":"Orzysz","wojewodztwo":"warmińsko-mazurskie","powiat":"piski"},
+  {"nazwa":"Osieck","wojewodztwo":"mazowieckie","powiat":"otwocki"},
+  {"nazwa":"Osieczna","wojewodztwo":"wielkopolskie","powiat":"leszczyński"},
+  {"nazwa":"Osiek","wojewodztwo":"świętokrzyskie","powiat":"staszowski"},
+  {"nazwa":"Osjaków","wojewodztwo":"łódzkie","powiat":"wieluński"},
+  {"nazwa":"Ostrołęka","wojewodztwo":"mazowieckie","powiat":"Ostrołęka"},
+  {"nazwa":"Ostroróg","wojewodztwo":"wielkopolskie","powiat":"szamotulski"},
+  {"nazwa":"Ostrowiec Świętokrzyski","wojewodztwo":"świętokrzyskie","powiat":"ostrowiecki"},
+  {"nazwa":"Ostróda","wojewodztwo":"warmińsko-mazurskie","powiat":"ostródzki"},
+  {"nazwa":"Ostrów Lubelski","wojewodztwo":"lubelskie","powiat":"lubartowski"},
+  {"nazwa":"Ostrów Mazowiecka","wojewodztwo":"mazowieckie","powiat":"ostrowski"},
+  {"nazwa":"Ostrów Wielkopolski","wojewodztwo":"wielkopolskie","powiat":"ostrowski"},
+  {"nazwa":"Ostrzeszów","wojewodztwo":"wielkopolskie","powiat":"ostrzeszowski"},
+  {"nazwa":"Ośno Lubuskie","wojewodztwo":"lubuskie","powiat":"słubicki"},
+  {"nazwa":"Oświęcim","wojewodztwo":"małopolskie","powiat":"oświęcimski"},
+  {"nazwa":"Otmuchów","wojewodztwo":"opolskie","powiat":"nyski"},
+  {"nazwa":"Otwock","wojewodztwo":"mazowieckie","powiat":"otwocki"},
+  {"nazwa":"Otyń","wojewodztwo":"lubuskie","powiat":"nowosolski"},
+  {"nazwa":"Ozimek","wojewodztwo":"opolskie","powiat":"opolski"},
+  {"nazwa":"Ozorków","wojewodztwo":"łódzkie","powiat":"zgierski"},
+  {"nazwa":"Ożarów","wojewodztwo":"świętokrzyskie","powiat":"opatowski"},
+  {"nazwa":"Ożarów Mazowiecki","wojewodztwo":"mazowieckie","powiat":"warszawski zachodni"},
+  {"nazwa":"Pabianice","wojewodztwo":"łódzkie","powiat":"pabianicki"},
+  {"nazwa":"Pacanów","wojewodztwo":"świętokrzyskie","powiat":"buski"},
+  {"nazwa":"Paczków","wojewodztwo":"opolskie","powiat":"nyski"},
+  {"nazwa":"Pajęczno","wojewodztwo":"łódzkie","powiat":"pajęczański"},
+  {"nazwa":"Pakość","wojewodztwo":"kujawsko-pomorskie","powiat":"inowrocławski"},
+  {"nazwa":"Parczew","wojewodztwo":"lubelskie","powiat":"parczewski"},
+  {"nazwa":"Parzęczew","wojewodztwo":"łódzkie","powiat":"zgierski"},
+  {"nazwa":"Pasłęk","wojewodztwo":"warmińsko-mazurskie","powiat":"elbląski"},
+  {"nazwa":"Pasym","wojewodztwo":"warmińsko-mazurskie","powiat":"szczycieński"},
+  {"nazwa":"Pelplin","wojewodztwo":"pomorskie","powiat":"tczewski"},
+  {"nazwa":"Pełczyce","wojewodztwo":"zachodniopomorskie","powiat":"choszczeński"},
+  {"nazwa":"Piaseczno","wojewodztwo":"mazowieckie","powiat":"piaseczyński"},
+  {"nazwa":"Piaski","wojewodztwo":"lubelskie","powiat":"świdnicki"},
+  {"nazwa":"Piastów","wojewodztwo":"mazowieckie","powiat":"pruszkowski"},
+  {"nazwa":"Piątek","wojewodztwo":"łódzkie","powiat":"łęczycki"},
+  {"nazwa":"Piechowice","wojewodztwo":"dolnośląskie","powiat":"karkonoski"},
+  {"nazwa":"Piekary Śląskie","wojewodztwo":"śląskie","powiat":"Piekary Śląskie"},
+  {"nazwa":"Piekoszów","wojewodztwo":"świętokrzyskie","powiat":"kielecki"},
+  {"nazwa":"Pieniężno","wojewodztwo":"warmińsko-mazurskie","powiat":"braniewski"},
+  {"nazwa":"Pieńsk","wojewodztwo":"dolnośląskie","powiat":"zgorzelecki"},
+  {"nazwa":"Pierzchnica","wojewodztwo":"świętokrzyskie","powiat":"kielecki"},
+  {"nazwa":"Pieszyce","wojewodztwo":"dolnośląskie","powiat":"dzierżoniowski"},
+  {"nazwa":"Pilawa","wojewodztwo":"mazowieckie","powiat":"garwoliński"},
+  {"nazwa":"Pilica","wojewodztwo":"śląskie","powiat":"zawierciański"},
+  {"nazwa":"Pilzno","wojewodztwo":"podkarpackie","powiat":"dębicki"},
+  {"nazwa":"Piła","wojewodztwo":"wielkopolskie","powiat":"pilski"},
+  {"nazwa":"Piława Górna","wojewodztwo":"dolnośląskie","powiat":"dzierżoniowski"},
+  {"nazwa":"Pińczów","wojewodztwo":"świętokrzyskie","powiat":"pińczowski"},
+  {"nazwa":"Pionki","wojewodztwo":"mazowieckie","powiat":"radomski"},
+  {"nazwa":"Piotrków Kujawski","wojewodztwo":"kujawsko-pomorskie","powiat":"radziejowski"},
+  {"nazwa":"Piotrków Trybunalski","wojewodztwo":"łódzkie","powiat":"Piotrków Trybunalski"},
+  {"nazwa":"Pisz","wojewodztwo":"warmińsko-mazurskie","powiat":"piski"},
+  {"nazwa":"Piszczac","wojewodztwo":"lubelskie","powiat":"bialski"},
+  {"nazwa":"Piwniczna-Zdrój","wojewodztwo":"małopolskie","powiat":"nowosądecki"},
+  {"nazwa":"Pleszew","wojewodztwo":"wielkopolskie","powiat":"pleszewski"},
+  {"nazwa":"Płock","wojewodztwo":"mazowieckie","powiat":"Płock"},
+  {"nazwa":"Płońsk","wojewodztwo":"mazowieckie","powiat":"płoński"},
+  {"nazwa":"Płoty","wojewodztwo":"zachodniopomorskie","powiat":"gryficki"},
+  {"nazwa":"Pniewy","wojewodztwo":"wielkopolskie","powiat":"szamotulski"},
+  {"nazwa":"Pobiedziska","wojewodztwo":"wielkopolskie","powiat":"poznański"},
+  {"nazwa":"Poddębice","wojewodztwo":"łódzkie","powiat":"poddębicki"},
+  {"nazwa":"Podkowa Leśna","wojewodztwo":"mazowieckie","powiat":"grodziski"},
+  {"nazwa":"Pogorzela","wojewodztwo":"wielkopolskie","powiat":"gostyński"},
+  {"nazwa":"Polanica-Zdrój","wojewodztwo":"dolnośląskie","powiat":"kłodzki"},
+  {"nazwa":"Polanów","wojewodztwo":"zachodniopomorskie","powiat":"koszaliński"},
+  {"nazwa":"Police","wojewodztwo":"zachodniopomorskie","powiat":"policki"},
+  {"nazwa":"Polkowice","wojewodztwo":"dolnośląskie","powiat":"polkowicki"},
+  {"nazwa":"Połaniec","wojewodztwo":"świętokrzyskie","powiat":"staszowski"},
+  {"nazwa":"Połczyn-Zdrój","wojewodztwo":"zachodniopomorskie","powiat":"świdwiński"},
+  {"nazwa":"Poniatowa","wojewodztwo":"lubelskie","powiat":"opolski"},
+  {"nazwa":"Poniec","wojewodztwo":"wielkopolskie","powiat":"gostyński"},
+  {"nazwa":"Poręba","wojewodztwo":"śląskie","powiat":"zawierciański"},
+  {"nazwa":"Poznań","wojewodztwo":"wielkopolskie","powiat":"Poznań"},
+  {"nazwa":"Prabuty","wojewodztwo":"pomorskie","powiat":"kwidzyński"},
+  {"nazwa":"Praszka","wojewodztwo":"opolskie","powiat":"oleski"},
+  {"nazwa":"Prochowice","wojewodztwo":"dolnośląskie","powiat":"legnicki"},
+  {"nazwa":"Proszowice","wojewodztwo":"małopolskie","powiat":"proszowicki"},
+  {"nazwa":"Prószków","wojewodztwo":"opolskie","powiat":"opolski"},
+  {"nazwa":"Pruchnik","wojewodztwo":"podkarpackie","powiat":"jarosławski"},
+  {"nazwa":"Prudnik","wojewodztwo":"opolskie","powiat":"prudnicki"},
+  {"nazwa":"Prusice","wojewodztwo":"dolnośląskie","powiat":"trzebnicki"},
+  {"nazwa":"Pruszcz","wojewodztwo":"kujawsko-pomorskie","powiat":"świecki"},
+  {"nazwa":"Pruszcz Gdański","wojewodztwo":"pomorskie","powiat":"gdański"},
+  {"nazwa":"Pruszków","wojewodztwo":"mazowieckie","powiat":"pruszkowski"},
+  {"nazwa":"Przasnysz","wojewodztwo":"mazowieckie","powiat":"przasnyski"},
+  {"nazwa":"Przecław","wojewodztwo":"podkarpackie","powiat":"mielecki"},
+  {"nazwa":"Przedbórz","wojewodztwo":"łódzkie","powiat":"radomszczański"},
+  {"nazwa":"Przedecz","wojewodztwo":"wielkopolskie","powiat":"kolski"},
+  {"nazwa":"Przemków","wojewodztwo":"dolnośląskie","powiat":"polkowicki"},
+  {"nazwa":"Przemyśl","wojewodztwo":"podkarpackie","powiat":"Przemyśl"},
+  {"nazwa":"Przeworsk","wojewodztwo":"podkarpackie","powiat":"przeworski"},
+  {"nazwa":"Przyrów","wojewodztwo":"śląskie","powiat":"częstochowski"},
+  {"nazwa":"Przysucha","wojewodztwo":"mazowieckie","powiat":"przysuski"},
+  {"nazwa":"Przytyk","wojewodztwo":"mazowieckie","powiat":"radomski"},
+  {"nazwa":"Pszczyna","wojewodztwo":"śląskie","powiat":"pszczyński"},
+  {"nazwa":"Pszów","wojewodztwo":"śląskie","powiat":"wodzisławski"},
+  {"nazwa":"Puck","wojewodztwo":"pomorskie","powiat":"pucki"},
+  {"nazwa":"Puławy","wojewodztwo":"lubelskie","powiat":"puławski"},
+  {"nazwa":"Pułtusk","wojewodztwo":"mazowieckie","powiat":"pułtuski"},
+  {"nazwa":"Puszczykowo","wojewodztwo":"wielkopolskie","powiat":"poznański"},
+  {"nazwa":"Pyrzyce","wojewodztwo":"zachodniopomorskie","powiat":"pyrzycki"},
+  {"nazwa":"Pyskowice","wojewodztwo":"śląskie","powiat":"gliwicki"},
+  {"nazwa":"Pyzdry","wojewodztwo":"wielkopolskie","powiat":"wrzesiński"},
+  {"nazwa":"Rabka-Zdrój","wojewodztwo":"małopolskie","powiat":"nowotarski"},
+  {"nazwa":"Raciąż","wojewodztwo":"mazowieckie","powiat":"płoński"},
+  {"nazwa":"Racibórz","wojewodztwo":"śląskie","powiat":"raciborski"},
+  {"nazwa":"Radków","wojewodztwo":"dolnośląskie","powiat":"kłodzki"},
+  {"nazwa":"Radlin","wojewodztwo":"śląskie","powiat":"wodzisławski"},
+  {"nazwa":"Radłów","wojewodztwo":"małopolskie","powiat":"tarnowski"},
+  {"nazwa":"Radom","wojewodztwo":"mazowieckie","powiat":"Radom"},
+  {"nazwa":"Radomsko","wojewodztwo":"łódzkie","powiat":"radomszczański"},
+  {"nazwa":"Radomyśl Wielki","wojewodztwo":"podkarpackie","powiat":"mielecki"},
+  {"nazwa":"Radoszyce","wojewodztwo":"świętokrzyskie","powiat":"konecki"},
+  {"nazwa":"Radymno","wojewodztwo":"podkarpackie","powiat":"jarosławski"},
+  {"nazwa":"Radziejów","wojewodztwo":"kujawsko-pomorskie","powiat":"radziejowski"},
+  {"nazwa":"Radzionków","wojewodztwo":"śląskie","powiat":"tarnogórski"},
+  {"nazwa":"Radzymin","wojewodztwo":"mazowieckie","powiat":"wołomiński"},
+  {"nazwa":"Radzyń Chełmiński","wojewodztwo":"kujawsko-pomorskie","powiat":"grudziądzki"},
+  {"nazwa":"Radzyń Podlaski","wojewodztwo":"lubelskie","powiat":"radzyński"},
+  {"nazwa":"Rajgród","wojewodztwo":"podlaskie","powiat":"grajewski"},
+  {"nazwa":"Rakoniewice","wojewodztwo":"wielkopolskie","powiat":"grodziski"},
+  {"nazwa":"Raszków","wojewodztwo":"wielkopolskie","powiat":"ostrowski"},
+  {"nazwa":"Rawa Mazowiecka","wojewodztwo":"łódzkie","powiat":"rawski"},
+  {"nazwa":"Rawicz","wojewodztwo":"wielkopolskie","powiat":"rawicki"},
+  {"nazwa":"Recz","wojewodztwo":"zachodniopomorskie","powiat":"choszczeński"},
+  {"nazwa":"Reda","wojewodztwo":"pomorskie","powiat":"wejherowski"},
+  {"nazwa":"Rejowiec","wojewodztwo":"lubelskie","powiat":"chełmski"},
+  {"nazwa":"Rejowiec Fabryczny","wojewodztwo":"lubelskie","powiat":"chełmski"},
+  {"nazwa":"Resko","wojewodztwo":"zachodniopomorskie","powiat":"łobeski"},
+  {"nazwa":"Reszel","wojewodztwo":"warmińsko-mazurskie","powiat":"kętrzyński"},
+  {"nazwa":"Rogoźno","wojewodztwo":"wielkopolskie","powiat":"obornicki"},
+  {"nazwa":"Ropczyce","wojewodztwo":"podkarpackie","powiat":"ropczycko-sędziszowski"},
+  {"nazwa":"Rozprza","wojewodztwo":"łódzkie","powiat":"piotrkowski"},
+  {"nazwa":"Różan","wojewodztwo":"mazowieckie","powiat":"makowski"},
+  {"nazwa":"Ruciane-Nida","wojewodztwo":"warmińsko-mazurskie","powiat":"piski"},
+  {"nazwa":"Ruda Śląska","wojewodztwo":"śląskie","powiat":"Ruda Śląska"},
+  {"nazwa":"Rudnik nad Sanem","wojewodztwo":"podkarpackie","powiat":"niżański"},
+  {"nazwa":"Rumia","wojewodztwo":"pomorskie","powiat":"wejherowski"},
+  {"nazwa":"Rybnik","wojewodztwo":"śląskie","powiat":"Rybnik"},
+  {"nazwa":"Rychtal","wojewodztwo":"wielkopolskie","powiat":"kępiński"},
+  {"nazwa":"Rychwał","wojewodztwo":"wielkopolskie","powiat":"koniński"},
+  {"nazwa":"Rydułtowy","wojewodztwo":"śląskie","powiat":"wodzisławski"},
+  {"nazwa":"Rydzyna","wojewodztwo":"wielkopolskie","powiat":"leszczyński"},
+  {"nazwa":"Ryglice","wojewodztwo":"małopolskie","powiat":"tarnowski"},
+  {"nazwa":"Ryki","wojewodztwo":"lubelskie","powiat":"rycki"},
+  {"nazwa":"Rymanów","wojewodztwo":"podkarpackie","powiat":"krośnieński"},
+  {"nazwa":"Ryn","wojewodztwo":"warmińsko-mazurskie","powiat":"giżycki"},
+  {"nazwa":"Rypin","wojewodztwo":"kujawsko-pomorskie","powiat":"rypiński"},
+  {"nazwa":"Rzepin","wojewodztwo":"lubuskie","powiat":"słubicki"},
+  {"nazwa":"Rzeszów","wojewodztwo":"podkarpackie","powiat":"Rzeszów"},
+  {"nazwa":"Rzgów","wojewodztwo":"łódzkie","powiat":"łódzki wschodni"},
+  {"nazwa":"Sandomierz","wojewodztwo":"świętokrzyskie","powiat":"sandomierski"},
+  {"nazwa":"Sanniki","wojewodztwo":"mazowieckie","powiat":"gostyniński"},
+  {"nazwa":"Sanok","wojewodztwo":"podkarpackie","powiat":"sanocki"},
+  {"nazwa":"Sejny","wojewodztwo":"podlaskie","powiat":"sejneński"},
+  {"nazwa":"Serock","wojewodztwo":"mazowieckie","powiat":"legionowski"},
+  {"nazwa":"Sędziszów","wojewodztwo":"świętokrzyskie","powiat":"jędrzejowski"},
+  {"nazwa":"Sędziszów Małopolski","wojewodztwo":"podkarpackie","powiat":"ropczycko-sędziszowski"},
+  {"nazwa":"Sępopol","wojewodztwo":"warmińsko-mazurskie","powiat":"bartoszycki"},
+  {"nazwa":"Sępólno Krajeńskie","wojewodztwo":"kujawsko-pomorskie","powiat":"sępoleński"},
+  {"nazwa":"Sianów","wojewodztwo":"zachodniopomorskie","powiat":"koszaliński"},
+  {"nazwa":"Siechnice","wojewodztwo":"dolnośląskie","powiat":"wrocławski"},
+  {"nazwa":"Siedlce","wojewodztwo":"mazowieckie","powiat":"Siedlce"},
+  {"nazwa":"Siedliszcze","wojewodztwo":"lubelskie","powiat":"chełmski"},
+  {"nazwa":"Siemianowice Śląskie","wojewodztwo":"śląskie","powiat":"Siemianowice Śląskie"},
+  {"nazwa":"Siemiatycze","wojewodztwo":"podlaskie","powiat":"siemiatycki"},
+  {"nazwa":"Sieniawa","wojewodztwo":"podkarpackie","powiat":"przeworski"},
+  {"nazwa":"Siennica","wojewodztwo":"mazowieckie","powiat":"miński"},
+  {"nazwa":"Sienno","wojewodztwo":"mazowieckie","powiat":"lipski"},
+  {"nazwa":"Sieradz","wojewodztwo":"łódzkie","powiat":"sieradzki"},
+  {"nazwa":"Sieraków","wojewodztwo":"wielkopolskie","powiat":"międzychodzki"},
+  {"nazwa":"Sierpc","wojewodztwo":"mazowieckie","powiat":"sierpecki"},
+  {"nazwa":"Siewierz","wojewodztwo":"śląskie","powiat":"będziński"},
+  {"nazwa":"Skalbmierz","wojewodztwo":"świętokrzyskie","powiat":"kazimierski"},
+  {"nazwa":"Skała","wojewodztwo":"małopolskie","powiat":"krakowski"},
+  {"nazwa":"Skarszewy","wojewodztwo":"pomorskie","powiat":"starogardzki"},
+  {"nazwa":"Skaryszew","wojewodztwo":"mazowieckie","powiat":"radomski"},
+  {"nazwa":"Skarżysko-Kamienna","wojewodztwo":"świętokrzyskie","powiat":"skarżyski"},
+  {"nazwa":"Skawina","wojewodztwo":"małopolskie","powiat":"krakowski"},
+  {"nazwa":"Skępe","wojewodztwo":"kujawsko-pomorskie","powiat":"lipnowski"},
+  {"nazwa":"Skierniewice","wojewodztwo":"łódzkie","powiat":"Skierniewice"},
+  {"nazwa":"Skoczów","wojewodztwo":"śląskie","powiat":"cieszyński"},
+  {"nazwa":"Skoki","wojewodztwo":"wielkopolskie","powiat":"wągrowiecki"},
+  {"nazwa":"Skórcz","wojewodztwo":"pomorskie","powiat":"starogardzki"},
+  {"nazwa":"Skwierzyna","wojewodztwo":"lubuskie","powiat":"międzyrzecki"},
+  {"nazwa":"Sława","wojewodztwo":"lubuskie","powiat":"wschowski"},
+  {"nazwa":"Sławków","wojewodztwo":"śląskie","powiat":"będziński"},
+  {"nazwa":"Sławno","wojewodztwo":"zachodniopomorskie","powiat":"sławieński"},
+  {"nazwa":"Słomniki","wojewodztwo":"małopolskie","powiat":"krakowski"},
+  {"nazwa":"Słubice","wojewodztwo":"lubuskie","powiat":"słubicki"},
+  {"nazwa":"Słupca","wojewodztwo":"wielkopolskie","powiat":"słupecki"},
+  {"nazwa":"Słupsk","wojewodztwo":"pomorskie","powiat":"Słupsk"},
+  {"nazwa":"Sobków","wojewodztwo":"świętokrzyskie","powiat":"jędrzejowski"},
+  {"nazwa":"Sobótka","wojewodztwo":"dolnośląskie","powiat":"wrocławski"},
+  {"nazwa":"Sochaczew","wojewodztwo":"mazowieckie","powiat":"sochaczewski"},
+  {"nazwa":"Sochocin","wojewodztwo":"mazowieckie","powiat":"płoński"},
+  {"nazwa":"Sokołów Małopolski","wojewodztwo":"podkarpackie","powiat":"rzeszowski"},
+  {"nazwa":"Sokołów Podlaski","wojewodztwo":"mazowieckie","powiat":"sokołowski"},
+  {"nazwa":"Sokółka","wojewodztwo":"podlaskie","powiat":"sokólski"},
+  {"nazwa":"Solec Kujawski","wojewodztwo":"kujawsko-pomorskie","powiat":"bydgoski"},
+  {"nazwa":"Solec nad Wisłą","wojewodztwo":"mazowieckie","powiat":"lipski"},
+  {"nazwa":"Sompolno","wojewodztwo":"wielkopolskie","powiat":"koniński"},
+  {"nazwa":"Sopot","wojewodztwo":"pomorskie","powiat":"Sopot"},
+  {"nazwa":"Sosnowiec","wojewodztwo":"śląskie","powiat":"Sosnowiec"},
+  {"nazwa":"Sośnicowice","wojewodztwo":"śląskie","powiat":"gliwicki"},
+  {"nazwa":"Stalowa Wola","wojewodztwo":"podkarpackie","powiat":"stalowowolski"},
+  {"nazwa":"Stanisławów","wojewodztwo":"mazowieckie","powiat":"miński"},
+  {"nazwa":"Starachowice","wojewodztwo":"świętokrzyskie","powiat":"starachowicki"},
+  {"nazwa":"Stargard","wojewodztwo":"zachodniopomorskie","powiat":"stargardzki"},
+  {"nazwa":"Starogard Gdański","wojewodztwo":"pomorskie","powiat":"starogardzki"},
+  {"nazwa":"Staroźreby","wojewodztwo":"mazowieckie","powiat":"płocki"},
+  {"nazwa":"Stary Sącz","wojewodztwo":"małopolskie","powiat":"nowosądecki"},
+  {"nazwa":"Staszów","wojewodztwo":"świętokrzyskie","powiat":"staszowski"},
+  {"nazwa":"Stawiski","wojewodztwo":"podlaskie","powiat":"kolneński"},
+  {"nazwa":"Stawiszyn","wojewodztwo":"wielkopolskie","powiat":"kaliski"},
+  {"nazwa":"Stąporków","wojewodztwo":"świętokrzyskie","powiat":"konecki"},
+  {"nazwa":"Stepnica","wojewodztwo":"zachodniopomorskie","powiat":"goleniowski"},
+  {"nazwa":"Stęszew","wojewodztwo":"wielkopolskie","powiat":"poznański"},
+  {"nazwa":"Stoczek Łukowski","wojewodztwo":"lubelskie","powiat":"łukowski"},
+  {"nazwa":"Stopnica","wojewodztwo":"świętokrzyskie","powiat":"buski"},
+  {"nazwa":"Stronie Śląskie","wojewodztwo":"dolnośląskie","powiat":"kłodzki"},
+  {"nazwa":"Strumień","wojewodztwo":"śląskie","powiat":"cieszyński"},
+  {"nazwa":"Stryków","wojewodztwo":"łódzkie","powiat":"zgierski"},
+  {"nazwa":"Strzegom","wojewodztwo":"dolnośląskie","powiat":"świdnicki"},
+  {"nazwa":"Strzelce Krajeńskie","wojewodztwo":"lubuskie","powiat":"strzelecko-drezdenecki"},
+  {"nazwa":"Strzelce Opolskie","wojewodztwo":"opolskie","powiat":"strzelecki"},
+  {"nazwa":"Strzeleczki","wojewodztwo":"opolskie","powiat":"krapkowicki"},
+  {"nazwa":"Strzelin","wojewodztwo":"dolnośląskie","powiat":"strzeliński"},
+  {"nazwa":"Strzelno","wojewodztwo":"kujawsko-pomorskie","powiat":"mogileński"},
+  {"nazwa":"Strzyżów","wojewodztwo":"podkarpackie","powiat":"strzyżowski"},
+  {"nazwa":"Sucha Beskidzka","wojewodztwo":"małopolskie","powiat":"suski"},
+  {"nazwa":"Suchań","wojewodztwo":"zachodniopomorskie","powiat":"stargardzki"},
+  {"nazwa":"Suchedniów","wojewodztwo":"świętokrzyskie","powiat":"skarżyski"},
+  {"nazwa":"Suchowola","wojewodztwo":"podlaskie","powiat":"sokólski"},
+  {"nazwa":"Sulechów","wojewodztwo":"lubuskie","powiat":"zielonogórski"},
+  {"nazwa":"Sulejów","wojewodztwo":"łódzkie","powiat":"piotrkowski"},
+  {"nazwa":"Sulejówek","wojewodztwo":"mazowieckie","powiat":"miński"},
+  {"nazwa":"Sulęcin","wojewodztwo":"lubuskie","powiat":"sulęciński"},
+  {"nazwa":"Sulmierzyce","wojewodztwo":"wielkopolskie","powiat":"krotoszyński"},
+  {"nazwa":"Sułkowice","wojewodztwo":"małopolskie","powiat":"myślenicki"},
+  {"nazwa":"Supraśl","wojewodztwo":"podlaskie","powiat":"białostocki"},
+  {"nazwa":"Suraż","wojewodztwo":"podlaskie","powiat":"białostocki"},
+  {"nazwa":"Susz","wojewodztwo":"warmińsko-mazurskie","powiat":"iławski"},
+  {"nazwa":"Suwałki","wojewodztwo":"podlaskie","powiat":"Suwałki"},
+  {"nazwa":"Swarzędz","wojewodztwo":"wielkopolskie","powiat":"poznański"},
+  {"nazwa":"Syców","wojewodztwo":"dolnośląskie","powiat":"oleśnicki"},
+  {"nazwa":"Szadek","wojewodztwo":"łódzkie","powiat":"zduńskowolski"},
+  {"nazwa":"Szamocin","wojewodztwo":"wielkopolskie","powiat":"chodzieski"},
+  {"nazwa":"Szamotuły","wojewodztwo":"wielkopolskie","powiat":"szamotulski"},
+  {"nazwa":"Szczawnica","wojewodztwo":"małopolskie","powiat":"nowotarski"},
+  {"nazwa":"Szczawno-Zdrój","wojewodztwo":"dolnośląskie","powiat":"wałbrzyski"},
+  {"nazwa":"Szczebrzeszyn","wojewodztwo":"lubelskie","powiat":"zamojski"},
+  {"nazwa":"Szczecin","wojewodztwo":"zachodniopomorskie","powiat":"Szczecin"},
+  {"nazwa":"Szczecinek","wojewodztwo":"zachodniopomorskie","powiat":"szczecinecki"},
+  {"nazwa":"Szczekociny","wojewodztwo":"śląskie","powiat":"zawierciański"},
+  {"nazwa":"Szczucin","wojewodztwo":"małopolskie","powiat":"dąbrowski"},
+  {"nazwa":"Szczuczyn","wojewodztwo":"podlaskie","powiat":"grajewski"},
+  {"nazwa":"Szczyrk","wojewodztwo":"śląskie","powiat":"bielski"},
+  {"nazwa":"Szczytna","wojewodztwo":"dolnośląskie","powiat":"kłodzki"},
+  {"nazwa":"Szczytno","wojewodztwo":"warmińsko-mazurskie","powiat":"szczycieński"},
+  {"nazwa":"Szepietowo","wojewodztwo":"podlaskie","powiat":"wysokomazowiecki"},
+  {"nazwa":"Szklarska Poręba","wojewodztwo":"dolnośląskie","powiat":"karkonoski"},
+  {"nazwa":"Szlichtyngowa","wojewodztwo":"lubuskie","powiat":"wschowski"},
+  {"nazwa":"Szprotawa","wojewodztwo":"lubuskie","powiat":"żagański"},
+  {"nazwa":"Sztum","wojewodztwo":"pomorskie","powiat":"sztumski"},
+  {"nazwa":"Szubin","wojewodztwo":"kujawsko-pomorskie","powiat":"nakielski"},
+  {"nazwa":"Szydłowiec","wojewodztwo":"mazowieckie","powiat":"szydłowiecki"},
+  {"nazwa":"Szydłów","wojewodztwo":"świętokrzyskie","powiat":"staszowski"},
+  {"nazwa":"Ścinawa","wojewodztwo":"dolnośląskie","powiat":"lubiński"},
+  {"nazwa":"Ślesin","wojewodztwo":"wielkopolskie","powiat":"koniński"},
+  {"nazwa":"Śmigiel","wojewodztwo":"wielkopolskie","powiat":"kościański"},
+  {"nazwa":"Śrem","wojewodztwo":"wielkopolskie","powiat":"śremski"},
+  {"nazwa":"Środa Śląska","wojewodztwo":"dolnośląskie","powiat":"średzki"},
+  {"nazwa":"Środa Wielkopolska","wojewodztwo":"wielkopolskie","powiat":"średzki"},
+  {"nazwa":"Świątniki Górne","wojewodztwo":"małopolskie","powiat":"krakowski"},
+  {"nazwa":"Świdnica","wojewodztwo":"dolnośląskie","powiat":"świdnicki"},
+  {"nazwa":"Świdnik","wojewodztwo":"lubelskie","powiat":"świdnicki"},
+  {"nazwa":"Świdwin","wojewodztwo":"zachodniopomorskie","powiat":"świdwiński"},
+  {"nazwa":"Świebodzice","wojewodztwo":"dolnośląskie","powiat":"świdnicki"},
+  {"nazwa":"Świebodzin","wojewodztwo":"lubuskie","powiat":"świebodziński"},
+  {"nazwa":"Świecie","wojewodztwo":"kujawsko-pomorskie","powiat":"świecki"},
+  {"nazwa":"Świeradów-Zdrój","wojewodztwo":"dolnośląskie","powiat":"lubański"},
+  {"nazwa":"Świerzawa","wojewodztwo":"dolnośląskie","powiat":"złotoryjski"},
+  {"nazwa":"Świętochłowice","wojewodztwo":"śląskie","powiat":"Świętochłowice"},
+  {"nazwa":"Świnoujście","wojewodztwo":"zachodniopomorskie","powiat":"Świnoujście"},
+  {"nazwa":"Tarczyn","wojewodztwo":"mazowieckie","powiat":"piaseczyński"},
+  {"nazwa":"Tarnobrzeg","wojewodztwo":"podkarpackie","powiat":"Tarnobrzeg"},
+  {"nazwa":"Tarnogród","wojewodztwo":"lubelskie","powiat":"biłgorajski"},
+  {"nazwa":"Tarnowskie Góry","wojewodztwo":"śląskie","powiat":"tarnogórski"},
+  {"nazwa":"Tarnów","wojewodztwo":"małopolskie","powiat":"Tarnów"},
+  {"nazwa":"Tczew","wojewodztwo":"pomorskie","powiat":"tczewski"},
+  {"nazwa":"Terespol","wojewodztwo":"lubelskie","powiat":"bialski"},
+  {"nazwa":"Tłuszcz","wojewodztwo":"mazowieckie","powiat":"wołomiński"},
+  {"nazwa":"Tolkmicko","wojewodztwo":"warmińsko-mazurskie","powiat":"elbląski"},
+  {"nazwa":"Tomaszów Lubelski","wojewodztwo":"lubelskie","powiat":"tomaszowski"},
+  {"nazwa":"Tomaszów Mazowiecki","wojewodztwo":"łódzkie","powiat":"tomaszowski"},
+  {"nazwa":"Toruń","wojewodztwo":"kujawsko-pomorskie","powiat":"Toruń"},
+  {"nazwa":"Torzym","wojewodztwo":"lubuskie","powiat":"sulęciński"},
+  {"nazwa":"Toszek","wojewodztwo":"śląskie","powiat":"gliwicki"},
+  {"nazwa":"Trzcianka","wojewodztwo":"wielkopolskie","powiat":"czarnkowsko-trzcianecki"},
+  {"nazwa":"Trzciel","wojewodztwo":"lubuskie","powiat":"międzyrzecki"},
+  {"nazwa":"Trzcińsko-Zdrój","wojewodztwo":"zachodniopomorskie","powiat":"gryfiński"},
+  {"nazwa":"Trzebiatów","wojewodztwo":"zachodniopomorskie","powiat":"gryficki"},
+  {"nazwa":"Trzebinia","wojewodztwo":"małopolskie","powiat":"chrzanowski"},
+  {"nazwa":"Trzebnica","wojewodztwo":"dolnośląskie","powiat":"trzebnicki"},
+  {"nazwa":"Trzemeszno","wojewodztwo":"wielkopolskie","powiat":"gnieźnieński"},
+  {"nazwa":"Tuchola","wojewodztwo":"kujawsko-pomorskie","powiat":"tucholski"},
+  {"nazwa":"Tuchów","wojewodztwo":"małopolskie","powiat":"tarnowski"},
+  {"nazwa":"Tuczno","wojewodztwo":"zachodniopomorskie","powiat":"wałecki"},
+  {"nazwa":"Tuliszków","wojewodztwo":"wielkopolskie","powiat":"turecki"},
+  {"nazwa":"Tułowice","wojewodztwo":"opolskie","powiat":"opolski"},
+  {"nazwa":"Turek","wojewodztwo":"wielkopolskie","powiat":"turecki"},
+  {"nazwa":"Turobin","wojewodztwo":"lubelskie","powiat":"biłgorajski"},
+  {"nazwa":"Tuszyn","wojewodztwo":"łódzkie","powiat":"łódzki wschodni"},
+  {"nazwa":"Twardogóra","wojewodztwo":"dolnośląskie","powiat":"oleśnicki"},
+  {"nazwa":"Tychowo","wojewodztwo":"zachodniopomorskie","powiat":"białogardzki"},
+  {"nazwa":"Tychy","wojewodztwo":"śląskie","powiat":"Tychy"},
+  {"nazwa":"Tyczyn","wojewodztwo":"podkarpackie","powiat":"rzeszowski"},
+  {"nazwa":"Tykocin","wojewodztwo":"podlaskie","powiat":"białostocki"},
+  {"nazwa":"Tyszowce","wojewodztwo":"lubelskie","powiat":"tomaszowski"},
+  {"nazwa":"Ujazd","wojewodztwo":"łódzkie","powiat":"tomaszowski"},
+  {"nazwa":"Ujazd","wojewodztwo":"opolskie","powiat":"strzelecki"},
+  {"nazwa":"Ujście","wojewodztwo":"wielkopolskie","powiat":"pilski"},
+  {"nazwa":"Ulanów","wojewodztwo":"podkarpackie","powiat":"niżański"},
+  {"nazwa":"Uniejów","wojewodztwo":"łódzkie","powiat":"poddębicki"},
+  {"nazwa":"Urzędów","wojewodztwo":"lubelskie","powiat":"kraśnicki"},
+  {"nazwa":"Ustka","wojewodztwo":"pomorskie","powiat":"słupski"},
+  {"nazwa":"Ustroń","wojewodztwo":"śląskie","powiat":"cieszyński"},
+  {"nazwa":"Ustrzyki Dolne","wojewodztwo":"podkarpackie","powiat":"bieszczadzki"},
+  {"nazwa":"Wadowice","wojewodztwo":"małopolskie","powiat":"wadowicki"},
+  {"nazwa":"Wałbrzych","wojewodztwo":"dolnośląskie","powiat":"Wałbrzych"},
+  {"nazwa":"Wałcz","wojewodztwo":"zachodniopomorskie","powiat":"wałecki"},
+  {"nazwa":"Warka","wojewodztwo":"mazowieckie","powiat":"grójecki"},
+  {"nazwa":"Warszawa","wojewodztwo":"mazowieckie","powiat":"Warszawa"},
+  {"nazwa":"Warta","wojewodztwo":"łódzkie","powiat":"sieradzki"},
+  {"nazwa":"Wasilków","wojewodztwo":"podlaskie","powiat":"białostocki"},
+  {"nazwa":"Wąbrzeźno","wojewodztwo":"kujawsko-pomorskie","powiat":"wąbrzeski"},
+  {"nazwa":"Wąchock","wojewodztwo":"świętokrzyskie","powiat":"starachowicki"},
+  {"nazwa":"Wągrowiec","wojewodztwo":"wielkopolskie","powiat":"wągrowiecki"},
+  {"nazwa":"Wąsosz","wojewodztwo":"dolnośląskie","powiat":"górowski"},
+  {"nazwa":"Wąwolnica","wojewodztwo":"lubelskie","powiat":"puławski"},
+  {"nazwa":"Wejherowo","wojewodztwo":"pomorskie","powiat":"wejherowski"},
+  {"nazwa":"Węgliniec","wojewodztwo":"dolnośląskie","powiat":"zgorzelecki"},
+  {"nazwa":"Węgorzewo","wojewodztwo":"warmińsko-mazurskie","powiat":"węgorzewski"},
+  {"nazwa":"Węgorzyno","wojewodztwo":"zachodniopomorskie","powiat":"łobeski"},
+  {"nazwa":"Węgrów","wojewodztwo":"mazowieckie","powiat":"węgrowski"},
+  {"nazwa":"Wiązów","wojewodztwo":"dolnośląskie","powiat":"strzeliński"},
+  {"nazwa":"Wielbark","wojewodztwo":"warmińsko-mazurskie","powiat":"szczycieński"},
+  {"nazwa":"Wieleń","wojewodztwo":"wielkopolskie","powiat":"czarnkowsko-trzcianecki"},
+  {"nazwa":"Wielichowo","wojewodztwo":"wielkopolskie","powiat":"grodziski"},
+  {"nazwa":"Wieliczka","wojewodztwo":"małopolskie","powiat":"wielicki"},
+  {"nazwa":"Wieluń","wojewodztwo":"łódzkie","powiat":"wieluński"},
+  {"nazwa":"Wieruszów","wojewodztwo":"łódzkie","powiat":"wieruszowski"},
+  {"nazwa":"Więcbork","wojewodztwo":"kujawsko-pomorskie","powiat":"sępoleński"},
+  {"nazwa":"Wilamowice","wojewodztwo":"śląskie","powiat":"bielski"},
+  {"nazwa":"Wiskitki","wojewodztwo":"mazowieckie","powiat":"żyrardowski"},
+  {"nazwa":"Wisła","wojewodztwo":"śląskie","powiat":"cieszyński"},
+  {"nazwa":"Wiślica","wojewodztwo":"świętokrzyskie","powiat":"buski"},
+  {"nazwa":"Witkowo","wojewodztwo":"wielkopolskie","powiat":"gnieźnieński"},
+  {"nazwa":"Witnica","wojewodztwo":"lubuskie","powiat":"gorzowski"},
+  {"nazwa":"Wleń","wojewodztwo":"dolnośląskie","powiat":"lwówecki"},
+  {"nazwa":"Władysławowo","wojewodztwo":"pomorskie","powiat":"pucki"},
+  {"nazwa":"Włocławek","wojewodztwo":"kujawsko-pomorskie","powiat":"Włocławek"},
+  {"nazwa":"Włodawa","wojewodztwo":"lubelskie","powiat":"włodawski"},
+  {"nazwa":"Włodowice","wojewodztwo":"śląskie","powiat":"zawierciański"},
+  {"nazwa":"Włoszczowa","wojewodztwo":"świętokrzyskie","powiat":"włoszczowski"},
+  {"nazwa":"Wodzisław","wojewodztwo":"świętokrzyskie","powiat":"jędrzejowski"},
+  {"nazwa":"Wodzisław Śląski","wojewodztwo":"śląskie","powiat":"wodzisławski"},
+  {"nazwa":"Wojcieszów","wojewodztwo":"dolnośląskie","powiat":"złotoryjski"},
+  {"nazwa":"Wojkowice","wojewodztwo":"śląskie","powiat":"będziński"},
+  {"nazwa":"Wojnicz","wojewodztwo":"małopolskie","powiat":"tarnowski"},
+  {"nazwa":"Wolbórz","wojewodztwo":"łódzkie","powiat":"piotrkowski"},
+  {"nazwa":"Wolbrom","wojewodztwo":"małopolskie","powiat":"olkuski"},
+  {"nazwa":"Wolin","wojewodztwo":"zachodniopomorskie","powiat":"kamieński"},
+  {"nazwa":"Wolsztyn","wojewodztwo":"wielkopolskie","powiat":"wolsztyński"},
+  {"nazwa":"Wołczyn","wojewodztwo":"opolskie","powiat":"kluczborski"},
+  {"nazwa":"Wołomin","wojewodztwo":"mazowieckie","powiat":"wołomiński"},
+  {"nazwa":"Wołów","wojewodztwo":"dolnośląskie","powiat":"wołowski"},
+  {"nazwa":"Woźniki","wojewodztwo":"śląskie","powiat":"lubliniecki"},
+  {"nazwa":"Wrocław","wojewodztwo":"dolnośląskie","powiat":"Wrocław"},
+  {"nazwa":"Wronki","wojewodztwo":"wielkopolskie","powiat":"szamotulski"},
+  {"nazwa":"Września","wojewodztwo":"wielkopolskie","powiat":"wrzesiński"},
+  {"nazwa":"Wschowa","wojewodztwo":"lubuskie","powiat":"wschowski"},
+  {"nazwa":"Wyrzysk","wojewodztwo":"wielkopolskie","powiat":"pilski"},
+  {"nazwa":"Wysoka","wojewodztwo":"wielkopolskie","powiat":"pilski"},
+  {"nazwa":"Wysokie Mazowieckie","wojewodztwo":"podlaskie","powiat":"wysokomazowiecki"},
+  {"nazwa":"Wyszków","wojewodztwo":"mazowieckie","powiat":"wyszkowski"},
+  {"nazwa":"Wyszogród","wojewodztwo":"mazowieckie","powiat":"płocki"},
+  {"nazwa":"Wyśmierzyce","wojewodztwo":"mazowieckie","powiat":"białobrzeski"},
+  {"nazwa":"Zabłudów","wojewodztwo":"podlaskie","powiat":"białostocki"},
+  {"nazwa":"Zabrze","wojewodztwo":"śląskie","powiat":"Zabrze"},
+  {"nazwa":"Zagórów","wojewodztwo":"wielkopolskie","powiat":"słupecki"},
+  {"nazwa":"Zagórz","wojewodztwo":"podkarpackie","powiat":"sanocki"},
+  {"nazwa":"Zakliczyn","wojewodztwo":"małopolskie","powiat":"tarnowski"},
+  {"nazwa":"Zaklików","wojewodztwo":"podkarpackie","powiat":"stalowowolski"},
+  {"nazwa":"Zakopane","wojewodztwo":"małopolskie","powiat":"tatrzański"},
+  {"nazwa":"Zakroczym","wojewodztwo":"mazowieckie","powiat":"nowodworski"},
+  {"nazwa":"Zalewo","wojewodztwo":"warmińsko-mazurskie","powiat":"iławski"},
+  {"nazwa":"Zambrów","wojewodztwo":"podlaskie","powiat":"zambrowski"},
+  {"nazwa":"Zamość","wojewodztwo":"lubelskie","powiat":"Zamość"},
+  {"nazwa":"Zaniemyśl","wojewodztwo":"wielkopolskie","powiat":"średzki"},
+  {"nazwa":"Zator","wojewodztwo":"małopolskie","powiat":"oświęcimski"},
+  {"nazwa":"Zawadzkie","wojewodztwo":"opolskie","powiat":"strzelecki"},
+  {"nazwa":"Zawichost","wojewodztwo":"świętokrzyskie","powiat":"sandomierski"},
+  {"nazwa":"Zawidów","wojewodztwo":"dolnośląskie","powiat":"zgorzelecki"},
+  {"nazwa":"Zawiercie","wojewodztwo":"śląskie","powiat":"zawierciański"},
+  {"nazwa":"Ząbki","wojewodztwo":"mazowieckie","powiat":"wołomiński"},
+  {"nazwa":"Ząbkowice Śląskie","wojewodztwo":"dolnośląskie","powiat":"ząbkowicki"},
+  {"nazwa":"Zbąszynek","wojewodztwo":"lubuskie","powiat":"świebodziński"},
+  {"nazwa":"Zbąszyń","wojewodztwo":"wielkopolskie","powiat":"nowotomyski"},
+  {"nazwa":"Zduny","wojewodztwo":"wielkopolskie","powiat":"krotoszyński"},
+  {"nazwa":"Zduńska Wola","wojewodztwo":"łódzkie","powiat":"zduńskowolski"},
+  {"nazwa":"Zdzieszowice","wojewodztwo":"opolskie","powiat":"krapkowicki"},
+  {"nazwa":"Zelów","wojewodztwo":"łódzkie","powiat":"bełchatowski"},
+  {"nazwa":"Zgierz","wojewodztwo":"łódzkie","powiat":"zgierski"},
+  {"nazwa":"Zgorzelec","wojewodztwo":"dolnośląskie","powiat":"zgorzelecki"},
+  {"nazwa":"Zielona Góra","wojewodztwo":"lubuskie","powiat":"Zielona Góra"},
+  {"nazwa":"Zielonka","wojewodztwo":"mazowieckie","powiat":"wołomiński"},
+  {"nazwa":"Ziębice","wojewodztwo":"dolnośląskie","powiat":"ząbkowicki"},
+  {"nazwa":"Złocieniec","wojewodztwo":"zachodniopomorskie","powiat":"drawski"},
+  {"nazwa":"Złoczew","wojewodztwo":"łódzkie","powiat":"sieradzki"},
+  {"nazwa":"Złotoryja","wojewodztwo":"dolnośląskie","powiat":"złotoryjski"},
+  {"nazwa":"Złotów","wojewodztwo":"wielkopolskie","powiat":"złotowski"},
+  {"nazwa":"Złoty Stok","wojewodztwo":"dolnośląskie","powiat":"ząbkowicki"},
+  {"nazwa":"Zwierzyniec","wojewodztwo":"lubelskie","powiat":"zamojski"},
+  {"nazwa":"Zwoleń","wojewodztwo":"mazowieckie","powiat":"zwoleński"},
+  {"nazwa":"Żabno","wojewodztwo":"małopolskie","powiat":"tarnowski"},
+  {"nazwa":"Żagań","wojewodztwo":"lubuskie","powiat":"żagański"},
+  {"nazwa":"Żarki","wojewodztwo":"śląskie","powiat":"myszkowski"},
+  {"nazwa":"Żarnów","wojewodztwo":"łódzkie","powiat":"opoczyński"},
+  {"nazwa":"Żarów","wojewodztwo":"dolnośląskie","powiat":"świdnicki"},
+  {"nazwa":"Żary","wojewodztwo":"lubuskie","powiat":"żarski"},
+  {"nazwa":"Żelechów","wojewodztwo":"mazowieckie","powiat":"garwoliński"},
+  {"nazwa":"Żerków","wojewodztwo":"wielkopolskie","powiat":"jarociński"},
+  {"nazwa":"Żmigród","wojewodztwo":"dolnośląskie","powiat":"trzebnicki"},
+  {"nazwa":"Żnin","wojewodztwo":"kujawsko-pomorskie","powiat":"żniński"},
+  {"nazwa":"Żory","wojewodztwo":"śląskie","powiat":"Żory"},
+  {"nazwa":"Żukowo","wojewodztwo":"pomorskie","powiat":"kartuski"},
+  {"nazwa":"Żuromin","wojewodztwo":"mazowieckie","powiat":"żuromiński"},
+  {"nazwa":"Żychlin","wojewodztwo":"łódzkie","powiat":"kutnowski"},
+  {"nazwa":"Żyrardów","wojewodztwo":"mazowieckie","powiat":"żyrardowski"},
+  {"nazwa":"Żywiec","wojewodztwo":"śląskie","powiat":"żywiecki"}
 ]

@@ -56,7 +56,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="css/wycena-kreator.css">
+  <link rel="stylesheet" href="css/wycena-kreator.css?v=20261218">
 </head>
 
 <body class="strona-wyceny tryb-skupienia">
@@ -112,10 +112,10 @@
           </div>
         </div>
 
-        <form id="wizardForm" class="kreator-tresc" novalidate>
+        <form id="wizardForm" class="kreator-tresc" novalidate onsubmit="return false">
 
           <!-- KROK 1 -->
-          <fieldset class="kreator-krok" data-step="1" aria-labelledby="krok1Tytul">
+          <fieldset class="kreator-krok kreator-krok-typ" data-step="1" aria-labelledby="krok1Tytul">
             <h2 class="krok-tytul" id="krok1Tytul">Jaką nieruchomość chcesz wycenić?</h2>
 
             <div class="kafelki-typ" role="radiogroup" aria-label="Rodzaj nieruchomości">
@@ -123,21 +123,25 @@
                 <input type="radio" name="type" value="mieszkanie">
                 <span class="kafelek-ikona" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/></svg></span>
                 <span class="kafelek-nazwa">Mieszkanie</span>
+                <span class="kafelek-opis">Blok, kamienica, apartament</span>
               </label>
               <label class="kafelek">
                 <input type="radio" name="type" value="dom">
                 <span class="kafelek-ikona" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
                 <span class="kafelek-nazwa">Dom</span>
+                <span class="kafelek-opis">Wolnostojący, bliźniak, szeregowiec</span>
               </label>
               <label class="kafelek">
                 <input type="radio" name="type" value="dzialka">
                 <span class="kafelek-ikona" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l6-3 6 3 6-3v11l-6 3-6-3-6 3z"/><path d="M9 5v11M15 8v11"/></svg></span>
                 <span class="kafelek-nazwa">Działka</span>
+                <span class="kafelek-opis">Budowlana, rolna, rekreacyjna</span>
               </label>
               <label class="kafelek">
                 <input type="radio" name="type" value="lokal">
                 <span class="kafelek-ikona" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v1a2.7 2.7 0 01-5.3 0 2.7 2.7 0 01-5.4 0A2.7 2.7 0 014 10z"/><path d="M5 12v8h14v-8M10 20v-4h4v4"/></svg></span>
                 <span class="kafelek-nazwa">Lokal</span>
+                <span class="kafelek-opis">Usługowy, biurowy, handlowy</span>
               </label>
             </div>
 
@@ -351,7 +355,7 @@
 <script src="js/cookies.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
-<script src="js/wycena-kreator.js"></script>
-<script src="js/estymator.js"></script>
+<script src="js/wycena-kreator.js?v=20261218"></script>
+<script src="js/estymator.js?v=20261218"></script>
 </body>
 </html>

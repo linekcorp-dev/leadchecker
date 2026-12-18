@@ -34,6 +34,17 @@ Zasada: **1 lead = 1 agencja**. Żadnego spamu, klient nie dostaje telefonów od
 4. **Nie usuwaj zgód RODO** (checkboxy zgód w formularzach, klauzule informacyjne, `polityka-prywatnosci.html`, baner cookies `js/cookies.js`). Zgody mają być odrębne i niezaznaczone domyślnie.
 5. Nie commituj sekretów (klucze Stripe secret, service role Supabase). Klucz anon Supabase jest publiczny z założenia.
 
+## Design System
+
+Jedno źródło prawdy dla wyglądu: **`css/design-system.css`** (tokeny `--ds-*` i komponenty `.ds-*`) oraz **`js/tailwind-config.js`** (te same kolory w Tailwindzie). Wzorzec wizualny: kreator `/wycena` i nowy „Mój profil” w panelu.
+
+- **Podpięcie:** `<link rel="stylesheet" href="/css/design-system.css">` przed CSS-em strony. Tailwind (opcjonalnie): najpierw `js/tailwind-config.js`, potem `https://cdn.tailwindcss.com` (preflight wyłączony).
+- **Kolory:** tło aplikacji `#F8FAFC`, karty `#FFFFFF` z ramką `#E2E8F0`, granat `#0F172A` / grafit `#1E293B` (sidebar, nagłówki), akcent i **jedyny kolor głównego CTA** `#2563EB` (hover `#1D4ED8`), sukces `#10B981`. Nie dodawaj innych kolorów przycisków (pomarańczowe CTA z mockupu świadomie pominięte).
+- **Typografia:** font Poppins. Nad tytułem `.ds-okruszki` / `.ds-etykieta-nad` (12px, uppercase, slate-500), tytuł `.ds-tytul` (ok. 28px, bold), podtytuł `.ds-podtytul` (14px, slate-500).
+- **Komponenty:** `.ds-karta` (radius 12px, `p-6`, `shadow-sm`), przyciski `.ds-btn` + `.ds-btn-primary` / `-secondary` / `-ghost` (radius 8px, wys. 44px), pola `.ds-pole` > `.ds-label` + `.ds-input`/`.ds-select`/`.ds-textarea` + `.ds-licznik`, statusy `.ds-pigulka-sukces` / `-ostrz` / `-blad` / `-info` (szara = domyślna), `.ds-zakladki` + `.ds-zakladka[aria-selected]`, `.ds-tabela` w `.ds-tabela-wrap`, `.ds-pasek-akcji` (sticky save bar), `.ds-alert-*`, `.ds-sidebar-link`, zgody RODO `.ds-zgoda`.
+- **Odstępy:** między sekcjami 24px (`gap-6`, `.ds-stos`), siatka formularza `.ds-siatka-2` (1 kolumna poniżej 720px).
+- **Zasady:** nowe style buduj z tokenów i klas `.ds-*`, nie powielaj kolorów w plikach stron. Przy odświeżaniu widoku zmieniaj tylko HTML/CSS: bez zmian w JS, zapytaniach Supabase, walidacji i nazwach pól (`id`, `name`).
+
 ## Znane braki
 
 - Import z Otodom (`js/ogloszenia.js`) to na razie zaślepka.

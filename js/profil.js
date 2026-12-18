@@ -483,8 +483,9 @@ const przyciskPubliczny = document.getElementById(
     );
 
     const adres =
-        "https://leadchecker.pl/agencja/" +
-        slug;
+        window.location.origin +
+        "/agencja/profil.html?slug=" +
+        encodeURIComponent(slug);
 
     urlPubliczny.textContent =
         adres;

@@ -17,7 +17,8 @@
   const K = window.LeadCheckerKreator;
 
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwH1LDUAUAHZJJgvwB9OdwX0mabiHGTs8OwPcYp4w1R1TjJEuSZLgwQDrO5vNdCyPXn/exec";
-  const CITY_DATA_URL = "dane/miejscowosci_polska.json";
+  // Wszystkie miasta z TERYT (GUS); parametr v zmieniamy przy każdej aktualizacji listy.
+  const CITY_DATA_URL = "dane/miejscowosci_polska.json?v=teryt-2026";
   const CITY_RESULTS_LIMIT = 6;
   const STORAGE_KEY = "leadchecker_wycena_kreator_v1";
   const AUTO_ADVANCE_MS = 260;
@@ -654,6 +655,7 @@
       .map(item => ({
         name: String(item && item.nazwa || "").trim(),
         voivodeship: String(item && item.wojewodztwo || "").trim(),
+        county: String(item && item.powiat || "").trim(),
         normalizedName: normalizeSearchText(item && item.nazwa)
       }))
       .filter(item => item.name && item.normalizedName);
@@ -799,7 +801,7 @@
         name.className = "miejscowosc-opcja-nazwa";
         name.textContent = city.name;
         context.className = "miejscowosc-opcja-kontekst";
-        context.textContent = "woj. " + city.voivodeship;
+        context.textContent = (city.county && city.county !== city.name ? "pow. " + city.county + ", " : "") + "woj. " + city.voivodeship;
         option.append(name, context);
         option.addEventListener("pointerdown", event => {
           event.preventDefault();

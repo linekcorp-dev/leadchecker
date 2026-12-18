@@ -188,6 +188,25 @@ test("odtwarzanie stanu z sessionStorage odrzuca złe dane i cofa na brakujący 
   assert.strictEqual(kreator.restoreState({ step: 99, data: {} }).step, 1);
 });
 
+test("lista miast z TERYT obejmuje każde województwo kreatora, bez duplikatów", function () {
+  const miasta = require("../dane/miejscowosci_polska.json");
+  assert.ok(miasta.length >= 1000, "za mało miast: " + miasta.length);
+  const klucze = new Set();
+  miasta.forEach(function (m) {
+    assert.ok(m.nazwa && m.wojewodztwo && m.powiat, JSON.stringify(m));
+    const klucz = m.nazwa + "|" + m.wojewodztwo;
+    assert.ok(!klucze.has(klucz), "duplikat " + klucz);
+    klucze.add(klucz);
+  });
+  kreator.VOIVODESHIPS.forEach(function (woj) {
+    const wartosc = typeof woj === "string" ? woj : woj.value;
+    assert.ok(miasta.some(function (m) { return m.wojewodztwo === wartosc; }), wartosc);
+  });
+  ["Opole", "Warszawa", "Olsztyn", "Zakopane"].forEach(function (nazwa) {
+    assert.ok(miasta.some(function (m) { return m.nazwa === nazwa; }), nazwa);
+  });
+});
+
 let failed = 0;
 
 tests.forEach(function (item) {

@@ -7,7 +7,10 @@
     );
   }
 
-  const CITY_DATA_URL = "miejscowosci_polska.json";
+  // Ścieżka liczona od pliku skryptu, bo script.js ładują też strony w podkatalogach.
+  const CITY_DATA_URL = document.currentScript
+    ? new URL("../dane/miejscowosci_polska.json?v=teryt-2026", document.currentScript.src).href
+    : "dane/miejscowosci_polska.json?v=teryt-2026";
   const CITY_RESULTS_LIMIT = 8;
 
   function normalizeSearchText(value) {

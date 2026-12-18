@@ -293,7 +293,7 @@
         );
 
         const href =
-            "../wycena.html?" +
+            "../wycena?" +
             params.toString();
 
         links.forEach(

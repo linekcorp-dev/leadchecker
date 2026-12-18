@@ -1181,7 +1181,7 @@ script.addEventListener("error", function () {
         }
 
         window.location.href =
-          "wycena.html#estymator";
+          "wycena#estymator";
       }
     );
   }

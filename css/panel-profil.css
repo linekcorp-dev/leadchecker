@@ -1,0 +1,858 @@
+/* Mój profil – redesign (Proptech). Paleta: #0F172A / #1E293B, tło #F8FAFC,
+   ramki #E2E8F0, jeden akcent #2563EB (jak kreator /wycena), sukces #10B981. */
+
+.profil-strona {
+    --pp-granat: #0F172A;
+    --pp-grafit: #1E293B;
+    --pp-tekst-2: #64748B;
+    --pp-tlo: #F8FAFC;
+    --pp-ramka: #E2E8F0;
+    --pp-akcent: #2563EB;
+    --pp-akcent-ciemny: #1D4ED8;
+    --pp-akcent-tlo: #EFF6FF;
+    --pp-sukces: #10B981;
+
+    max-width: 1120px;
+    padding-bottom: 0;
+    color: var(--pp-granat);
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+body:has(.profil-strona) .panel-glowny {
+    background: #F8FAFC;
+}
+
+.profil-strona .profil-ukryte {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Nagłówek */
+.profil-strona .profil-naglowek {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.profil-okruszki {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: var(--pp-tekst-2);
+    font-size: 13px;
+}
+
+.profil-okruszki span:last-child {
+    color: var(--pp-granat);
+    font-weight: 600;
+}
+
+.profil-strona .profil-naglowek h1 {
+    margin: 0 0 6px;
+    color: var(--pp-granat);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.profil-strona .profil-naglowek p {
+    margin: 0;
+    color: var(--pp-tekst-2);
+    font-size: 14px;
+}
+
+/* Przyciski: jeden akcent */
+.profil-strona .profil-przycisk-glowny {
+    min-width: 0;
+    min-height: 42px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 10px;
+    color: #ffffff;
+    background: var(--pp-akcent);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    transition: background 0.15s ease;
+}
+
+.profil-strona .profil-przycisk-glowny:hover {
+    background: var(--pp-akcent-ciemny);
+}
+
+.profil-strona .profil-przycisk-glowny:focus-visible,
+.profil-strona button:focus-visible,
+.profil-strona a:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 2px;
+}
+
+/* Zakładki */
+.profil-zakladki {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--pp-ramka);
+    overflow-x: auto;
+}
+
+.profil-zakladka {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    color: var(--pp-tekst-2);
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.profil-zakladka:hover {
+    color: var(--pp-granat);
+}
+
+.profil-zakladka.aktywna {
+    color: var(--pp-akcent);
+    border-bottom-color: var(--pp-akcent);
+}
+
+.profil-zakladka-licznik {
+    padding: 2px 8px;
+    border-radius: 999px;
+    color: #047857;
+    background: #ECFDF5;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.profil-zakladka-panel {
+    display: grid;
+    gap: 20px;
+}
+
+.profil-zakladka-panel[hidden] {
+    display: none;
+}
+
+/* Karty */
+.profil-strona .profil-karta {
+    margin: 0;
+    padding: 24px;
+    border: 1px solid var(--pp-ramka);
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.profil-strona .profil-karta-naglowek {
+    margin-bottom: 18px;
+}
+
+.profil-strona .profil-karta-naglowek h2,
+.profil-strona .profil-match-naglowek h2 {
+    margin: 0 0 4px;
+    color: var(--pp-granat);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.profil-strona .profil-karta-naglowek p,
+.profil-strona .profil-match-naglowek p {
+    margin: 0;
+    color: var(--pp-tekst-2);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Wizytówka */
+.profil-wizytowka-tresc {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profil-strona .profil-logo-upload {
+    flex: 0 0 auto;
+}
+
+.profil-strona .profil-logo-wybierz {
+    position: relative;
+    display: block;
+    width: 96px;
+    height: 96px;
+    padding: 0;
+    border: 1px solid var(--pp-ramka);
+    border-radius: 14px;
+    background: var(--pp-tlo);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.profil-strona .profil-logo-wybierz:hover {
+    border-color: var(--pp-akcent);
+}
+
+.profil-strona .profil-logo-podglad {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: var(--pp-tekst-2);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.profil-strona .profil-logo-podglad img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.profil-strona .profil-logo-akcja {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 6px 0;
+    border: 0;
+    border-radius: 0;
+    color: #ffffff;
+    background: rgba(15, 23, 42, 0.72);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.profil-strona .profil-logo-wybierz:hover .profil-logo-akcja,
+.profil-strona .profil-logo-input:focus-visible + .profil-logo-wybierz .profil-logo-akcja {
+    opacity: 1;
+    transform: none;
+}
+
+@media (hover: none) {
+    .profil-strona .profil-logo-akcja {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.profil-wizytowka-info {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.profil-wizytowka-nazwa {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.profil-wizytowka-nazwa h3 {
+    margin: 0;
+    color: var(--pp-granat);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.profil-strona .profil-publiczny-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border: 0;
+    border-radius: 999px;
+    color: #047857;
+    background: #ECFDF5;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.profil-strona .profil-publiczny-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pp-sukces);
+}
+
+.profil-strona .profil-publiczny-status.nieaktywny {
+    color: var(--pp-tekst-2);
+    background: #F1F5F9;
+}
+
+.profil-strona .profil-publiczny-status.nieaktywny::before {
+    background: #94A3B8;
+}
+
+.profil-strona .profil-publiczny-karta {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 6px 12px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.profil-strona .profil-publiczny-karta[hidden] {
+    display: none;
+}
+
+.profil-strona .profil-publiczny-url {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--pp-tekst-2);
+    min-width: 0;
+    max-width: 100%;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.profil-kopiuj {
+    padding: 4px 10px;
+    border: 1px solid var(--pp-ramka);
+    border-radius: 8px;
+    color: var(--pp-grafit);
+    background: #ffffff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profil-kopiuj:hover {
+    border-color: var(--pp-akcent);
+    color: var(--pp-akcent);
+}
+
+.profil-wizytowka-podpowiedz {
+    color: #94A3B8;
+    font-size: 12px;
+}
+
+.profil-strona .profil-publiczny-przycisk {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    border: 1px solid var(--pp-ramka);
+    border-radius: 10px;
+    color: var(--pp-granat);
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.profil-strona .profil-publiczny-przycisk:hover {
+    border-color: var(--pp-granat);
+    background: var(--pp-tlo);
+}
+
+.profil-strona .profil-publiczny-przycisk[hidden] {
+    display: none;
+}
+
+/* Pola formularza */
+.profil-strona .profil-siatka {
+    gap: 16px 20px;
+    margin-bottom: 0;
+}
+
+.profil-strona .profil-pole label {
+    color: var(--pp-grafit);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profil-strona .profil-pole input,
+.profil-strona .profil-pole textarea,
+.profil-strona .profil-miejscowosc-dodawanie input {
+    min-height: 44px;
+    padding: 11px 14px;
+    border: 1px solid var(--pp-ramka);
+    border-radius: 10px;
+    color: var(--pp-granat);
+    background: #ffffff;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.profil-strona .profil-pole input:focus,
+.profil-strona .profil-pole textarea:focus {
+    outline: none;
+    border-color: var(--pp-akcent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.profil-strona .profil-pole input:disabled {
+    color: var(--pp-tekst-2);
+    background: var(--pp-tlo);
+}
+
+.profil-strona .profil-pole-pelne {
+    margin-top: 16px;
+}
+
+.profil-pole-stopka {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.profil-strona .profil-pole small {
+    color: #94A3B8;
+    font-size: 12px;
+}
+
+/* Obszar działania – pole z tagami */
+.profil-tagi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid var(--pp-ramka);
+    border-radius: 10px;
+    background: #ffffff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.profil-tagi:focus-within {
+    border-color: var(--pp-akcent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.profil-strona .profil-miejscowosci {
+    display: contents;
+}
+
+.profil-strona .profil-miejscowosc {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 6px 5px 12px;
+    border: 1px solid var(--pp-ramka);
+    border-radius: 999px;
+    color: var(--pp-grafit);
+    background: var(--pp-tlo);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profil-strona .profil-miejscowosc button {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: var(--pp-tekst-2);
+    background: transparent;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.profil-strona .profil-miejscowosc button:hover {
+    color: #ffffff;
+    background: var(--pp-grafit);
+}
+
+.profil-strona .profil-miejscowosc-dodawanie {
+    flex: 1 1 220px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+}
+
+.profil-strona .profil-miejscowosc-dodawanie input {
+    flex: 1 1 120px;
+    width: auto;
+    min-width: 0;
+    min-height: 34px;
+    padding: 6px 8px;
+    border: 0;
+    box-shadow: none;
+}
+
+.profil-strona .profil-miejscowosc-dodawanie input:focus {
+    outline: none;
+}
+
+.profil-strona .profil-miejscowosc-dodaj {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    color: var(--pp-akcent);
+    background: var(--pp-akcent-tlo);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.profil-strona .profil-miejscowosc-dodaj:hover {
+    color: #ffffff;
+    background: var(--pp-akcent);
+}
+
+.profil-strona .profil-miejscowosci-pusty {
+    margin: 10px 0 0;
+    color: #94A3B8;
+    font-size: 13px;
+}
+
+/* Perfect Match */
+.profil-strona .profil-match-naglowek {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 16px;
+}
+
+.profil-strona .profil-match-podsumowanie {
+    flex: 0 0 200px;
+    display: grid;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: right;
+}
+
+.profil-strona .profil-match-podsumowanie strong {
+    color: var(--pp-granat);
+    font-size: 15px;
+}
+
+.profil-strona .profil-match-podsumowanie span {
+    color: var(--pp-tekst-2);
+    font-size: 13px;
+}
+
+.profil-match-postep {
+    height: 6px;
+    border-radius: 999px;
+    background: #F1F5F9;
+    overflow: hidden;
+}
+
+.profil-match-postep span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--pp-akcent);
+    transition: width 0.25s ease;
+}
+
+.profil-strona .profil-match-skala {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 18px;
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--pp-tlo);
+    overflow-x: auto;
+}
+
+.profil-strona .profil-match-skala span {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--pp-tekst-2);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.profil-strona .profil-match-skala strong {
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--pp-ramka);
+    border-radius: 6px;
+    color: var(--pp-granat);
+    background: #ffffff;
+    font-size: 11px;
+}
+
+.profil-strona .profil-match-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.profil-strona .profil-match-ladowanie {
+    grid-column: 1 / -1;
+}
+
+.profil-strona .profil-match-element {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--pp-akcent);
+    border-radius: 12px;
+    background: #F5F9FF;
+    box-shadow: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.profil-strona .profil-match-element:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.profil-strona .profil-match-element.profil-match-nieaktywna {
+    border-color: var(--pp-ramka);
+    background: #ffffff;
+    opacity: 1;
+}
+
+.profil-strona .profil-match-element-gora {
+    display: block;
+    min-height: 0;
+    margin: 0;
+}
+
+/* Techniczne kody K01–K12 ukryte przed użytkownikiem. */
+.profil-strona .profil-match-id {
+    display: none;
+}
+
+.profil-strona .profil-match-element-tresc h3 {
+    margin: 0 0 2px;
+    color: var(--pp-granat);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.profil-strona .profil-match-element-tresc p {
+    margin: 0;
+    color: var(--pp-tekst-2);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.profil-strona .profil-match-sterowanie {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    align-self: stretch;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    justify-items: stretch;
+    align-items: stretch;
+    margin: auto 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.profil-strona .profil-match-poziomy {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    padding: 3px;
+    border-radius: 10px;
+    background: #F1F5F9;
+}
+
+.profil-strona .profil-match-poziom {
+    width: auto;
+    min-width: 0;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    color: var(--pp-tekst-2);
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.profil-strona .profil-match-poziom:hover {
+    color: var(--pp-granat);
+    background: #ffffff;
+    transform: none;
+}
+
+.profil-strona .profil-match-poziom.aktywny,
+.profil-strona .profil-match-poziom:first-child.aktywny {
+    color: #ffffff;
+    background: var(--pp-akcent);
+    border: 0;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);
+}
+
+.profil-strona .profil-match-poziom:first-child.aktywny {
+    color: var(--pp-granat);
+    background: #ffffff;
+}
+
+.profil-strona .profil-match-wybrany {
+    max-width: none;
+    min-height: 0;
+    text-align: left;
+    color: var(--pp-akcent);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profil-strona .profil-match-nieaktywna .profil-match-wybrany {
+    color: #94A3B8;
+}
+
+/* Przypięty pasek zapisu */
+.profil-zapis-pasek {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 14px 0 18px;
+    background: linear-gradient(to bottom, rgba(248, 250, 252, 0), #F8FAFC 30%);
+}
+
+.profil-strona .profil-komunikat {
+    border-radius: 10px;
+}
+
+.profil-strona .profil-zapis-stopka {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 14px 12px 18px;
+    border: 1px solid var(--pp-ramka);
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.profil-zapis-status {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+}
+
+.profil-zapis-status strong {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--pp-granat);
+    font-size: 14px;
+}
+
+.profil-zapis-status strong::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--pp-sukces);
+}
+
+.profil-zapis-status.niezapisane strong::before {
+    background: var(--pp-akcent);
+}
+
+.profil-zapis-status span {
+    color: var(--pp-tekst-2);
+    font-size: 12px;
+}
+
+.profil-strona .profil-zapisz {
+    min-height: 44px;
+}
+
+/* Mobile */
+@media (max-width: 860px) {
+    .profil-strona .profil-match-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .profil-strona .profil-match-naglowek {
+        flex-direction: column;
+    }
+
+    .profil-strona .profil-match-podsumowanie {
+        flex-basis: auto;
+        width: 100%;
+        text-align: left;
+    }
+}
+
+@media (max-width: 700px) {
+    .profil-strona .profil-naglowek {
+        align-items: flex-start;
+    }
+
+    .profil-strona .profil-zapisz-gora {
+        display: none;
+    }
+
+    .profil-strona .profil-karta {
+        padding: 18px;
+    }
+
+    .profil-wizytowka-tresc {
+        flex-wrap: wrap;
+    }
+
+    .profil-strona .profil-publiczny-przycisk {
+        width: 100%;
+        text-align: center;
+    }
+
+    .profil-zapis-status span {
+        display: none;
+    }
+}

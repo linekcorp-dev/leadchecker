@@ -48,7 +48,7 @@
 
     <link
         rel="stylesheet"
-        href="../css/profil-agencji.css?v=2"
+        href="../css/profil-agencji.css?v=3"
     >
 </head>
 
@@ -319,13 +319,68 @@
                         </div>
                     </div>
 
-                    <p class="wizytowka-kontakt-info" data-agencja-kontakt-info>
-                        Dane kontaktowe pokażemy po bezpłatnej wycenie. Twoje zgłoszenie trafi tylko do tego biura, bez telefonów od innych agencji.
-                    </p>
+                    <div class="wizytowka-krok" data-krok="start">
+                        <p class="wizytowka-kontakt-info" data-agencja-kontakt-info>
+                            Dane kontaktowe biura pokażemy po podaniu Twoich danych. Zgłoszenie trafi tylko do tego biura, bez telefonów od innych agencji.
+                        </p>
 
-                    <a href="../wycena.html" class="wizytowka-przycisk wizytowka-przycisk-pelny profil-agencji-odblokuj">
-                        Wyceń nieruchomość z tym biurem
-                    </a>
+                        <button type="button" class="wizytowka-przycisk wizytowka-przycisk-pelny" data-pokaz-formularz>
+                            Wyceń nieruchomość z tym biurem
+                        </button>
+                    </div>
+
+                    <form class="wizytowka-krok wizytowka-formularz" data-krok="formularz" novalidate hidden>
+                        <p class="wizytowka-kontakt-info">
+                            Zostaw kontakt, a od razu pokażemy Ci dane biura.
+                        </p>
+
+                        <label class="wizytowka-pole">
+                            <span>Twoje imię</span>
+                            <input type="text" name="imie" autocomplete="given-name" maxlength="80" required>
+                        </label>
+
+                        <label class="wizytowka-pole">
+                            <span>Twój numer telefonu</span>
+                            <input type="tel" name="telefon" autocomplete="tel" required data-telefon>
+                        </label>
+
+                        <label class="wizytowka-pole">
+                            <span>Twój e-mail</span>
+                            <input type="email" name="email" autocomplete="email" maxlength="200" required>
+                        </label>
+
+                        <label class="wizytowka-pole">
+                            <span>Dodatkowa wiadomość <em>(opcjonalnie)</em></span>
+                            <textarea name="wiadomosc" rows="3" maxlength="1000"></textarea>
+                        </label>
+
+                        <label class="wizytowka-zgoda">
+                            <input type="checkbox" name="zgoda" required>
+                            <span data-tresc-zgody>Wyrażam zgodę na przekazanie moich danych (imię, telefon, e-mail, wiadomość) temu biuru nieruchomości w celu kontaktu w sprawie mojej nieruchomości.</span>
+                        </label>
+
+                        <p class="wizytowka-rodo">
+                            Administratorem danych jest LeadChecker. Szczegóły w
+                            <a href="../polityka-prywatnosci.html" target="_blank" rel="noopener">polityce prywatności</a>.
+                        </p>
+
+                        <p class="wizytowka-blad-formularza" data-blad-formularza role="alert" hidden></p>
+
+                        <button type="submit" class="wizytowka-przycisk wizytowka-przycisk-pelny" data-wyslij>
+                            Skontaktuj się
+                        </button>
+
+                        <button type="button" class="wizytowka-link" data-anuluj>
+                            Anuluj
+                        </button>
+                    </form>
+
+                    <div class="wizytowka-krok wizytowka-sukces" data-krok="sukces" hidden>
+                        <strong>Dziękujemy! Dane biura są odblokowane.</strong>
+                        <p class="wizytowka-kontakt-info">
+                            Biuro otrzyma Twoje zgłoszenie i skontaktuje się z Tobą. Możesz też zadzwonić lub napisać od razu.
+                        </p>
+                    </div>
 
                     <small class="wizytowka-nip" data-agencja-nip hidden></small>
                 </aside>
@@ -343,6 +398,7 @@
 <script src="../js/supabase-config.js"></script>
 <script src="../js/script.js"></script>
 <script src="../js/nawigacja-auth.js"></script>
+<script src="../js/telefon.js"></script>
 <script src="../js/profil-agencji.js"></script>
 
 </body>

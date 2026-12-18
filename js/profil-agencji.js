@@ -77,10 +77,150 @@
         pusto.hidden = lista.length > 0;
     }
 
-    function linkWyceny() {
-        const parametry = new URLSearchParams();
-        parametry.set("agencja", slug);
-        return "../wycena.html?" + parametry.toString();
+    // ---------- Prośba o kontakt (formularz w karcie kontaktu) ----------
+
+    const KLUCZ_KONTAKTU = "leadchecker_kontakt_agencji_" + slug;
+    const WAZNOSC_KONTAKTU_MS = 30 * 24 * 60 * 60 * 1000;
+
+    function pokazKrok(nazwa) {
+        document.querySelectorAll(".wizytowka-krok").forEach((krok) => {
+            krok.hidden = krok.dataset.krok !== nazwa;
+        });
+    }
+
+    function zapamietajKontakt(dane) {
+        try {
+            localStorage.setItem(KLUCZ_KONTAKTU, JSON.stringify({
+                telefon: dane.telefon || "",
+                email: dane.email || "",
+                zapisano: Date.now()
+            }));
+        } catch (blad) {
+            // brak localStorage – kontakt pokażemy tylko w tej sesji
+        }
+    }
+
+    function odczytajZapamietanyKontakt() {
+        try {
+            const zapis = JSON.parse(localStorage.getItem(KLUCZ_KONTAKTU) || "null");
+
+            if (!zapis || Date.now() - Number(zapis.zapisano || 0) > WAZNOSC_KONTAKTU_MS) {
+                return null;
+            }
+
+            return zapis;
+        } catch (blad) {
+            return null;
+        }
+    }
+
+    function odslonKontakt(dane) {
+        renderujKontakt(dane, "");
+        pokazKrok("sukces");
+    }
+
+    function ustawFormularz(trybPodgladu) {
+        const formularz = $(".wizytowka-formularz");
+        const bladEl = $("[data-blad-formularza]");
+        const przycisk = $("[data-wyslij]");
+
+        if (window.telefonPL) {
+            window.telefonPL.podepnij(formularz.elements.telefon);
+        }
+
+        function pokazBladFormularza(tekst) {
+            bladEl.textContent = tekst;
+            bladEl.hidden = !tekst;
+        }
+
+        formularz.addEventListener("input", (event) => {
+            event.target.removeAttribute("aria-invalid");
+        });
+
+        formularz.addEventListener("change", (event) => {
+            event.target.removeAttribute("aria-invalid");
+        });
+
+        $("[data-pokaz-formularz]").addEventListener("click", () => {
+            pokazKrok("formularz");
+            formularz.elements.imie.focus();
+        });
+
+        $("[data-anuluj]").addEventListener("click", () => {
+            pokazBladFormularza("");
+            pokazKrok("start");
+        });
+
+        formularz.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            pokazBladFormularza("");
+
+            const pola = formularz.elements;
+            const telefon = window.telefonPL
+                ? window.telefonPL.formatuj(pola.telefon.value)
+                : pola.telefon.value.trim();
+
+            Array.from(pola).forEach((pole) => pole.removeAttribute("aria-invalid"));
+
+            const bledy = [];
+
+            if (pola.imie.value.trim().length < 2) {
+                bledy.push([pola.imie, "Podaj swoje imię."]);
+            }
+
+            if (!telefon) {
+                bledy.push([pola.telefon, "Podaj poprawny numer telefonu, np. +48 123 456 789."]);
+            }
+
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pola.email.value.trim())) {
+                bledy.push([pola.email, "Podaj poprawny adres e-mail."]);
+            }
+
+            if (!pola.zgoda.checked) {
+                bledy.push([pola.zgoda, "Zaznacz zgodę na przekazanie danych biuru."]);
+            }
+
+            if (bledy.length) {
+                bledy.forEach(([pole]) => pole.setAttribute("aria-invalid", "true"));
+                pokazBladFormularza(bledy[0][1]);
+                bledy[0][0].focus();
+                return;
+            }
+
+            if (trybPodgladu) {
+                pokazBladFormularza("To tylko podgląd. W trybie właściciela formularz nie wysyła danych.");
+                return;
+            }
+
+            przycisk.disabled = true;
+            przycisk.textContent = "Wysyłanie...";
+
+            const wynik = await klient.rpc("popros_o_kontakt_agencji", {
+                p_slug: slug,
+                p_imie: pola.imie.value.trim(),
+                p_telefon: telefon,
+                p_email: pola.email.value.trim(),
+                p_wiadomosc: pola.wiadomosc.value.trim(),
+                p_zgoda: true,
+                p_tresc_zgody: $("[data-tresc-zgody]").textContent.trim()
+            });
+
+            przycisk.disabled = false;
+            przycisk.textContent = "Skontaktuj się";
+
+            if (wynik.error || !wynik.data) {
+                console.error("Prośba o kontakt nie została zapisana:", wynik.error);
+                pokazBladFormularza(
+                    (wynik.error && /Zbyt wiele/.test(wynik.error.message || ""))
+                        ? "Zbyt wiele prób. Spróbuj ponownie za godzinę."
+                        : "Nie udało się wysłać. Sprawdź dane i spróbuj ponownie."
+                );
+                return;
+            }
+
+            zapamietajKontakt(wynik.data);
+            odslonKontakt(wynik.data);
+        });
     }
 
     // ---------- Render ----------
@@ -156,6 +296,7 @@
         }
 
         kontener.replaceChildren();
+        kontener.classList.add("odblokowane");
 
         function pole(etykieta, wartosc, href) {
             const link = document.createElement("a");
@@ -389,6 +530,7 @@
             "Dziękujemy za wycenę. Biuro ma Twoje zgłoszenie i skontaktuje się z Tobą."
         );
         renderujOgloszenia(wynik.data.ogloszenia);
+        pokazKrok("sukces");
         document.body.classList.add("profil-agencji-ma-dostep");
     }
 
@@ -424,12 +566,6 @@
     // ---------- Akcje ----------
 
     function ustawPrzyciski() {
-        document.querySelectorAll(".profil-agencji-odblokuj").forEach((link) => {
-            link.href = linkWyceny();
-            link.target = "_blank";
-            link.rel = "noopener";
-        });
-
         const kopiuj = $("[data-wizytowka-kopiuj]");
         const adres = window.location.origin + "/agencja/profil.html?slug=" + slug;
 
@@ -489,6 +625,8 @@
         ustawTagi($("[data-agencja-specjalizacje]"), $("[data-agencja-specjalizacje-pusto]"), profil.specjalizacje || []);
         ustawTagi($("[data-agencja-miasta]"), $("[data-agencja-miasta-pusto]"), profil.miejscowosci || []);
 
+        ustawFormularz(Boolean(podglad));
+
         if (podglad) {
             renderujPodglad(podglad.publiczny && Boolean(profilPubliczny));
             renderujKontakt(
@@ -499,9 +637,20 @@
 
         pokazTresc();
 
+        if (podglad) {
+            return;
+        }
+
+        const zapamietany = odczytajZapamietanyKontakt();
+
+        if (zapamietany) {
+            odslonKontakt(zapamietany);
+            return;
+        }
+
         const dostep = odczytajDostep();
 
-        if (!podglad && dostep) {
+        if (dostep) {
             await odblokujProfil(dostep.token);
         }
     }

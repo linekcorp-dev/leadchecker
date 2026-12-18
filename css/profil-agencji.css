@@ -515,3 +515,121 @@ a.wizytowka-kontakt-pole:hover {
         padding: 18px;
     }
 }
+
+/* Formularz prośby o kontakt */
+.wizytowka-krok {
+    display: grid;
+    gap: 12px;
+}
+
+.wizytowka-pole {
+    display: grid;
+    gap: 6px;
+}
+
+.wizytowka-pole span {
+    color: var(--w-grafit);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.wizytowka-pole em {
+    color: #94A3B8;
+    font-style: normal;
+    font-weight: 500;
+}
+
+.wizytowka-pole input,
+.wizytowka-pole textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--w-ramka);
+    border-radius: 10px;
+    color: var(--w-granat);
+    background: #ffffff;
+    font: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.wizytowka-pole input:focus,
+.wizytowka-pole textarea:focus {
+    outline: none;
+    border-color: var(--w-akcent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.wizytowka-pole input[aria-invalid="true"] {
+    border-color: #DC2626;
+}
+
+.wizytowka-zgoda {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--w-grafit);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.wizytowka-zgoda input {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    accent-color: var(--w-akcent);
+}
+
+.wizytowka-rodo {
+    margin: 0;
+    color: #94A3B8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.wizytowka-rodo a {
+    color: var(--w-tekst-2);
+}
+
+.wizytowka-blad-formularza {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: #B91C1C;
+    background: #FEF2F2;
+    font-size: 13px;
+}
+
+.wizytowka-link {
+    justify-self: center;
+    padding: 4px 8px;
+    border: 0;
+    color: var(--w-tekst-2);
+    background: none;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.wizytowka-link:hover {
+    color: var(--w-granat);
+}
+
+.wizytowka-przycisk:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.wizytowka-sukces strong {
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: #047857;
+    background: #ECFDF5;
+    font-size: 14px;
+}
+
+.wizytowka-kontakt-dane.odblokowane .wizytowka-kontakt-pole {
+    border-color: #A7F3D0;
+    background: #ffffff;
+}

@@ -49,9 +49,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         "profil-miejscowosci-pusty"
     );
 
-    const datalistMiejscowosci = document.getElementById(
+    const listaPodpowiedzi = document.getElementById(
         "profil-lista-miejscowosci"
     );
+
+    const obszar = window.obszarDzialania;
 
     const komunikat = document.getElementById(
         "profil-komunikat"
@@ -82,6 +84,9 @@ const przyciskPubliczny = document.getElementById(
 
     let miejscowosci = [];
     let miejscowosciZBazy = [];
+    let bazaMiast = [];
+    let podpowiedzi = [];
+    let aktywnaPodpowiedz = -1;
 
     let uslugiLegacy = [];
     let matchKategorie = [];
@@ -369,7 +374,7 @@ const przyciskPubliczny = document.getElementById(
 
             usun.setAttribute(
                 "aria-label",
-                `Usuń miejscowość ${miejscowosc}`
+                `Usuń obszar ${miejscowosc}`
             );
 
             usun.addEventListener("click", () => {
@@ -391,14 +396,14 @@ const przyciskPubliczny = document.getElementById(
         });
     }
 
-    function dodajMiejscowosc() {
-        const nowaMiejscowosc = normalizujMiejscowosc(
-            poleMiejscowosc.value
+    function dodajMiejscowosc(wartosc) {
+        const nowaMiejscowosc = obszar.ujednolic(
+            wartosc || poleMiejscowosc.value
         );
 
         if (nowaMiejscowosc.length < 2) {
             pokazKomunikat(
-                "Podaj poprawną nazwę miejscowości.",
+                "Podaj nazwę miejscowości, województwo albo całą Polskę.",
                 "blad"
             );
 
@@ -413,29 +418,146 @@ const przyciskPubliczny = document.getElementById(
 
         if (juzIstnieje) {
             pokazKomunikat(
-                "Ta miejscowość jest już dodana.",
+                "Ten obszar jest już dodany.",
                 "blad"
             );
 
             return;
         }
 
-        if (miejscowosci.length >= 20) {
+        const szerszyObszar = obszar.obejmuje(
+            miejscowosci,
+            nowaMiejscowosc,
+            bazaMiast
+        );
+
+        if (szerszyObszar) {
             pokazKomunikat(
-                "Możesz dodać maksymalnie 20 miejscowości.",
+                `„${nowaMiejscowosc}” zawiera się już w obszarze „${szerszyObszar}”. Usuń go, jeśli chcesz zawęzić obszar działania.`,
                 "blad"
             );
 
             return;
         }
 
-        miejscowosci.push(nowaMiejscowosc);
+        const noweObszary = obszar.dodaj(
+            miejscowosci,
+            nowaMiejscowosc,
+            bazaMiast
+        );
+
+        if (noweObszary.length > 20) {
+            pokazKomunikat(
+                "Możesz dodać maksymalnie 20 obszarów.",
+                "blad"
+            );
+
+            return;
+        }
+
+        miejscowosci = noweObszary;
 
         poleMiejscowosc.value = "";
+
+        zamknijPodpowiedzi();
 
         komunikat.hidden = true;
 
         renderujMiejscowosci();
+
+        // Wybór z listy nie wywołuje zdarzenia pola, a pasek zapisu go potrzebuje.
+        poleMiejscowosc.dispatchEvent(
+            new Event("change", { bubbles: true })
+        );
+    }
+
+    function zamknijPodpowiedzi() {
+        aktywnaPodpowiedz = -1;
+        listaPodpowiedzi.hidden = true;
+        poleMiejscowosc.setAttribute("aria-expanded", "false");
+        poleMiejscowosc.removeAttribute("aria-activedescendant");
+    }
+
+    function ustawAktywnaPodpowiedz(indeks) {
+        const opcje = Array.from(listaPodpowiedzi.children);
+
+        aktywnaPodpowiedz = (indeks + opcje.length) % opcje.length;
+
+        opcje.forEach((opcja, i) => {
+            const aktywna = i === aktywnaPodpowiedz;
+
+            opcja.classList.toggle("aktywna", aktywna);
+            opcja.setAttribute("aria-selected", String(aktywna));
+        });
+
+        const aktywnaOpcja = opcje[aktywnaPodpowiedz];
+
+        poleMiejscowosc.setAttribute("aria-activedescendant", aktywnaOpcja.id);
+        aktywnaOpcja.scrollIntoView({ block: "nearest" });
+    }
+
+    function pokazPodpowiedzi() {
+        const wybrane = new Set(miejscowosci.map(kluczMiejscowosci));
+
+        podpowiedzi = obszar
+            .podpowiedzi(bazaMiast, poleMiejscowosc.value)
+            .filter((opcja) => !wybrane.has(kluczMiejscowosci(opcja.wartosc)));
+
+        zamknijPodpowiedzi();
+        listaPodpowiedzi.replaceChildren();
+
+        if (!podpowiedzi.length) {
+            return;
+        }
+
+        podpowiedzi.forEach((podpowiedz, indeks) => {
+            const opcja = document.createElement("button");
+            const nazwaOpcji = document.createElement("span");
+            const kontekst = document.createElement("span");
+
+            opcja.type = "button";
+            opcja.tabIndex = -1;
+            opcja.id = `profil-podpowiedz-${indeks}`;
+            opcja.className = "profil-podpowiedz";
+            opcja.classList.toggle("region", podpowiedz.region);
+            opcja.setAttribute("role", "option");
+            opcja.setAttribute("aria-selected", "false");
+
+            nazwaOpcji.className = "profil-podpowiedz-nazwa";
+            nazwaOpcji.textContent = podpowiedz.nazwa;
+
+            kontekst.className = "profil-podpowiedz-kontekst";
+            kontekst.textContent = podpowiedz.kontekst;
+
+            opcja.append(nazwaOpcji, kontekst);
+
+            // Pole zachowuje fokus; "click" pozwala przewijać listę palcem.
+            opcja.addEventListener("mousedown", (event) => {
+                event.preventDefault();
+            });
+
+            opcja.addEventListener("click", () => {
+                dodajMiejscowosc(podpowiedz.wartosc);
+            });
+
+            listaPodpowiedzi.appendChild(opcja);
+        });
+
+        listaPodpowiedzi.hidden = false;
+        listaPodpowiedzi.scrollTop = 0;
+
+        // Na dole ekranu jest przypięty pasek zapisu: gdy brakuje miejsca, lista otwiera się w górę.
+        const pole = listaPodpowiedzi.parentElement.getBoundingClientRect();
+        const pasek = przycisk.parentElement.getBoundingClientRect();
+        const miejscePod = Math.min(window.innerHeight, pasek.top) - pole.bottom;
+
+        listaPodpowiedzi.classList.toggle(
+            "w-gore",
+            miejscePod < listaPodpowiedzi.offsetHeight + 8 &&
+            pole.top > miejscePod
+        );
+
+        poleMiejscowosc.setAttribute("aria-expanded", "true");
     }
 
     function renderujProfilPubliczny() {
@@ -588,52 +710,12 @@ const przyciskPubliczny = document.getElementById(
                 return;
             }
 
-            const dane = await odpowiedz.json();
+            bazaMiast = obszar.przygotujMiasta(await odpowiedz.json());
 
-            if (!Array.isArray(dane)) {
-                return;
+            // Ktoś mógł zacząć pisać, zanim baza się wczytała.
+            if (document.activeElement === poleMiejscowosc) {
+                pokazPodpowiedzi();
             }
-
-            const nazwy = dane
-                .map((element) => {
-                    if (typeof element === "string") {
-                        return element;
-                    }
-
-                    if (
-                        element &&
-                        typeof element === "object"
-                    ) {
-                        return (
-                            element.miejscowosc ||
-                            element.nazwa ||
-                            element.name ||
-                            element.city ||
-                            ""
-                        );
-                    }
-
-                    return "";
-                })
-                .map(normalizujMiejscowosc)
-                .filter(Boolean);
-
-            const unikalne = Array.from(
-                new Set(nazwy)
-            );
-
-            const fragment =
-                document.createDocumentFragment();
-
-            unikalne.forEach((nazwaMiejscowosci) => {
-                const opcja = document.createElement("option");
-
-                opcja.value = nazwaMiejscowosci;
-
-                fragment.appendChild(opcja);
-            });
-
-            datalistMiejscowosci.appendChild(fragment);
         } catch (error) {
             console.warn(
                 "Nie udało się pobrać podpowiedzi miejscowości.",
@@ -875,18 +957,56 @@ const przyciskPubliczny = document.getElementById(
 
     przyciskDodajMiejscowosc.addEventListener(
         "click",
-        dodajMiejscowosc
+        () => dodajMiejscowosc()
     );
+
+    poleMiejscowosc.addEventListener("input", pokazPodpowiedzi);
+    poleMiejscowosc.addEventListener("focus", pokazPodpowiedzi);
+    poleMiejscowosc.addEventListener("click", () => {
+        if (listaPodpowiedzi.hidden) {
+            pokazPodpowiedzi();
+        }
+    });
+    poleMiejscowosc.addEventListener("blur", zamknijPodpowiedzi);
 
     poleMiejscowosc.addEventListener(
         "keydown",
         (event) => {
+            const otwarta = !listaPodpowiedzi.hidden;
+
+            if (event.key === "Escape") {
+                zamknijPodpowiedzi();
+                return;
+            }
+
+            if (
+                otwarta &&
+                (event.key === "ArrowDown" || event.key === "ArrowUp")
+            ) {
+                event.preventDefault();
+
+                if (event.key === "ArrowDown") {
+                    ustawAktywnaPodpowiedz(aktywnaPodpowiedz + 1);
+                } else {
+                    ustawAktywnaPodpowiedz(
+                        aktywnaPodpowiedz < 0 ? -1 : aktywnaPodpowiedz - 1
+                    );
+                }
+
+                return;
+            }
+
             if (event.key !== "Enter") {
                 return;
             }
 
             event.preventDefault();
-            dodajMiejscowosc();
+
+            dodajMiejscowosc(
+                otwarta && aktywnaPodpowiedz >= 0
+                    ? podpowiedzi[aktywnaPodpowiedz].wartosc
+                    : ""
+            );
         }
     );
 
@@ -954,7 +1074,7 @@ const przyciskPubliczny = document.getElementById(
 
             if (miejscowosci.length === 0) {
                 pokazKomunikat(
-                    "Dodaj przynajmniej jedną miejscowość działania.",
+                    "Dodaj przynajmniej jeden obszar działania.",
                     "blad"
                 );
 

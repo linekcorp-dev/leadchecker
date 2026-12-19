@@ -1,25 +1,25 @@
-/* Mój profil – redesign (Proptech). Paleta: #0F172A / #1E293B, tło #F8FAFC,
-   ramki #E2E8F0, jeden akcent #2563EB (jak kreator /wycena), sukces #10B981. */
+/* Mój profil – redesign (Proptech). Paleta: var(--ds-granat) / var(--ds-grafit), tło var(--ds-tlo),
+   ramki var(--ds-ramka), jeden akcent var(--ds-akcent) (jak kreator /wycena), sukces var(--ds-sukces). */
 
 .profil-strona {
-    --pp-granat: #0F172A;
-    --pp-grafit: #1E293B;
-    --pp-tekst-2: #64748B;
-    --pp-tlo: #F8FAFC;
-    --pp-ramka: #E2E8F0;
-    --pp-akcent: #2563EB;
-    --pp-akcent-ciemny: #1D4ED8;
-    --pp-akcent-tlo: #EFF6FF;
-    --pp-sukces: #10B981;
+    --pp-granat: var(--ds-granat);
+    --pp-grafit: var(--ds-grafit);
+    --pp-tekst-2: var(--ds-tekst-3);
+    --pp-tlo: var(--ds-tlo);
+    --pp-ramka: var(--ds-ramka);
+    --pp-akcent: var(--ds-akcent);
+    --pp-akcent-ciemny: var(--ds-akcent-ciemny);
+    --pp-akcent-tlo: var(--ds-akcent-tlo);
+    --pp-sukces: var(--ds-sukces);
 
     max-width: 1120px;
     padding-bottom: 0;
     color: var(--pp-granat);
-    font-family: Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    font-family: var(--ds-font);
 }
 
 body:has(.profil-strona) .panel-glowny {
-    background: #F8FAFC;
+    background: var(--ds-tlo);
 }
 
 .profil-strona .profil-ukryte {
@@ -74,7 +74,7 @@ body:has(.profil-strona) .panel-glowny {
     padding: 0 20px;
     border: 0;
     border-radius: 10px;
-    color: #ffffff;
+    color: #FFFFFF;
     background: var(--pp-akcent);
     font: inherit;
     font-size: 14px;
@@ -133,8 +133,8 @@ body:has(.profil-strona) .panel-glowny {
 .profil-zakladka-licznik {
     padding: 2px 8px;
     border-radius: 999px;
-    color: #047857;
-    background: #ECFDF5;
+    color: var(--ds-sukces-tekst);
+    background: var(--ds-sukces-tlo);
     font-size: 12px;
     font-weight: 700;
 }
@@ -154,7 +154,7 @@ body:has(.profil-strona) .panel-glowny {
     padding: 24px;
     border: 1px solid var(--pp-ramka);
     border-radius: 14px;
-    background: #ffffff;
+    background: #FFFFFF;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
@@ -214,7 +214,7 @@ body:has(.profil-strona) .panel-glowny {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #ffffff;
+    background: #FFFFFF;
     color: var(--pp-tekst-2);
     font-size: 12px;
     font-weight: 700;
@@ -232,7 +232,7 @@ body:has(.profil-strona) .panel-glowny {
     padding: 6px 0;
     border: 0;
     border-radius: 0;
-    color: #ffffff;
+    color: #FFFFFF;
     background: rgba(15, 23, 42, 0.72);
     font-size: 11px;
     font-weight: 600;
@@ -283,8 +283,8 @@ body:has(.profil-strona) .panel-glowny {
     padding: 3px 10px;
     border: 0;
     border-radius: 999px;
-    color: #047857;
-    background: #ECFDF5;
+    color: var(--ds-sukces-tekst);
+    background: var(--ds-sukces-tlo);
     font-size: 12px;
     font-weight: 700;
 }
@@ -299,11 +299,11 @@ body:has(.profil-strona) .panel-glowny {
 
 .profil-strona .profil-publiczny-status.nieaktywny {
     color: var(--pp-tekst-2);
-    background: #F1F5F9;
+    background: var(--ds-neutral-tlo);
 }
 
 .profil-strona .profil-publiczny-status.nieaktywny::before {
-    background: #94A3B8;
+    background: var(--ds-tekst-4);
 }
 
 .profil-strona .profil-publiczny-karta {
@@ -341,7 +341,7 @@ body:has(.profil-strona) .panel-glowny {
     border: 1px solid var(--pp-ramka);
     border-radius: 8px;
     color: var(--pp-grafit);
-    background: #ffffff;
+    background: #FFFFFF;
     font: inherit;
     font-size: 12px;
     font-weight: 600;
@@ -354,7 +354,7 @@ body:has(.profil-strona) .panel-glowny {
 }
 
 .profil-wizytowka-podpowiedz {
-    color: #94A3B8;
+    color: var(--ds-tekst-4);
     font-size: 12px;
 }
 
@@ -364,7 +364,7 @@ body:has(.profil-strona) .panel-glowny {
     border: 1px solid var(--pp-ramka);
     border-radius: 10px;
     color: var(--pp-granat);
-    background: #ffffff;
+    background: #FFFFFF;
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
@@ -400,7 +400,7 @@ body:has(.profil-strona) .panel-glowny {
     border: 1px solid var(--pp-ramka);
     border-radius: 10px;
     color: var(--pp-granat);
-    background: #ffffff;
+    background: #FFFFFF;
     font: inherit;
     font-size: 14px;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -429,12 +429,13 @@ body:has(.profil-strona) .panel-glowny {
 }
 
 .profil-strona .profil-pole small {
-    color: #94A3B8;
+    color: var(--ds-tekst-4);
     font-size: 12px;
 }
 
 /* Obszar działania – pole z tagami */
 .profil-tagi {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -442,7 +443,7 @@ body:has(.profil-strona) .panel-glowny {
     padding: 8px;
     border: 1px solid var(--pp-ramka);
     border-radius: 10px;
-    background: #ffffff;
+    background: #FFFFFF;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -482,7 +483,7 @@ body:has(.profil-strona) .panel-glowny {
 }
 
 .profil-strona .profil-miejscowosc button:hover {
-    color: #ffffff;
+    color: #FFFFFF;
     background: var(--pp-grafit);
 }
 
@@ -524,14 +525,75 @@ body:has(.profil-strona) .panel-glowny {
 }
 
 .profil-strona .profil-miejscowosc-dodaj:hover {
-    color: #ffffff;
+    color: #FFFFFF;
     background: var(--pp-akcent);
 }
 
 .profil-strona .profil-miejscowosci-pusty {
     margin: 10px 0 0;
-    color: #94A3B8;
+    color: var(--ds-tekst-4);
     font-size: 13px;
+}
+
+/* Lista podpowiedzi obszaru (jak pole miasta w kreatorze /wycena) */
+.profil-podpowiedzi {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 264px;
+    overflow-y: auto;
+    padding: 4px;
+    border: 1px solid var(--pp-ramka);
+    border-radius: var(--ds-radius);
+    background: var(--ds-karta);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+}
+
+.profil-podpowiedzi.w-gore {
+    top: auto;
+    bottom: calc(100% + 4px);
+}
+
+.profil-podpowiedzi[hidden] {
+    display: none;
+}
+
+.profil-podpowiedz {
+    display: flex;
+    width: 100%;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: var(--ds-radius-sm);
+    color: var(--pp-granat);
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.profil-podpowiedz:hover,
+.profil-podpowiedz.aktywna {
+    background: var(--pp-akcent-tlo);
+}
+
+.profil-podpowiedz-nazwa {
+    font-weight: 500;
+}
+
+.profil-podpowiedz.region .profil-podpowiedz-nazwa {
+    font-weight: 600;
+}
+
+.profil-podpowiedz-kontekst {
+    color: var(--pp-tekst-2);
+    font-size: 12px;
+    text-align: right;
 }
 
 /* Perfect Match */
@@ -566,7 +628,7 @@ body:has(.profil-strona) .panel-glowny {
 .profil-match-postep {
     height: 6px;
     border-radius: 999px;
-    background: #F1F5F9;
+    background: var(--ds-neutral-tlo);
     overflow: hidden;
 }
 
@@ -615,7 +677,7 @@ body:has(.profil-strona) .panel-glowny {
     border: 1px solid var(--pp-ramka);
     border-radius: 6px;
     color: var(--pp-granat);
-    background: #ffffff;
+    background: #FFFFFF;
     font-size: 11px;
 }
 
@@ -636,7 +698,7 @@ body:has(.profil-strona) .panel-glowny {
     padding: 14px 16px;
     border: 1px solid var(--pp-akcent);
     border-radius: 12px;
-    background: #F5F9FF;
+    background: var(--ds-akcent-tlo);
     box-shadow: none;
     transition: border-color 0.15s ease, background 0.15s ease;
 }
@@ -648,7 +710,7 @@ body:has(.profil-strona) .panel-glowny {
 
 .profil-strona .profil-match-element.profil-match-nieaktywna {
     border-color: var(--pp-ramka);
-    background: #ffffff;
+    background: #FFFFFF;
     opacity: 1;
 }
 
@@ -698,7 +760,7 @@ body:has(.profil-strona) .panel-glowny {
     gap: 0;
     padding: 3px;
     border-radius: 10px;
-    background: #F1F5F9;
+    background: var(--ds-neutral-tlo);
 }
 
 .profil-strona .profil-match-poziom {
@@ -720,13 +782,13 @@ body:has(.profil-strona) .panel-glowny {
 
 .profil-strona .profil-match-poziom:hover {
     color: var(--pp-granat);
-    background: #ffffff;
+    background: #FFFFFF;
     transform: none;
 }
 
 .profil-strona .profil-match-poziom.aktywny,
 .profil-strona .profil-match-poziom:first-child.aktywny {
-    color: #ffffff;
+    color: #FFFFFF;
     background: var(--pp-akcent);
     border: 0;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);
@@ -734,7 +796,7 @@ body:has(.profil-strona) .panel-glowny {
 
 .profil-strona .profil-match-poziom:first-child.aktywny {
     color: var(--pp-granat);
-    background: #ffffff;
+    background: #FFFFFF;
 }
 
 .profil-strona .profil-match-wybrany {
@@ -747,7 +809,7 @@ body:has(.profil-strona) .panel-glowny {
 }
 
 .profil-strona .profil-match-nieaktywna .profil-match-wybrany {
-    color: #94A3B8;
+    color: var(--ds-tekst-4);
 }
 
 /* Przypięty pasek zapisu */
@@ -759,7 +821,7 @@ body:has(.profil-strona) .panel-glowny {
     gap: 10px;
     margin-top: 20px;
     padding: 14px 0 18px;
-    background: linear-gradient(to bottom, rgba(248, 250, 252, 0), #F8FAFC 30%);
+    background: linear-gradient(to bottom, rgba(248, 250, 252, 0), var(--ds-tlo) 30%);
 }
 
 .profil-strona .profil-komunikat {
@@ -774,7 +836,7 @@ body:has(.profil-strona) .panel-glowny {
     padding: 12px 14px 12px 18px;
     border: 1px solid var(--pp-ramka);
     border-radius: 14px;
-    background: #ffffff;
+    background: #FFFFFF;
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
 

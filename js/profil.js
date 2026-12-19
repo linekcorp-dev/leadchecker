@@ -140,6 +140,53 @@ const przyciskPubliczny = document.getElementById(
             `${aktywne} / ${matchKategorie.length || 12}`;
     }
 
+    // Budżet punktów Perfect Match (js/budzet-match.js): pasek + blokada cyfr.
+    const budzetKontener = document.getElementById(
+        "profil-match-budzet"
+    );
+
+    const pasekBudzetu =
+        window.BudzetMatch && budzetKontener
+            ? window.BudzetMatch.utworzPasek(budzetKontener)
+            : null;
+
+    function stanBudzetuMatch() {
+        return window.BudzetMatch.policz(
+            matchKategorie.map((kategoria) => kategoria.poziom)
+        );
+    }
+
+    function odswiezBudzetMatch() {
+        if (!pasekBudzetu || !listaMatch) {
+            return;
+        }
+
+        const stan = stanBudzetuMatch();
+
+        pasekBudzetu.odswiez(stan);
+
+        matchKategorie.forEach((kategoria) => {
+            const karta = listaMatch.querySelector(
+                `[data-match-id="${kategoria.id}"]`
+            );
+
+            if (!karta) {
+                return;
+            }
+
+            karta
+                .querySelectorAll(".profil-match-poziom")
+                .forEach((przyciskPoziomu) => {
+                    przyciskPoziomu.disabled =
+                        !window.BudzetMatch.czyDozwolony(
+                            stan,
+                            kategoria.poziom,
+                            Number(przyciskPoziomu.dataset.poziom)
+                        );
+                });
+        });
+    }
+
     function ustawPoziomMatch(idKategorii, poziom) {
         const kategoria = matchKategorie.find(
             (element) => element.id === idKategorii
@@ -193,6 +240,7 @@ const przyciskPubliczny = document.getElementById(
         );
 
         aktualizujLicznikMatch();
+        odswiezBudzetMatch();
     }
 
     function renderujMatchKategorie() {
@@ -350,6 +398,7 @@ const przyciskPubliczny = document.getElementById(
         listaMatch.appendChild(fragment);
 
         aktualizujLicznikMatch();
+        odswiezBudzetMatch();
     }
 
     function renderujMiejscowosci() {
@@ -1090,6 +1139,20 @@ const przyciskPubliczny = document.getElementById(
                 return;
             }
 
+            if (
+                window.BudzetMatch &&
+                window.BudzetMatch.czyPrzekroczony(stanBudzetuMatch())
+            ) {
+                pokazKomunikat(
+                    window.BudzetMatch.komunikatPrzekroczenia(
+                        stanBudzetuMatch()
+                    ),
+                    "blad"
+                );
+
+                return;
+            }
+
             przycisk.disabled = true;
             przycisk.textContent = "Zapisywanie...";
 
@@ -1166,4 +1229,4 @@ const przyciskPubliczny = document.getElementById(
             "blad"
         );
     }
-});
+});

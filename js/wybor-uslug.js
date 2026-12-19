@@ -1,5 +1,5 @@
-// Komponent wyboru usług agencji: 3 grupy, do 3 "★ Główne" (primary)
-// i do 3 "+ Dodatkowe" (secondary).
+// Komponent wyboru usług agencji: 3 grupy, do 3 "★ Główne" (primary, ocena 5)
+// i "+ Dodatkowe" (secondary, ocena 3) w budżecie 28 pkt (js/budzet-match.js).
 // Kliknięcie przełącza: brak → ★ Główne → + Dodatkowe → brak
 // (pomija poziom, którego limit jest już wyczerpany).
 window.utworzWyborUslug = function (kontener, opcje) {
@@ -7,7 +7,9 @@ window.utworzWyborUslug = function (kontener, opcje) {
         {
             slownik: window.SLOWNIK_MATCH,
             limitGlownych: 3,
-            limitDodatkowych: 3,
+            limitDodatkowych: 12,
+            punktyGlowne: 5,
+            punktyDodatkowe: 3,
             wybrane: {},
             poZmianie: null
         },
@@ -30,6 +32,36 @@ window.utworzWyborUslug = function (kontener, opcje) {
         ).length;
     }
 
+    const budzet = window.BudzetMatch || null;
+
+    function punktyZa(priorytet) {
+        if (priorytet === "primary") {
+            return ustawienia.punktyGlowne;
+        }
+
+        return priorytet === "secondary" ? ustawienia.punktyDodatkowe : 0;
+    }
+
+    function stanBudzetu() {
+        if (budzet) {
+            return budzet.policz(Object.values(stan).map(punktyZa));
+        }
+
+        return { punkty: 0, glowne: policz("primary") };
+    }
+
+    function miesciSieWBudzecie(obecny, kandydat) {
+        if (!budzet) {
+            return true;
+        }
+
+        return budzet.czyDozwolony(
+            stanBudzetu(),
+            punktyZa(obecny),
+            punktyZa(kandydat)
+        );
+    }
+
     function nastepnyStan(obecny) {
         const kolejnosc = [null, "primary", "secondary"];
         let indeks = kolejnosc.indexOf(obecny || null);
@@ -48,7 +80,10 @@ window.utworzWyborUslug = function (kontener, opcje) {
                     ? ustawienia.limitGlownych
                     : ustawienia.limitDodatkowych;
 
-            if (policz(kandydat) < limit) {
+            if (
+                policz(kandydat) < limit &&
+                miesciSieWBudzecie(obecny, kandydat)
+            ) {
                 return kandydat;
             }
         }
@@ -85,6 +120,15 @@ window.utworzWyborUslug = function (kontener, opcje) {
     liczniki.append(licznikGlowne, licznikDodatkowe);
     naglowek.append(tekst, liczniki);
     kontener.appendChild(naglowek);
+
+    // Pasek budżetu: X / 28 pkt i Y / 3 głównych.
+    let pasekBudzetu = null;
+
+    if (budzet) {
+        liczniki.style.display = "none";
+        pasekBudzetu = budzet.utworzPasek(null);
+        kontener.appendChild(pasekBudzetu.element);
+    }
 
     const przyciski = {};
 
@@ -151,6 +195,7 @@ window.utworzWyborUslug = function (kontener, opcje) {
             glowne === ustawienia.limitGlownych
         );
 
+
         Object.keys(przyciski).forEach((kod) => {
             const przycisk = przyciski[kod];
             const priorytet = stan[kod] || null;
@@ -182,7 +227,18 @@ window.utworzWyborUslug = function (kontener, opcje) {
                 "aria-pressed",
                 priorytet ? "true" : "false"
             );
+
+            // Niewybrany chip, którego nie da się już dodać (limit), jest zablokowany.
+            przycisk.disabled = !priorytet && !nastepnyStan(null);
         });
+
+        if (pasekBudzetu) {
+            pasekBudzetu.odswiez(stanBudzetu(), {
+                brakMiejsca: Object.values(przyciski).some(
+                    (przycisk) => przycisk.disabled
+                ) && policz("primary") > 0
+            });
+        }
 
         if (typeof ustawienia.poZmianie === "function") {
             ustawienia.poZmianie(pobierzWybor());

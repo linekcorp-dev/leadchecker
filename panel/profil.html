@@ -437,8 +437,8 @@
                                 <h2>Obszar działania</h2>
 
                                 <p>
-                                    Miejscowości, w których Twoja agencja
-                                    obsługuje właścicieli nieruchomości.
+                                    Miejscowości, całe województwa albo cała Polska:
+                                    tam, gdzie obsługujesz właścicieli nieruchomości.
                                 </p>
                             </div>
 
@@ -455,18 +455,19 @@
                                         class="profil-ukryte"
                                         for="profil-miejscowosc"
                                     >
-                                        Miejscowość
+                                        Miejscowość, województwo lub cała Polska
                                     </label>
 
                                     <input
                                         type="text"
                                         id="profil-miejscowosc"
-                                        list="profil-lista-miejscowosci"
-                                        placeholder="Wpisz miejscowość, np. Radom"
+                                        placeholder="Wpisz miejscowość lub województwo"
                                         autocomplete="off"
+                                        role="combobox"
+                                        aria-autocomplete="list"
+                                        aria-expanded="false"
+                                        aria-controls="profil-lista-miejscowosci"
                                     >
-
-                                    <datalist id="profil-lista-miejscowosci"></datalist>
 
                                     <button
                                         class="profil-miejscowosc-dodaj"
@@ -478,6 +479,14 @@
 
                                 </div>
 
+                                <div
+                                    class="profil-podpowiedzi"
+                                    id="profil-lista-miejscowosci"
+                                    role="listbox"
+                                    aria-label="Podpowiedzi obszaru działania"
+                                    hidden
+                                ></div>
+
                             </div>
 
                             <p
@@ -485,7 +494,7 @@
                                 id="profil-miejscowosci-pusty"
                                 hidden
                             >
-                                Nie dodano jeszcze żadnej miejscowości.
+                                Nie dodano jeszcze żadnego obszaru.
                             </p>
 
                         </section>
@@ -591,6 +600,7 @@
     <script src="../js/supabase-config.js"></script>
     <script src="../js/panel-auth.js"></script>
     <script src="../js/telefon.js"></script>
+    <script src="../js/obszar-dzialania.js"></script>
     <script src="../js/profil.js"></script>
     <script src="../js/profil-widok.js"></script>
     <script src="../js/panel-menu.js"></script>

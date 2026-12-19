@@ -435,6 +435,7 @@ body:has(.profil-strona) .panel-glowny {
 
 /* Obszar działania – pole z tagami */
 .profil-tagi {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -532,6 +533,67 @@ body:has(.profil-strona) .panel-glowny {
     margin: 10px 0 0;
     color: var(--ds-tekst-4);
     font-size: 13px;
+}
+
+/* Lista podpowiedzi obszaru (jak pole miasta w kreatorze /wycena) */
+.profil-podpowiedzi {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 264px;
+    overflow-y: auto;
+    padding: 4px;
+    border: 1px solid var(--pp-ramka);
+    border-radius: var(--ds-radius);
+    background: var(--ds-karta);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+}
+
+.profil-podpowiedzi.w-gore {
+    top: auto;
+    bottom: calc(100% + 4px);
+}
+
+.profil-podpowiedzi[hidden] {
+    display: none;
+}
+
+.profil-podpowiedz {
+    display: flex;
+    width: 100%;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: var(--ds-radius-sm);
+    color: var(--pp-granat);
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.profil-podpowiedz:hover,
+.profil-podpowiedz.aktywna {
+    background: var(--pp-akcent-tlo);
+}
+
+.profil-podpowiedz-nazwa {
+    font-weight: 500;
+}
+
+.profil-podpowiedz.region .profil-podpowiedz-nazwa {
+    font-weight: 600;
+}
+
+.profil-podpowiedz-kontekst {
+    color: var(--pp-tekst-2);
+    font-size: 12px;
+    text-align: right;
 }
 
 /* Perfect Match */

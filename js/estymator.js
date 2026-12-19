@@ -63,7 +63,7 @@
 
   const state = {
     step: 1,
-    view: "steps", // steps | result | match
+    view: "steps", // steps | result | match | wyniki | potwierdzenie
     data: K.emptyData(),
     matchOrder: [],
     codeSent: false,
@@ -79,7 +79,11 @@
     profileAccess: null,
     metaLeadTracked: false,
     rates: null,
-    busy: false
+    busy: false,
+    matches: null, // wynik get_matched_agencies dla bieżących priorytetów
+    matchesKey: "",
+    assignment: null, // wynik wybierz_biuro_po_wycenie
+    choosing: false
   };
 
   const qs = (selector, scope) => (scope || document).querySelector(selector);
@@ -263,7 +267,8 @@
         verified: state.verified,
         result: state.result,
         resultKey: state.resultKey,
-        consentDate: state.consentDate
+        consentDate: state.consentDate,
+        assignment: state.assignment
       }));
     } catch (error) {
       // Tryb prywatny / pełna pamięć – kreator działa dalej bez zapisu.
@@ -299,7 +304,14 @@
       state.verified = true;
       state.result = saved.result;
       state.resultKey = String(saved.resultKey || "");
-      state.view = saved.view === "match" ? "match" : "result";
+      state.view = ["match", "wyniki"].indexOf(saved.view) >= 0 ? saved.view : "result";
+
+      if (saved.assignment && typeof saved.assignment === "object") {
+        state.assignment = saved.assignment;
+        state.view = "potwierdzenie";
+      }
+
+      if (state.view === "wyniki" && !state.matchOrder.length) state.view = "match";
     }
   }
 
@@ -509,10 +521,14 @@
     const form = qs("#wizardForm");
     const result = qs("#result");
     const match = qs("#matchSection");
+    const wyniki = qs("#wynikiSection");
+    const potwierdzenie = qs("#potwierdzenieSection");
 
     form.hidden = state.view !== "steps";
     result.hidden = state.view !== "result";
     match.hidden = state.view !== "match";
+    wyniki.hidden = state.view !== "wyniki";
+    potwierdzenie.hidden = state.view !== "potwierdzenie";
 
     qsa(".kreator-krok").forEach(step => {
       step.hidden = Number(step.dataset.step) !== state.step;
@@ -526,11 +542,17 @@
 
     if (state.view === "result") renderResult();
     if (state.view === "match") renderMatch();
+    if (state.view === "wyniki") renderWyniki();
+    if (state.view === "potwierdzenie") renderPotwierdzenie();
 
     if (direction) {
-      const active = state.view === "steps"
-        ? qs('.kreator-krok[data-step="' + state.step + '"]')
-        : state.view === "result" ? result : match;
+      const active = {
+        steps: qs('.kreator-krok[data-step="' + state.step + '"]'),
+        result: result,
+        match: match,
+        wyniki: wyniki,
+        potwierdzenie: potwierdzenie
+      }[state.view];
 
       animate(active, direction);
 
@@ -1284,36 +1306,274 @@
       : "+ Pokaż więcej wymagań (" + others.length + ")";
 
     counter.classList.remove("ostrzezenie");
-    counter.textContent = state.matchOrder.length
-      ? "Wybrano " + state.matchOrder.length + " z 3 – numer to priorytet"
-      : "Wybrano 0 z 3";
+    counter.textContent = "Wybrano: " + state.matchOrder.length + " / " + K.MATCH_LIMIT +
+      (state.matchOrder.length ? " – numer to priorytet" : "");
 
-    qs("#showAgenciesBtn").disabled = false;
+    const showBtn = qs("#showAgenciesBtn");
+    showBtn.disabled = state.matchOrder.length < 1;
+    showBtn.textContent = "Pokaż najlepiej dopasowane biura";
   }
 
-  async function saveMatchAndGo() {
-    const button = qs("#showAgenciesBtn");
-    const ids = state.matchOrder.slice(0, K.MATCH_LIMIT);
-    const client = supabaseClient();
+  // Bez ID wyceny (zapasowy cennik) nie da się bezpiecznie przypisać leada:
+  // wtedy zostaje dotychczasowa lista agencji z parametrem „match”.
+  function canAssign() {
     const valuation = state.result && state.result.valuation;
+    return Boolean(supabaseClient() && valuation && valuation.valuationId);
+  }
 
-    button.disabled = true;
-    button.textContent = "Dopasowuję biura…";
+  function showAgencies() {
+    const ids = state.matchOrder.slice(0, K.MATCH_LIMIT);
+    if (!ids.length) return;
 
-    if (ids.length && client && valuation && valuation.valuationId) {
-      try {
-        const { error } = await client.rpc("zapisz_match_po_wycenie", {
-          p_id_wyceny: valuation.valuationId,
-          p_kategorie: ids
-        });
-        if (error) throw error;
-      } catch (error) {
-        // Ranking agencji i tak liczy się z parametru „match” w adresie.
-        console.error("Nie udało się zapisać Perfect Match przy zgłoszeniu:", error);
-      }
+    if (!canAssign()) {
+      window.location.href = agenciesUrl(ids);
+      return;
     }
 
-    window.location.href = agenciesUrl(ids);
+    state.view = "wyniki";
+    render(1);
+  }
+
+  // -------------------------------------------------------------
+  // Wyniki dopasowania (get_matched_agencies + wybierz_biuro_po_wycenie)
+  // -------------------------------------------------------------
+
+  function matchesKey() {
+    return [state.data.city, state.data.voivodeship].concat(state.matchOrder).join("|");
+  }
+
+  async function loadMatches() {
+    const key = matchesKey();
+    if (state.matches && state.matchesKey === key) return;
+
+    state.matches = null;
+    state.matchesKey = key;
+    state.matchesError = false;
+    renderWyniki();
+
+    try {
+      const { data, error } = await supabaseClient().rpc("get_matched_agencies", {
+        p_city: state.data.city,
+        p_criteria: state.matchOrder.slice(0, K.MATCH_LIMIT),
+        p_wojewodztwo: state.data.voivodeship || null
+      });
+      if (error) throw error;
+      if (state.matchesKey !== key) return;
+      state.matches = Array.isArray(data) ? data : [];
+    } catch (error) {
+      console.error("Nie udało się pobrać dopasowanych biur:", error);
+      if (state.matchesKey !== key) return;
+      state.matches = [];
+      state.matchesError = true;
+    }
+
+    renderWyniki();
+  }
+
+  function wynikiBlad(message) {
+    const box = qs("#wynikiBlad");
+    box.textContent = message || "";
+    box.hidden = !message;
+    if (message) box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function profileUrl(slug) {
+    return "agencja/profil.html?slug=" + encodeURIComponent(slug);
+  }
+
+  function initials(name) {
+    return String(name || "?")
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(part => part.charAt(0).toUpperCase())
+      .join("") || "?";
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  // Zielone tagi: tylko priorytety klienta, w których biuro ma mocną ocenę (>= 3).
+  function strongCriteria(agency) {
+    const list = Array.isArray(agency.matched_criteria) ? agency.matched_criteria : [];
+    return list
+      .filter(item => Number(item && item.poziom) >= 3)
+      .map(item => {
+        const category = state.categories.find(c => c.id === item.id);
+        return category ? category.nazwa : String(item.nazwa || "");
+      })
+      .filter(Boolean);
+  }
+
+  function agencyCard(agency, category) {
+    const card = el("article", "dop-karta" + (category === "PREFERRED" ? " dop-karta-wyrozniona" : ""));
+
+    if (category === "PREFERRED") {
+      card.appendChild(el("p", "dop-wyroznienie", "Wyróżniony Partner · " + state.data.city));
+    }
+
+    const top = el("div", "dop-karta-gora");
+    const logo = el("div", "dop-logo");
+    const url = String(agency.url_logo || "");
+
+    if (/^https:\/\//i.test(url)) {
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = "";
+      img.loading = "lazy";
+      logo.appendChild(img);
+    } else {
+      logo.textContent = initials(agency.nazwa);
+    }
+
+    const info = el("div", "dop-info");
+    info.appendChild(el("h3", "dop-nazwa", String(agency.nazwa || "Biuro nieruchomości")));
+
+    if (agency.slug) {
+      const link = el("a", "dop-wizytowka", "Zobacz wizytówkę ↗");
+      link.href = profileUrl(agency.slug);
+      link.target = "_blank";
+      link.rel = "noopener";
+      info.appendChild(link);
+    }
+
+    const score = el("div", "dop-wynik");
+    score.appendChild(el("strong", "", Math.max(0, Math.min(100, Number(agency.match_score) || 0)) + "%"));
+    score.appendChild(el("span", "", "dopasowania"));
+
+    top.append(logo, info, score);
+    card.appendChild(top);
+
+    const tags = strongCriteria(agency);
+    if (tags.length) {
+      const list = el("ul", "dop-tagi");
+      list.setAttribute("aria-label", "Mocne strony biura w Twoich priorytetach");
+      tags.forEach(name => list.appendChild(el("li", "ds-pigulka ds-pigulka-sukces", name)));
+      card.appendChild(list);
+    }
+
+    const button = el("button", "ds-btn ds-btn-primary dop-wybierz", "Wybierz to biuro");
+    button.type = "button";
+    button.addEventListener("click", () => choose(category, agency.agency_id, button));
+    card.appendChild(button);
+
+    return card;
+  }
+
+  function renderWyniki() {
+    const loading = qs("#wynikiLadowanie");
+    const preferred = qs("#wynikiPreferowany");
+    const list = qs("#wynikiLista");
+    const auto = qs("#wynikiAuto");
+    const empty = qs("#wynikiPusty");
+
+    if (state.matchesKey !== matchesKey()) {
+      loadMatches();
+      return;
+    }
+
+    const ready = Array.isArray(state.matches);
+    const organic = ready ? state.matches.filter(a => !a.is_preferred) : [];
+    const promo = ready ? state.matches.find(a => a.is_preferred) : null;
+
+    loading.hidden = ready;
+    preferred.hidden = !promo;
+    preferred.replaceChildren();
+    if (promo) preferred.appendChild(agencyCard(promo, "PREFERRED"));
+
+    list.replaceChildren.apply(list, organic.map(a => agencyCard(a, "PERFECT_MATCH")));
+
+    auto.hidden = !ready || !organic.length;
+    empty.hidden = !ready || organic.length > 0 || Boolean(promo) || state.matchesError;
+
+    if (state.matchesError) {
+      wynikiBlad("Nie udało się pobrać dopasowanych biur. Spróbuj ponownie za chwilę.");
+    }
+    qs("#wynikiPustyMiasto").textContent = state.data.city;
+
+    qs("#wynikiPodtytul").textContent = ready && !organic.length && !promo
+      ? "Twoje priorytety zapisaliśmy. Zero spamu – dane trafią tylko do jednego biura."
+      : "Wybierz jedno biuro – tylko ono dostanie Twoje dane. Zero spamu.";
+  }
+
+  async function choose(category, agencyId, button) {
+    if (state.choosing) return;
+
+    if (!qs("#zgodaPrzekazanie").checked) {
+      qs("#zgodaPrzekazanie").closest(".zgoda").classList.add("pole-blad");
+      wynikiBlad("Zaznacz zgodę na przekazanie danych wybranemu biuru.");
+      qs("#zgodaPrzekazanie").focus({ preventScroll: true });
+      return;
+    }
+
+    wynikiBlad("");
+    state.choosing = true;
+
+    const buttons = qsa("#wynikiSection .ds-btn");
+    const label = button ? button.textContent : "";
+    buttons.forEach(b => { b.disabled = true; });
+    if (button) button.textContent = "Zapisuję…";
+
+    try {
+      const valuation = state.result && state.result.valuation;
+      const { data, error } = await supabaseClient().rpc("wybierz_biuro_po_wycenie", {
+        p_id_wyceny: valuation.valuationId,
+        p_kategorie: state.matchOrder.slice(0, K.MATCH_LIMIT),
+        p_kategoria_leada: category,
+        p_id_agencji: agencyId || null,
+        p_zgoda_przekazanie: true,
+        p_zgoda_auto: qs("#zgodaAuto").checked
+      });
+      if (error) throw error;
+
+      state.assignment = data && typeof data === "object" ? data : { agency_id: null };
+      state.view = "potwierdzenie";
+      render(1);
+    } catch (error) {
+      console.error("Nie udało się zapisać wyboru biura:", error);
+      const message = String(error && error.message || "");
+      wynikiBlad(
+        /dostępne|zgłoszenia/i.test(message)
+          ? message
+          : "Nie udało się zapisać wyboru. Spróbuj ponownie za chwilę."
+      );
+      buttons.forEach(b => { b.disabled = false; });
+      if (button) button.textContent = label;
+    } finally {
+      state.choosing = false;
+    }
+  }
+
+  function renderPotwierdzenie() {
+    const assignment = state.assignment || {};
+    const text = qs("#potwierdzenieTekst");
+    const spam = qs("#potwierdzenieSpam");
+    const linkBox = qs("#potwierdzenieLink");
+    const name = String(assignment.nazwa || "");
+
+    linkBox.replaceChildren();
+    linkBox.hidden = true;
+
+    if (assignment.agency_id && name) {
+      text.textContent = "Twoje zgłoszenie trafiło do biura " + name + ". Biuro skontaktuje się z Tobą wkrótce.";
+      spam.textContent = "Zero spamu — Twoje dane trafiły wyłącznie do tego jednego biura.";
+
+      if (assignment.slug) {
+        const link = el("a", "", "Zobacz wizytówkę biura ↗");
+        link.href = profileUrl(assignment.slug);
+        link.target = "_blank";
+        link.rel = "noopener";
+        linkBox.appendChild(link);
+        linkBox.hidden = false;
+      }
+    } else {
+      text.textContent = "Przyjęliśmy zgłoszenie. Dobierzemy dla Ciebie jedno sprawdzone biuro z regionu, które się z Tobą skontaktuje.";
+      spam.textContent = "Zero spamu — Twoje dane trafią wyłącznie do tego jednego biura.";
+    }
   }
 
   // -------------------------------------------------------------
@@ -1425,7 +1685,32 @@
       window.location.href = agenciesUrl([]);
     });
 
-    qs("#showAgenciesBtn").addEventListener("click", saveMatchAndGo);
+    qs("#showAgenciesBtn").addEventListener("click", showAgencies);
+
+    qs("#autoBtn").addEventListener("click", event => choose("AUTOMATIC", null, event.currentTarget));
+    qs("#pustyBtn").addEventListener("click", event => choose("AUTOMATIC", null, event.currentTarget));
+
+    qs("#zgodaPrzekazanie").addEventListener("change", event => {
+      if (event.target.checked) {
+        event.target.closest(".zgoda").classList.remove("pole-blad");
+        wynikiBlad("");
+      }
+    });
+
+    qs("#zmienPriorytetyBtn").addEventListener("click", () => {
+      wynikiBlad("");
+      state.view = "match";
+      render(-1);
+    });
+
+    qs("#nowaWycenaBtn").addEventListener("click", () => {
+      try {
+        sessionStorage.removeItem(STORAGE_KEY);
+      } catch (error) {
+        // brak dostępu do sessionStorage
+      }
+      window.location.reload();
+    });
 
     qs("#newValuationBtn").addEventListener("click", () => {
       try {

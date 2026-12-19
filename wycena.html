@@ -58,6 +58,7 @@
     }
   </script>
   <link rel="stylesheet" href="css/wycena-kreator.css?v=20261218b">
+  <link rel="stylesheet" href="css/wycena-dopasowanie.css?v=20261219">
 </head>
 
 <body class="strona-wyceny tryb-skupienia">
@@ -319,7 +320,7 @@
         <section class="kreator-tresc kreator-match" id="matchSection" aria-labelledby="matchTitle" hidden>
           <div class="match-gora">
             <h2 class="krok-tytul" id="matchTitle">Co jest dla Ciebie najważniejsze przy sprzedaży?</h2>
-            <p class="krok-podtytul">Wybierz do 3 rzeczy w kolejności ważności – dopasujemy do nich biura.</p>
+            <p class="krok-podtytul">Wybierz od 1 do 3 rzeczy – kolejność kliknięć to priorytet. Dopasujemy do nich biura.</p>
           </div>
 
           <div class="match-siatka" id="matchGrid" role="group" aria-label="Najważniejsze wymagania"></div>
@@ -328,7 +329,65 @@
 
           <button type="button" class="link-przycisk match-rozwin" id="matchMoreBtn" aria-expanded="false" aria-controls="matchMoreGrid">+ Pokaż więcej wymagań (6)</button>
 
-          <p class="match-licznik" id="preferenceCounter" aria-live="polite">Wybrano 0 z 3</p>
+          <p class="match-licznik" id="preferenceCounter" aria-live="polite">Wybrano: 0 / 3</p>
+        </section>
+
+        <!-- WYNIKI DOPASOWANIA: Wyróżniony Partner + TOP 3 + automatyczny wybór -->
+        <section class="kreator-tresc kreator-dopasowanie" id="wynikiSection" aria-labelledby="wynikiTytul" hidden>
+          <div class="match-gora">
+            <h2 class="krok-tytul" id="wynikiTytul">Biura najlepiej dopasowane do Twoich potrzeb</h2>
+            <p class="krok-podtytul" id="wynikiPodtytul">Wybierz jedno biuro – tylko ono dostanie Twoje dane. Zero spamu.</p>
+          </div>
+
+          <div class="dop-zgody">
+            <label class="ds-zgoda zgoda" for="zgodaPrzekazanie">
+              <input type="checkbox" id="zgodaPrzekazanie" name="zgodaPrzekazanie" value="Wyrażona">
+              <span>
+                <b class="wymagane-znacznik">Wymagane.</b>
+                Wyrażam zgodę na przekazanie moich danych kontaktowych oraz informacji o nieruchomości jednemu biuru nieruchomości – wybranemu przeze mnie albo dopasowanemu automatycznie – w celu kontaktu w sprawie sprzedaży. Wiem, że mogę cofnąć tę zgodę w każdej chwili.
+              </span>
+            </label>
+            <label class="ds-zgoda zgoda" for="zgodaAuto">
+              <input type="checkbox" id="zgodaAuto" name="zgodaAuto" value="Wyrażona">
+              <span>
+                <b class="opcjonalne-znacznik">Opcjonalnie.</b>
+                Jeśli wybrane biuro nie skontaktuje się ze mną w ciągu 2 godzin, zgadzam się na automatyczne dopasowanie i przekazanie moich danych kolejnemu, jednemu biuru z mojego regionu.
+              </span>
+            </label>
+          </div>
+
+          <p class="kreator-blad" id="wynikiBlad" role="alert" hidden></p>
+
+          <p class="dop-ladowanie" id="wynikiLadowanie" aria-live="polite">Szukam najlepiej dopasowanych biur…</p>
+
+          <div class="dop-preferowany" id="wynikiPreferowany" hidden></div>
+
+          <div class="dop-lista" id="wynikiLista"></div>
+
+          <div class="dop-auto" id="wynikiAuto" hidden>
+            <p>Nie chcesz wybierać? Przekażemy zgłoszenie biuru z najwyższym dopasowaniem.</p>
+            <button type="button" class="ds-btn ds-btn-secondary" id="autoBtn">Nie chcesz wybierać? Dopasuj najlepsze biuro za mnie</button>
+          </div>
+
+          <div class="dop-pusty" id="wynikiPusty" hidden>
+            <p class="dop-pusty-tytul">Nie mamy jeszcze biura partnerskiego w <span id="wynikiPustyMiasto"></span></p>
+            <p>Zostaw zgłoszenie – dobierzemy jedno sprawdzone biuro z Twojego regionu i tylko ono się z Tobą skontaktuje.</p>
+            <button type="button" class="ds-btn ds-btn-primary" id="pustyBtn">Zgłoś nieruchomość – dobierzemy sprawdzone biuro z regionu</button>
+          </div>
+
+          <p class="wynik-nowa"><button type="button" class="link-przycisk" id="zmienPriorytetyBtn">← Zmień priorytety</button></p>
+        </section>
+
+        <!-- POTWIERDZENIE -->
+        <section class="kreator-tresc kreator-potwierdzenie" id="potwierdzenieSection" aria-labelledby="potwierdzenieTytul" hidden>
+          <div class="dop-potwierdzenie-ikona" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </div>
+          <h2 class="krok-tytul" id="potwierdzenieTytul">Dziękujemy!</h2>
+          <p class="dop-potwierdzenie-tekst" id="potwierdzenieTekst"></p>
+          <p class="dop-zero-spamu" id="potwierdzenieSpam">Zero spamu — Twoje dane trafiły wyłącznie do tego jednego biura.</p>
+          <p class="dop-potwierdzenie-link" id="potwierdzenieLink" hidden></p>
+          <p class="wynik-nowa"><button type="button" class="link-przycisk" id="nowaWycenaBtn">Wyceń inną nieruchomość</button></p>
         </section>
 
         <div class="kreator-nawigacja" id="wizardNav">
@@ -357,6 +416,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/wycena-kreator.js?v=20261218b"></script>
-<script src="js/estymator.js?v=20261218b"></script>
+<script src="js/estymator.js?v=20261219"></script>
 </body>
 </html>

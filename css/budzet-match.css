@@ -1,0 +1,83 @@
+/* Pasek budżetu punktów Perfect Match (Mój profil + onboarding).
+   Tylko tokeny z css/design-system.css. */
+.budzet-match {
+    display: grid;
+    gap: 8px;
+    padding: 12px 16px;
+    border: 1px solid var(--ds-ramka);
+    border-radius: var(--ds-radius-sm);
+    background: var(--ds-tlo);
+    font-family: var(--ds-font);
+}
+
+.budzet-match-wiersz {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 24px;
+}
+
+.budzet-match-licznik {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    color: var(--ds-tekst-3);
+    font-size: 13px;
+}
+
+.budzet-match-wartosc {
+    color: var(--ds-granat);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.budzet-match-licznik.przekroczony .budzet-match-wartosc {
+    color: var(--ds-blad);
+}
+
+.budzet-match-postep {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ds-neutral-tlo);
+    overflow: hidden;
+}
+
+.budzet-match-postep span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--ds-akcent);
+    transition: width 0.2s ease;
+}
+
+.budzet-match.przekroczony .budzet-match-postep span {
+    background: var(--ds-blad);
+}
+
+.budzet-match-podpowiedz {
+    margin: 0;
+    color: var(--ds-tekst-2);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.budzet-match.przekroczony .budzet-match-podpowiedz {
+    color: var(--ds-blad);
+}
+
+/* Zablokowane cyfry skali / chipy poza budżetem */
+.profil-match-poziom:disabled,
+.wybor-uslug-chip:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.profil-match-budzet {
+    margin: 16px 0;
+}
+
+.wybor-uslug .budzet-match {
+    margin-top: 4px;
+}

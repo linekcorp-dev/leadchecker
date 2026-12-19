@@ -1,8 +1,8 @@
 :root {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--ds-font);
 
-    color: #172033;
-    background: #f4f7fa;
+    color: var(--ds-tekst);
+    background: var(--ds-tlo);
 
     font-synthesis: none;
     text-rendering: optimizeLegibility;
@@ -61,12 +61,10 @@ a {
     letter-spacing: -1.2px;
 }
 
-.auth-logo-lead {
-    color: #0D2E6A;
-}
-
-.auth-logo-checker {
-    color: #FC612D;
+.auth-logo img {
+    display: block;
+    width: 170px;
+    height: auto;
 }
 
 .auth-naglowek {
@@ -78,22 +76,23 @@ a {
 
     margin-bottom: 14px;
 
-    color: #e66d12;
+    color: var(--ds-tekst-3);
 
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 12px;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 1.1px;
+    letter-spacing: 0.06em;
 }
 
 .auth-naglowek h1 {
     margin: 0 0 14px;
 
-    color: #172033;
+    color: var(--ds-tekst);
 
-    font-size: clamp(34px, 4vw, 48px);
-    line-height: 1.05;
-    letter-spacing: -1.8px;
+    font-size: clamp(26px, 3vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    font-weight: 700;
 }
 
 .auth-naglowek p {
@@ -101,9 +100,9 @@ a {
 
     margin: 0;
 
-    color: #667085;
+    color: var(--ds-tekst-3);
 
-    font-size: 17px;
+    font-size: 15px;
     line-height: 1.65;
 }
 
@@ -124,42 +123,43 @@ a {
 }
 
 .auth-pole label {
-    color: #273248;
+    color: var(--ds-tekst);
 
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .auth-pole input {
     width: 100%;
-    min-height: 52px;
+    min-height: var(--ds-wys-kontrolki);
 
-    padding: 0 15px;
+    padding: 0 12px;
 
-    border: 1px solid #d5dbe3;
-    border-radius: 9px;
+    border: 1px solid var(--ds-ramka-mocna);
+    border-radius: var(--ds-radius-sm);
 
-    color: #172033;
-    background: #ffffff;
+    color: var(--ds-tekst);
+    background: #FFFFFF;
 
     outline: none;
 
     transition:
         border-color 160ms ease,
         box-shadow 160ms ease;
+    font-size: 14px;
 }
 
 .auth-pole input:focus {
-    border-color: #397fb4;
-    box-shadow: 0 0 0 4px rgba(57, 127, 180, 0.12);
+    border-color: var(--ds-akcent);
+    box-shadow: var(--ds-focus);
 }
 
 .auth-pole input::placeholder {
-    color: #9ba4b3;
+    color: var(--ds-tekst-4);
 }
 
 .auth-pole small {
-    color: #818a99;
+    color: var(--ds-tekst-3);
 
     font-size: 12px;
     line-height: 1.5;
@@ -178,9 +178,9 @@ a {
     align-items: flex-start;
     gap: 10px;
 
-    color: #5d6675;
+    color: var(--ds-tekst-2);
 
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -190,38 +190,40 @@ a {
 
     margin-top: 1px;
 
-    accent-color: #ff7a13;
+    accent-color: var(--ds-akcent);
 }
 
 .auth-checkbox a {
-    color: #397fb4;
-    font-weight: 700;
+    color: var(--ds-akcent);
+    font-weight: 600;
 }
 
 .auth-przycisk {
-    min-height: 54px;
+    min-height: 48px;
 
     border: 0;
-    border-radius: 9px;
+    border-radius: var(--ds-radius-sm);
 
-    color: #ffffff;
-    background: linear-gradient(135deg, #ff7a13, #f36f0c);
+    color: #FFFFFF;
+    background: var(--ds-akcent);
 
-    font-weight: 800;
+    font-weight: 600;
 
     cursor: pointer;
 
-    box-shadow: 0 12px 30px rgba(243, 111, 12, 0.2);
+    box-shadow: var(--ds-cien-sm);
 
-    transition:
-        transform 160ms ease,
-        box-shadow 160ms ease,
-        opacity 160ms ease;
+    transition: background-color 150ms ease, opacity 150ms ease;
+    font-size: 15px;
 }
 
 .auth-przycisk:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 15px 34px rgba(243, 111, 12, 0.25);
+    background: var(--ds-akcent-ciemny);
+}
+
+.auth-przycisk:focus-visible {
+    outline: none;
+    box-shadow: var(--ds-focus);
 }
 
 .auth-przycisk:disabled {
@@ -244,15 +246,15 @@ a {
 .auth-logowanie {
     margin: 24px 0 0;
 
-    color: #727b89;
+    color: var(--ds-tekst-3);
 
     text-align: center;
     font-size: 14px;
 }
 
 .auth-logowanie a {
-    color: #397fb4;
-    font-weight: 800;
+    color: var(--ds-akcent);
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -266,19 +268,9 @@ a {
 
     padding: 80px;
 
-    color: #ffffff;
-    background:
-        radial-gradient(
-            circle at 80% 18%,
-            rgba(104, 164, 208, 0.72),
-            transparent 34%
-        ),
-        linear-gradient(
-            135deg,
-            #213c59 0%,
-            #31577d 48%,
-            #4d82aa 100%
-        );
+    color: #FFFFFF;
+    background: radial-gradient(circle at 80% 18%, rgb(37 99 235 / 0.35), transparent 40%),
+        var(--ds-granat);
 }
 
 .auth-info::after {
@@ -356,7 +348,7 @@ a {
     padding: 18px;
 
     border: 1px solid rgba(255, 255, 255, 0.13);
-    border-radius: 13px;
+    border-radius: var(--ds-radius);
 
     background: rgba(255, 255, 255, 0.07);
     backdrop-filter: blur(10px);
@@ -369,10 +361,10 @@ a {
     width: 48px;
     height: 48px;
 
-    border-radius: 10px;
+    border-radius: var(--ds-radius-sm);
 
-    color: #ffffff;
-    background: #ff7a13;
+    color: #FFFFFF;
+    background: var(--ds-akcent);
 
     font-size: 14px;
 }
@@ -426,7 +418,7 @@ a {
     }
 
     .auth-naglowek h1 {
-        font-size: 36px;
+        font-size: 26px;
     }
 }
 
@@ -442,7 +434,7 @@ a {
 }
 
 .auth-reset-hasla {
-    color: #f97316;
+    color: var(--ds-akcent);
 
     font-size: 12px;
     font-weight: 600;

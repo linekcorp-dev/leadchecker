@@ -234,3 +234,9 @@ body.ds-sprzedajacy.strona-podziekowania {
   .ds-sprzedajacy .kontener-opinie .odbierz-wycene,
   .ds-sprzedajacy .sciezka-przycisk { width: 100%; }
 }
+
+/* Stopka pod kartą (404, Dziękujemy) */
+.ds-sprzedajacy .podziekowanie:has(> .ds-stopka) {
+  grid-template-rows: 1fr auto;
+  padding-bottom: 0;
+}

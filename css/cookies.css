@@ -19,7 +19,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 26px;
-  border: 1px solid var(--lc-ramka-mocna, #d1d5db);
+  border: 1px solid var(--lc-ramka-mocna, var(--ds-ramka-mocna, #CBD5E1));
   border-radius: 16px;
   background: #ffffff;
   box-shadow: 0 24px 70px rgba(15, 23, 42, 0.22);
@@ -32,7 +32,7 @@
 .cookies-label {
   display: inline-block;
   margin-bottom: 6px;
-  color: var(--lc-cta, #f97316);
+  color: var(--lc-cta, var(--ds-akcent, #2563EB));
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -42,7 +42,7 @@
 .cookies-copy h2,
 .cookies-dialog h2 {
   margin: 0;
-  color: #111827;
+  color: var(--ds-tekst, #0F172A);
   font-size: 21px;
   line-height: 1.25;
 }
@@ -50,7 +50,7 @@
 .cookies-copy p,
 .cookies-dialog-intro,
 .cookies-option-copy p {
-  color: var(--lc-tekst-2, #4b5563);
+  color: var(--lc-tekst-2, var(--ds-tekst-2, #475569));
   line-height: 1.65;
 }
 
@@ -60,7 +60,7 @@
 }
 
 .cookies-copy a {
-  color: var(--lc-granat, #1e3a8a);
+  color: var(--lc-granat, var(--ds-granat, #0F172A));
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -105,33 +105,33 @@
 }
 
 .cookies-button-primary {
-  border-color: var(--lc-cta, #f97316);
-  background: var(--lc-cta, #f97316);
+  border-color: var(--lc-cta, var(--ds-akcent, #2563EB));
+  background: var(--lc-cta, var(--ds-akcent, #2563EB));
   color: #ffffff;
 }
 
 .cookies-button-primary:hover {
-  background: var(--lc-cta-hover, #ea580c);
+  background: var(--lc-cta-hover, var(--ds-akcent-ciemny, #1D4ED8));
 }
 
 .cookies-button-secondary {
-  border-color: var(--lc-granat, #1e3a8a);
+  border-color: var(--lc-granat, var(--ds-granat, #0F172A));
   background: #ffffff;
-  color: var(--lc-granat, #1e3a8a);
+  color: var(--lc-granat, var(--ds-granat, #0F172A));
 }
 
 .cookies-button-secondary:hover {
-  background: #eff6ff;
+  background: var(--ds-akcent-tlo, #EFF6FF);
 }
 
 .cookies-button-light {
-  border-color: var(--lc-ramka-mocna, #d1d5db);
-  background: var(--lc-tlo-2, #f9fafb);
-  color: var(--lc-tekst-2, #374151);
+  border-color: var(--lc-ramka-mocna, var(--ds-ramka-mocna, #CBD5E1));
+  background: var(--lc-tlo-2, var(--ds-tlo, #F8FAFC));
+  color: var(--lc-tekst-2, var(--ds-tekst-2, #475569));
 }
 
 .cookies-button-light:hover {
-  background: var(--lc-tlo, #f3f4f6);
+  background: var(--lc-tlo, var(--ds-tlo, #F8FAFC));
 }
 
 .cookies-overlay {
@@ -150,7 +150,7 @@
   max-height: calc(100vh - 40px);
   padding: 26px;
   overflow-y: auto;
-  border: 1px solid var(--lc-ramka-mocna, #d1d5db);
+  border: 1px solid var(--lc-ramka-mocna, var(--ds-ramka-mocna, #CBD5E1));
   border-radius: 18px;
   background: #ffffff;
   box-shadow: 0 30px 90px rgba(15, 23, 42, 0.35);
@@ -167,10 +167,10 @@
   width: 42px;
   height: 42px;
   flex: 0 0 auto;
-  border: 1px solid var(--lc-ramka-mocna, #d1d5db);
+  border: 1px solid var(--lc-ramka-mocna, var(--ds-ramka-mocna, #CBD5E1));
   border-radius: 10px;
-  background: var(--lc-tlo-2, #f9fafb);
-  color: #111827;
+  background: var(--lc-tlo-2, var(--ds-tlo, #F8FAFC));
+  color: var(--ds-tekst, #0F172A);
   font: inherit;
   font-size: 25px;
   line-height: 1;
@@ -194,14 +194,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  border: 1px solid var(--lc-ramka, #e5e7eb);
+  border: 1px solid var(--lc-ramka, var(--ds-ramka, #E2E8F0));
   border-radius: 14px;
   background: #ffffff;
 }
 
 .cookies-option-copy strong {
   display: block;
-  color: #111827;
+  color: var(--ds-tekst, #0F172A);
   font-size: 15px;
 }
 
@@ -211,13 +211,13 @@
 }
 
 .cookies-option-disabled {
-  background: var(--lc-tlo-2, #f9fafb);
+  background: var(--lc-tlo-2, var(--ds-tlo, #F8FAFC));
   opacity: 0.82;
 }
 
 .cookies-status {
   flex: 0 0 auto;
-  color: var(--lc-granat, #1e3a8a);
+  color: var(--lc-granat, var(--ds-granat, #0F172A));
   font-size: 12px;
   font-weight: 700;
   text-align: right;
@@ -241,7 +241,7 @@
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  background: var(--lc-ramka-mocna, #d1d5db);
+  background: var(--lc-ramka-mocna, var(--ds-ramka-mocna, #CBD5E1));
   cursor: pointer;
   transition: background 0.2s ease;
 }
@@ -260,7 +260,7 @@
 }
 
 .cookies-switch input:checked + .cookies-switch-track {
-  background: var(--lc-cta, #f97316);
+  background: var(--lc-cta, var(--ds-akcent, #2563EB));
 }
 
 .cookies-switch input:checked + .cookies-switch-track::after {
@@ -291,7 +291,7 @@
 }
 
 .ustawienia-cookies-przycisk:hover {
-  color: var(--lc-cta, #f97316);
+  color: var(--lc-cta, var(--ds-akcent, #2563EB));
 }
 
 @media (max-width: 900px) {

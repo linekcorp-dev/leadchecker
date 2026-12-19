@@ -383,7 +383,7 @@ body.menu-otwarte {
       rgb(var(--lc-granat-rgb, 30 58 138) / 0.72),
       rgb(var(--lc-granat-rgb, 30 58 138) / 0.22)
     ),
-    url("../assets/hero.png") center / cover no-repeat;
+    url("../assets/hero.webp") center / cover no-repeat;
 }
 
 .hero-kontener {
@@ -1995,7 +1995,7 @@ body.menu-otwarte {
       rgb(var(--lc-granat-rgb, 30 58 138) / 0.82),
       rgb(var(--lc-granat-rgb, 30 58 138) / 0.82)
     ),
-    url("../assets/zdjecie-6.png") center 10% / cover no-repeat;
+    url("../assets/zdjecie-6.webp") center 10% / cover no-repeat;
   color: #ffffff;
   text-align: center;
 }

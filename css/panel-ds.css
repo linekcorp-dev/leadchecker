@@ -1,0 +1,174 @@
+/* ==========================================================
+   LeadChecker – skórka Design Systemu dla panelu agencji
+   (Pulpit, Moje Leady, Mój profil, Portfel LeadCoin).
+   Ładowana PO css/panel.css (i css/panel-profil.css).
+   Kolory w panel.css i panel-profil.css pochodzą z tokenów --ds-*
+   (css/design-system.css), ten plik ujednolica typografię,
+   sidebar, karty, tabele, statusy i przyciski.
+   Tylko warstwa wizualna: bez zmian w HTML-u formularzy i JS.
+   ========================================================== */
+
+body { background: var(--ds-tlo); color: var(--ds-tekst); font-family: var(--ds-font); }
+.panel-loader-kolo { border-top-color: var(--ds-akcent); }
+
+/* RWD: szerokie elementy (np. zakładki) przewijają się, a nie rozpychają strony */
+.panel-glowny,
+.panel-tresc { min-width: 0; }
+.profil-strona .profil-zakladki { max-width: 100%; scrollbar-width: none; }
+.profil-strona .profil-zakladka-panel,
+.profil-strona .profil-karta,
+.profil-strona .profil-wizytowka-info,
+.profil-strona .profil-tagi,
+.profil-strona .profil-miejscowosc-dodawanie { min-width: 0; max-width: 100%; }
+.profil-strona .profil-wizytowka-info a,
+.profil-strona .profil-wizytowka-info span { overflow-wrap: anywhere; }
+
+/* ---------- Sidebar (jak .ds-sidebar / .ds-sidebar-link) ---------- */
+
+.panel-sidebar { background: var(--ds-granat); color: #CBD5E1; }
+.panel-logo { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+
+.panel-menu { gap: 4px; }
+
+.panel-menu-link {
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--ds-radius-sm);
+    color: #CBD5E1;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.panel-menu-link:hover { background: var(--ds-grafit); color: #FFFFFF; }
+
+.panel-menu-link.aktywny,
+.panel-menu-link[aria-current="page"] {
+    background: var(--ds-grafit);
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--ds-akcent);
+}
+
+.panel-menu-link:focus-visible { outline: none; box-shadow: var(--ds-focus); }
+
+.panel-sidebar-stopka { color: var(--ds-tekst-3); letter-spacing: 0.06em; }
+
+/* ---------- Topbar ---------- */
+
+.panel-topbar { min-height: 72px; background: rgba(255, 255, 255, 0.96); }
+.panel-topbar-etykieta,
+.panel-saldo > span { color: var(--ds-tekst-3); font-weight: 600; letter-spacing: 0.06em; }
+.panel-saldo { border-radius: var(--ds-radius-sm); }
+.panel-avatar-przycisk { font-weight: 600; }
+
+/* ---------- Nagłówki stron (jak .ds-etykieta-nad / .ds-tytul / .ds-podtytul) ---------- */
+
+.panel-sekcja-etykieta {
+    color: var(--ds-tekst-3);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+}
+
+.panel-powitanie h1,
+.panel-tresc > section h1,
+.panel-tresc h1 {
+    color: var(--ds-tekst);
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0;
+}
+
+.panel-powitanie p { color: var(--ds-tekst-3); font-size: 14px; }
+
+/* ---------- Statusy (jak .ds-pigulka-*) ---------- */
+
+.lead-status,
+.pulpit-lead-status,
+.ogloszenie-status,
+.profil-publiczny-status {
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+/* ---------- Przyciski akcji w tabelach i kartach ---------- */
+
+.lead-odkryj,
+.pulpit-lead-prawa a {
+    min-height: 36px;
+    border-radius: var(--ds-radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 0.15s ease;
+}
+
+.lead-odkryj:hover:not(:disabled),
+.pulpit-lead-prawa a:hover { background: var(--ds-akcent-ciemny); }
+
+.lead-odkryj:focus-visible,
+.pulpit-lead-prawa a:focus-visible { outline: none; box-shadow: var(--ds-focus); }
+
+/* ---------- Tabele (jak .ds-tabela) ---------- */
+
+.panel-tresc table th {
+    background: var(--ds-tlo);
+    color: var(--ds-tekst-3);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.panel-tresc table td { border-bottom-color: var(--ds-ramka); }
+.panel-tresc table tbody tr:hover { background: var(--ds-tlo); }
+
+/* ---------- Perfect Match: ikony kategorii zamiast kodów K01–K12 ---------- */
+
+.profil-strona .profil-match-element-gora {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.profil-strona .profil-match-element-gora::before {
+    content: var(--pm-tresc, none);
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    background: var(--ds-akcent);
+    -webkit-mask: var(--pm-ikona, none) center / contain no-repeat;
+    mask: var(--pm-ikona, none) center / contain no-repeat;
+}
+
+.profil-strona .profil-match-nieaktywna .profil-match-element-gora::before { background: var(--ds-tekst-3); }
+
+/* Najlepsza cena sprzedaży */
+.profil-strona .profil-match-element[data-match-id="K01"] { --pm-tresc: ""; --pm-ikona: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z%27/%3E%3Ccircle cx=%277.5%27 cy=%277.5%27 r=%271.5%27/%3E%3C/svg%3E"); }
+/* Marketing i promocja */
+.profil-strona .profil-match-element[data-match-id="K02"] { --pm-tresc: ""; --pm-ikona: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 11v2a1 1 0 0 0 1 1h3l5 4V6l-5 4H4a1 1 0 0 0-1 1z%27/%3E%3Cpath d=%27M16 9a3 3 0 0 1 0 6M19 6a7 7 0 0 1 0 12%27/%3E%3C/svg%3E"); }
+/* Negocjacje */
+.profil-strona .profil-match-element[data-match-id="K03"] { --pm-tresc: ""; --pm-ikona: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z%27/%3E%3Cpath d=%27M8.5 12h.01M12 12h.01M15.5 12h.01%27/%3E%3C/svg%3E"); }
+/* Bezpieczeństwo prawne */
+.profil-strona .profil-match-element[data-match-id="K04"] { --pm-tresc: ""; --pm-ikona: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%275%27 y=%2711%27 width=%2714%27 height=%2710%27 rx=%272%27/%3E%3Cpath d=%27M8 11V7a4 4 0 0 1 8 0v4%27/%3E%3C/svg%3E"); }
+/* Znalezienie kupującego */
+.profil-strona .profil-match-element[data-match-id="K05"] { --pm-tresc: ""; --pm-ikona: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%279%27 cy=%278%27 r=%274%27/%3E%3Cpath d=%27M2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 9M22 21a7 7 0 0 0-4-6.3%27/%3E%3C/svg%3E"); }
+/* Kontakt i zaangażowanie */
+.profil-strona .profil-match-element[data-match-id="K06"] { --pm-tresc: ""; --pm-ikona: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%273%27 y=%275%27 width=%2718%27 height=%2714%27 rx=%272%27/%3E%3Cpath d=%27M3 7l9 6 9-6%27/%3E%3C/svg%3E"); }
+/* Oszczędność czasu */
+.profil-strona .profil-match-element[data-match-id="K07"] { --pm-tresc: ""; --pm-ikona: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279%27/%3E%3Cpath d=%27M12 7v5l3 2%27/%3E%3C/svg%3E"); }
+/* Przygotowanie nieruchomości */
+.profil-strona .profil-match-element[data-match-id="K08"] { --pm-tresc: ""; --pm-ikona: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z%27/%3E%3C/svg%3E"); }
+/* Organizacja transakcji */
+.profil-strona .profil-match-element[data-match-id="K09"] { --pm-tresc: ""; --pm-ikona: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%273%27 y=%277%27 width=%2718%27 height=%2713%27 rx=%272%27/%3E%3Cpath d=%27M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18%27/%3E%3C/svg%3E"); }
+/* Przejrzyste wynagrodzenie */
+.profil-strona .profil-match-element[data-match-id="K10"] { --pm-tresc: ""; --pm-ikona: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279%27/%3E%3Cpath d=%27M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2%27/%3E%3C/svg%3E"); }
+/* Doświadczenie i wiedza */
+.profil-strona .profil-match-element[data-match-id="K11"] { --pm-tresc: ""; --pm-ikona: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z%27/%3E%3C/svg%3E"); }
+/* Indywidualne podejście */
+.profil-strona .profil-match-element[data-match-id="K12"] { --pm-tresc: ""; --pm-ikona: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%279%27 cy=%278%27 r=%274%27/%3E%3Cpath d=%27M2 21a7 7 0 0 1 11-5.7M19 21l-3-3a2 2 0 1 1 3-2.6 2 2 0 1 1 3 2.6z%27/%3E%3C/svg%3E"); }

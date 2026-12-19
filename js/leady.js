@@ -110,6 +110,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function pobierzStatusWidoczny(lead) {
+        if (lead.status === "returned") {
+            return "returned";
+        }
+
         if (lead.status === "unlocked") {
             return "unlocked";
         }
@@ -246,9 +250,19 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         aktualizujLiczniki();
 
+        if (window.LeadZrodlo) {
+            window.LeadZrodlo.odswiezWszystkieSla();
+        }
+
         licznikTimer =
             window.setInterval(
-                aktualizujLiczniki,
+                () => {
+                    aktualizujLiczniki();
+
+                    if (window.LeadZrodlo) {
+                        window.LeadZrodlo.odswiezWszystkieSla();
+                    }
+                },
                 1000
             );
     }
@@ -259,6 +273,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             expired: "Wygasł",
             available: "Dostępny",
             unlocked: "Odblokowany",
+            returned: "Odrzucony",
             archived: "Archiwalny"
         };
 
@@ -537,15 +552,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     ) {
         ukryjKomunikat();
 
-        const potwierdzenie =
-            window.confirm(
-                "Odrzucić ten lead? Po odrzuceniu zostanie przekazany kolejnej najlepiej dopasowanej agencji."
-            );
-
-        if (!potwierdzenie) {
-            return;
-        }
-
         przyciskOdrzuc.disabled = true;
 
         if (przyciskOdkryj) {
@@ -563,7 +569,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 await klient.rpc(
                     "odrzuc_lead",
                     {
-                        p_id_leada:
+                        p_lead_id:
                             lead.id_leada
                     }
                 );
@@ -575,7 +581,12 @@ document.addEventListener("DOMContentLoaded", async () => {
             const dane =
                 wynik.data || {};
 
-            if (
+            if (dane.wynik === "zwrocony") {
+                pokazKomunikat(
+                    "Lead został odrzucony.",
+                    "info"
+                );
+            } else if (
                 dane.wynik ===
                 "brak_kolejnej_agencji"
             ) {
@@ -610,6 +621,224 @@ document.addEventListener("DOMContentLoaded", async () => {
         } finally {
             przyciskOdrzuc.textContent =
                 poprzedniTekst;
+        }
+    }
+
+    // Tura 3: badge źródła + priorytety sprzedającego (bez kodów K01–K12).
+    function renderujZrodlo(komorka, lead) {
+        const narzedzia = window.LeadZrodlo;
+
+        if (!narzedzia) {
+            return;
+        }
+
+        const badge =
+            narzedzia.utworzBadge(lead);
+
+        if (badge) {
+            komorka.appendChild(badge);
+        }
+
+        const priorytety =
+            narzedzia.utworzPriorytety(
+                lead.kryteria_match
+            );
+
+        if (priorytety) {
+            komorka.appendChild(priorytety);
+        }
+    }
+
+    // Tura 3: SLA dla leada w statusie ASSIGNED.
+    function renderujAkcjeSla(kontener, lead) {
+        const sla =
+            window.LeadZrodlo.utworzSla(
+                lead.sla_deadline
+            );
+
+        const przyciski =
+            document.createElement("div");
+
+        przyciski.className =
+            "lead-sla-akcje";
+
+        const akceptuj =
+            document.createElement("button");
+
+        akceptuj.type = "button";
+        akceptuj.className =
+            "ds-btn ds-btn-primary";
+        akceptuj.textContent =
+            "Akceptuj i odbierz";
+
+        const odrzuc =
+            document.createElement("button");
+
+        odrzuc.type = "button";
+        odrzuc.className =
+            "ds-btn ds-btn-secondary";
+        odrzuc.textContent = "Odrzuć";
+
+        function pokazPrzyciski() {
+            przyciski.replaceChildren(
+                akceptuj,
+                odrzuc
+            );
+        }
+
+        // Krótkie potwierdzenie w miejscu, bez okna przeglądarki.
+        function pokazPotwierdzenie() {
+            const pytanie =
+                document.createElement("span");
+
+            pytanie.className =
+                "lead-odrzuc-pytanie";
+            pytanie.textContent =
+                "Na pewno odrzucić?";
+
+            const tak =
+                document.createElement("button");
+
+            tak.type = "button";
+            tak.className =
+                "ds-btn ds-btn-secondary";
+            tak.textContent = "Tak, odrzuć";
+
+            const anuluj =
+                document.createElement("button");
+
+            anuluj.type = "button";
+            anuluj.className =
+                "ds-btn ds-btn-ghost";
+            anuluj.textContent = "Anuluj";
+
+            tak.addEventListener("click", () => {
+                anuluj.disabled = true;
+                odrzucLead(lead, tak, null);
+            });
+
+            anuluj.addEventListener(
+                "click",
+                pokazPrzyciski
+            );
+
+            przyciski.replaceChildren(
+                pytanie,
+                tak,
+                anuluj
+            );
+        }
+
+        akceptuj.addEventListener("click", () => {
+            akceptujLead(lead, akceptuj, odrzuc);
+        });
+
+        odrzuc.addEventListener(
+            "click",
+            pokazPotwierdzenie
+        );
+
+        pokazPrzyciski();
+
+        kontener.append(sla, przyciski);
+    }
+
+    async function akceptujLead(
+        lead,
+        przycisk,
+        przyciskOdrzuc
+    ) {
+        ukryjKomunikat();
+
+        przycisk.disabled = true;
+        przyciskOdrzuc.disabled = true;
+
+        const poprzedniTekst =
+            przycisk.textContent;
+
+        przycisk.textContent =
+            "Akceptowanie...";
+
+        try {
+            const wynik =
+                await klient.rpc(
+                    "akceptuj_lead",
+                    {
+                        p_lead_id:
+                            lead.id_leada
+                    }
+                );
+
+            if (wynik.error) {
+                throw wynik.error;
+            }
+
+            const dane =
+                Array.isArray(wynik.data)
+                    ? wynik.data[0]
+                    : wynik.data;
+
+            if (!dane) {
+                throw new Error(
+                    "Brak odpowiedzi serwera."
+                );
+            }
+
+            if (dane.wynik === "brak_srodkow") {
+                pokazKomunikat(
+                    "Nie masz wystarczającej liczby LeadCoin. Doładuj portfel, aby zaakceptować lead.",
+                    "blad"
+                );
+                return;
+            }
+
+            pokazKomunikat(
+                dane.wynik === "zaakceptowany"
+                    ? "Lead zaakceptowany. Dane kontaktowe klienta są poniżej."
+                    : "Ten lead był już zaakceptowany.",
+                "sukces"
+            );
+
+            if (dane.saldo_po_operacji !== null && dane.saldo_po_operacji !== undefined) {
+                ustawSaldo(dane.saldo_po_operacji);
+            }
+
+            await pobierzLeady();
+        } catch (error) {
+            console.error(
+                "Błąd akceptacji leada:",
+                error
+            );
+
+            pokazKomunikat(
+                "Nie udało się zaakceptować leada. Spróbuj ponownie.",
+                "blad"
+            );
+        } finally {
+            przycisk.disabled = false;
+            przyciskOdrzuc.disabled = false;
+            przycisk.textContent =
+                poprzedniTekst;
+        }
+    }
+
+    function ustawSaldo(wartosc) {
+        if (saldoWidoku) {
+            saldoWidoku.textContent = wartosc;
+        }
+
+        if (saldoTopbar) {
+            saldoTopbar.textContent = wartosc;
+        }
+
+        const baner =
+            document.getElementById(
+                "leady-baner-saldo"
+            );
+
+        if (baner) {
+            baner.hidden =
+                Number(wartosc) > 0;
         }
     }
 
@@ -730,7 +959,12 @@ document.addEventListener("DOMContentLoaded", async () => {
                     lead
                 );
 
-            if (wynikMatch !== null) {
+            if (lead.lead_category) {
+                renderujZrodlo(
+                    dopasowanie,
+                    lead
+                );
+            } else if (wynikMatch !== null) {
                 const matchKarta =
                     document.createElement("div");
 
@@ -940,6 +1174,23 @@ document.addEventListener("DOMContentLoaded", async () => {
                 lead.id_dopasowania;
 
             if (
+                lead.sla_deadline &&
+                lead.status === "new"
+            ) {
+                renderujAkcjeSla(
+                    akcjeKontener,
+                    lead
+                );
+            } else if (lead.status === "returned") {
+                const info =
+                    document.createElement("span");
+
+                info.className = "lead-odrzuc-pytanie";
+                info.textContent =
+                    "Lead odrzucony przez Twoje biuro";
+
+                akcjeKontener.appendChild(info);
+            } else if (
                 lead.status ===
                 "unlocked"
             ) {
@@ -1203,15 +1454,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             !wynik.error &&
             wynik.data
         ) {
-            if (saldoWidoku) {
-                saldoWidoku.textContent =
-                    wynik.data.saldo;
-            }
-
-            if (saldoTopbar) {
-                saldoTopbar.textContent =
-                    wynik.data.saldo;
-            }
+            ustawSaldo(
+                wynik.data.saldo
+            );
         }
     }
 

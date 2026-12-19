@@ -1,0 +1,121 @@
+/* Perfect Match Tura 3: badge źródła, priorytety, SLA, baner salda.
+   Tylko tokeny z design-system.css. */
+
+.lead-zrodlo {
+    margin-bottom: 8px;
+    white-space: nowrap;
+}
+
+.lead-zrodlo-perfect      { background: var(--ds-info-tlo);    color: var(--ds-info-tekst); }
+.lead-zrodlo-wyrozniony   { background: var(--ds-ostrz-tlo);   color: var(--ds-ostrz-tekst); }
+.lead-zrodlo-automatyczny { background: var(--ds-neutral-tlo); color: var(--ds-neutral-tekst); }
+.lead-zrodlo-bezposredni  { background: var(--ds-ramka);       color: var(--ds-granat); }
+
+.lead-priorytety {
+    display: grid;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.lead-priorytety-etykieta {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ds-tekst-3);
+}
+
+.lead-priorytety-tagi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.lead-priorytet {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1px solid var(--ds-ramka);
+    border-radius: 999px;
+    background: var(--ds-karta);
+    color: var(--ds-tekst);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.lead-sla {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ds-info-tekst);
+}
+
+.lead-sla::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.lead-sla.lead-sla-minal {
+    color: var(--ds-blad-tekst);
+}
+
+.lead-sla-akcje {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lead-sla-akcje .ds-btn {
+    min-height: 40px;
+    font-size: 13px;
+}
+
+.lead-odrzuc-pytanie {
+    font-size: 13px;
+    color: var(--ds-tekst-2);
+    align-self: center;
+}
+
+.lead-status-returned {
+    background: var(--ds-neutral-tlo);
+    color: var(--ds-neutral-tekst);
+}
+
+.leady-baner-saldo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: var(--ds-odstep);
+}
+
+.leady-baner-saldo a {
+    color: var(--ds-akcent);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.leady-baner-saldo a:hover {
+    text-decoration: underline;
+}
+
+/* Pulpit: badge w ostatnich leadach */
+.pulpit-lead-prawa .lead-zrodlo {
+    margin-bottom: 0;
+}
+
+.pulpit-lead-prawa .lead-sla {
+    font-size: 12px;
+}
+
+.pulpit-lead-status.status-returned {
+    background: var(--ds-neutral-tlo);
+    color: var(--ds-neutral-tekst);
+}

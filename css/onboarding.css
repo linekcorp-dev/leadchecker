@@ -273,7 +273,7 @@
     padding: 20px;
     background:
         linear-gradient(180deg, var(--o-granat) 0%, rgba(15, 23, 42, 0.2) 45%, rgba(15, 23, 42, 0.55) 100%),
-        url("../assets/hero.png") 70% 60% / cover no-repeat;
+        url("../assets/hero.webp") 70% 60% / cover no-repeat;
 }
 
 .ob-ai-karta {

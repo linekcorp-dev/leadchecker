@@ -1488,12 +1488,19 @@
     list.replaceChildren.apply(list, organic.map(a => agencyCard(a, "PERFECT_MATCH")));
 
     auto.hidden = !ready || !organic.length;
-    empty.hidden = !ready || organic.length > 0 || Boolean(promo) || state.matchesError;
+    // Brak biur albo błąd pobierania listy: zawsze zostaje przycisk zgłoszenia
+    // (przydział automatyczny), żeby klient nie utknął na pustym ekranie.
+    empty.hidden = !ready || organic.length > 0 || Boolean(promo);
 
+    const emptyTitle = qs("#wynikiPusty .dop-pusty-tytul");
     if (state.matchesError) {
-      wynikiBlad("Nie udało się pobrać dopasowanych biur. Spróbuj ponownie za chwilę.");
+      emptyTitle.textContent = "Nie udało się wczytać listy biur";
+    } else {
+      emptyTitle.textContent = "Nie mamy jeszcze biura partnerskiego w ";
+      const city = el("span", "", state.data.city);
+      city.id = "wynikiPustyMiasto";
+      emptyTitle.appendChild(city);
     }
-    qs("#wynikiPustyMiasto").textContent = state.data.city;
 
     qs("#wynikiPodtytul").textContent = ready && !organic.length && !promo
       ? "Twoje priorytety zapisaliśmy. Zero spamu – dane trafią tylko do jednego biura."

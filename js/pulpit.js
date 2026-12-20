@@ -55,6 +55,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function pobierzStatusWidoczny(lead) {
+    if (lead.status === "returned") {
+        return "returned";
+    }
+
     if (lead.status === "unlocked") {
         return "unlocked";
     }
@@ -95,7 +99,8 @@ function nazwaStatusu(status) {
         new: "Nowy",
         available: "Dostępny",
         unlocked: "Odblokowany",
-        archived: "Archiwalny"
+        archived: "Archiwalny",
+        returned: "Odrzucony"
     };
 
     return (
@@ -217,11 +222,30 @@ function nazwaStatusu(status) {
             link.href = "leady.html";
             link.textContent = "Zobacz lead";
 
+            const narzedzia = window.LeadZrodlo;
+            const badge =
+                narzedzia && lead.lead_category
+                    ? narzedzia.utworzBadge(lead)
+                    : null;
+
             prawa.append(
-                dopasowanie,
-                status,
-                link
+                badge || dopasowanie,
+                status
             );
+
+            if (
+                narzedzia &&
+                lead.sla_deadline &&
+                lead.status === "new"
+            ) {
+                prawa.appendChild(
+                    narzedzia.utworzSla(
+                        lead.sla_deadline
+                    )
+                );
+            }
+
+            prawa.appendChild(link);
 
             element.append(
                 glowna,
@@ -551,6 +575,13 @@ function nazwaStatusu(status) {
         renderujLeady(
             wynikOstatnich.data || []
         );
+
+        if (window.LeadZrodlo) {
+            window.setInterval(
+                window.LeadZrodlo.odswiezWszystkieSla,
+                30000
+            );
+        }
     } catch (error) {
         console.error(
             "Błąd ładowania pulpitu:",
@@ -561,4 +592,4 @@ function nazwaStatusu(status) {
             "Nie udało się wczytać wszystkich danych pulpitu. Odśwież stronę lub spróbuj ponownie za chwilę."
         );
     }
-});
+});

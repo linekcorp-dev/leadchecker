@@ -76,21 +76,10 @@ document.addEventListener(
                     "Wysyłanie...";
 
                 try {
-                    const lokalnie =
-                        window.location.hostname ===
-                            "127.0.0.1" ||
-                        window.location.hostname ===
-                            "localhost";
-
                     const redirectTo =
-                        lokalnie
-                            ? (
-                                window.location.origin +
-                                "/agencja/nowe-haslo.html"
-                            )
-                            : (
-                                "https://leadchecker.pl/agencja/nowe-haslo.html"
-                            );
+                        window.adresPowrotuZMaila(
+                            "/agencja/nowe-haslo.html"
+                        );
 
                     const wynik =
                         await klient.auth

@@ -205,6 +205,20 @@ document.addEventListener("DOMContentLoaded", async () => {
             wynikAgencji.error ||
             !wynikAgencji.data
         ) {
+            // Konto założone na NIP z katalogu: przy pierwszym logowaniu
+            // przejmuje istniejącą wizytówkę i trafia do edycji profilu.
+            const przejecie = await klient.rpc(
+                "przejmij_agencje_po_nip"
+            );
+
+            if (!przejecie.error && przejecie.data) {
+                window.location.replace(
+                    "profil.html?przejeto=1"
+                );
+
+                return;
+            }
+
             console.error(
                 "Nie udało się pobrać agencji:",
                 wynikAgencji.error

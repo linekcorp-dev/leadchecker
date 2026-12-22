@@ -142,6 +142,23 @@
   font-size: 12px;
 }
 
+.dop-region {
+  justify-self: start;
+}
+
+.dop-opis {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ds-tekst-2);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
 .dop-tagi {
   display: flex;
   flex-wrap: wrap;

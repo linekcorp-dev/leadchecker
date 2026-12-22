@@ -8,6 +8,14 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    // Pierwsze wejście po przejęciu wizytówki z katalogu (js/panel-auth.js).
+    const przejeto = document.getElementById("profil-przejeto");
+
+    if (przejeto) {
+        przejeto.hidden =
+            new URLSearchParams(window.location.search).get("przejeto") !== "1";
+    }
+
     // Zapis tylko przy zmianie, żeby obserwator DOM nie wpadł w pętlę.
     function ustawTekst(element, tekst) {
         if (element && element.textContent !== tekst) {

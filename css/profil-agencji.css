@@ -71,6 +71,30 @@
     background: rgba(255, 255, 255, 0.1);
 }
 
+/* Przejęcie wizytówki (biuro z katalogu, bez konta) */
+.wizytowka-przejmij {
+    border-bottom: 1px solid #BFDBFE;
+    background: var(--ds-info-tlo);
+}
+
+.wizytowka-przejmij .wizytowka-kontener {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.wizytowka-przejmij p {
+    flex: 1 1 320px;
+    margin: 0;
+    color: var(--ds-granat);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
 /* Karty */
 .wizytowka-karta {
     padding: 24px;

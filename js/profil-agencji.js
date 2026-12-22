@@ -406,6 +406,26 @@
         }
     }
 
+    // Biuro z katalogu nie ma konta: bez odznaki partnera, bez formularza
+    // kontaktu (nie mamy jego telefonu ani e-maila), z paskiem przejęcia.
+    function renderujNieprzejete(profil) {
+        const status = $("[data-agencja-status]");
+        status.textContent = "Biuro z regionu";
+        status.classList.remove("wizytowka-odznaka-aktywna");
+
+        $("[data-agencja-specjalizacje-sekcja]").hidden = true;
+        $("[data-agencja-kontakt]").hidden = true;
+        $("[data-wizytowka-przejmij-link]").href =
+            "rejestracja.html?nip=" + encodeURIComponent(String(profil.nip || ""));
+        $("[data-wizytowka-przejmij]").hidden = false;
+
+        if (!String(profil.opis || "").trim()) {
+            $("[data-agencja-opis]").textContent = "To biuro nie ma jeszcze opisu.";
+        }
+
+        pokazKrok("katalog");
+    }
+
     // ---------- Dane ----------
 
     async function pobierzPodgladWlasciciela() {
@@ -615,7 +635,9 @@
 
         const profil = podglad ? podglad.profil : profilPubliczny;
 
-        if (!podglad) {
+        const nieprzejete = !podglad && profil.isClaimed === false;
+
+        if (!podglad && !nieprzejete) {
             profil.specjalizacje = await pobierzSpecjalizacjePubliczne();
         }
 
@@ -624,6 +646,12 @@
         renderujOpis(profil, Boolean(podglad));
         ustawTagi($("[data-agencja-specjalizacje]"), $("[data-agencja-specjalizacje-pusto]"), profil.specjalizacje || []);
         ustawTagi($("[data-agencja-miasta]"), $("[data-agencja-miasta-pusto]"), profil.miejscowosci || []);
+
+        if (nieprzejete) {
+            renderujNieprzejete(profil);
+            pokazTresc();
+            return;
+        }
 
         ustawFormularz(Boolean(podglad));
 

@@ -243,6 +243,11 @@ a {
     line-height: 1.5;
 }
 
+.auth-przejecie {
+    margin: 0;
+    line-height: 1.5;
+}
+
 .auth-logowanie {
     margin: 24px 0 0;
 

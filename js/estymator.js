@@ -1441,14 +1441,24 @@
       info.appendChild(link);
     }
 
-    const score = el("div", "dop-wynik");
-    score.appendChild(el("strong", "", Math.max(0, Math.min(100, Number(agency.match_score) || 0)) + "%"));
-    score.appendChild(el("span", "", "dopasowania"));
+    // Biuro z katalogu (bez konta) nie ma ocen: neutralna pigułka i opis zamiast %.
+    const fromCatalog = agency.is_claimed === false;
 
-    top.append(logo, info, score);
+    top.append(logo, info);
+    if (!fromCatalog) {
+      const score = el("div", "dop-wynik");
+      score.appendChild(el("strong", "", Math.max(0, Math.min(100, Number(agency.match_score) || 0)) + "%"));
+      score.appendChild(el("span", "", "dopasowania"));
+      top.appendChild(score);
+    }
     card.appendChild(top);
 
-    const tags = strongCriteria(agency);
+    if (fromCatalog) {
+      card.appendChild(el("span", "ds-pigulka dop-region", "Biuro z regionu"));
+      if (agency.opis) card.appendChild(el("p", "dop-opis", String(agency.opis)));
+    }
+
+    const tags = fromCatalog ? [] : strongCriteria(agency);
     if (tags.length) {
       const list = el("ul", "dop-tagi");
       list.setAttribute("aria-label", "Mocne strony biura w Twoich priorytetach");
@@ -1486,6 +1496,14 @@
     if (promo) preferred.appendChild(agencyCard(promo, "PREFERRED"));
 
     list.replaceChildren.apply(list, organic.map(a => agencyCard(a, "PERFECT_MATCH")));
+
+    const onlyCatalog = organic.length > 0 && !promo && organic.every(a => a.is_claimed === false);
+    qs("#wynikiTytul").textContent = onlyCatalog
+      ? "Biura z Twojego regionu"
+      : "Biura najlepiej dopasowane do Twoich potrzeb";
+    qs("#wynikiAuto p").textContent = onlyCatalog
+      ? "Nie chcesz wybierać? Dobierzemy dla Ciebie jedno biuro z regionu."
+      : "Nie chcesz wybierać? Przekażemy zgłoszenie biuru z najwyższym dopasowaniem.";
 
     auto.hidden = !ready || !organic.length;
     // Brak biur albo błąd pobierania listy: zawsze zostaje przycisk zgłoszenia
@@ -1566,8 +1584,14 @@
     linkBox.hidden = true;
 
     if (assignment.agency_id && name) {
-      text.textContent = "Twoje zgłoszenie trafiło do biura " + name + ". Biuro skontaktuje się z Tobą wkrótce.";
-      spam.textContent = "Zero spamu — Twoje dane trafiły wyłącznie do tego jednego biura.";
+      // Biuro z katalogu nie ma jeszcze konta: zgłoszenie przekazuje mu LeadChecker.
+      if (assignment.is_claimed === false) {
+        text.textContent = "Przyjęliśmy zgłoszenie. Przekażemy je wybranemu biuru: " + name + ".";
+        spam.textContent = "Zero spamu — Twoje dane trafią wyłącznie do tego jednego biura.";
+      } else {
+        text.textContent = "Twoje zgłoszenie trafiło do biura " + name + ". Biuro skontaktuje się z Tobą wkrótce.";
+        spam.textContent = "Zero spamu — Twoje dane trafiły wyłącznie do tego jednego biura.";
+      }
 
       if (assignment.slug) {
         const link = el("a", "", "Zobacz wizytówkę biura ↗");

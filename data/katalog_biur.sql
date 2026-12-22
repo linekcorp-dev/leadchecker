@@ -368,5 +368,366 @@ select public.importuj_katalog_biur('[
    "Bielsko-Biała",
    "woj. śląskie"
   ]
+ },
+ {
+  "nazwa": "#NIERUCHOMOŚCI Sebastian Ignaszak",
+  "nip": "7791628849",
+  "opis": "Biuro nieruchomości z Poznania. Pośredniczy w sprzedaży mieszkań i domów, prezentuje oferty nieruchomości oraz prowadzi konsultacje. Pomaga także w sprawach związanych z finansowaniem zakupu.",
+  "obszary": [
+   "Poznań",
+   "woj. wielkopolskie"
+  ]
+ },
+ {
+  "nazwa": "Advestor Premium House",
+  "nip": "8762232084",
+  "opis": "Biuro nieruchomości z siedzibą w Poznaniu. Zajmuje się sprzedażą i zakupem nieruchomości, transakcjami łączonymi oraz sprzedażą inwestycji deweloperskich. Pomaga też w finansowaniu zakupu.",
+  "obszary": [
+   "Poznań",
+   "woj. wielkopolskie"
+  ]
+ },
+ {
+  "nazwa": "Poznański Agent Nieruchomości",
+  "nip": "9721356795",
+  "opis": "Biuro nieruchomości działające w Poznaniu i okolicach. Pomaga w sprzedaży, zakupie i zamianie mieszkań, przygotowuje wyceny oraz wspiera klientów w sprawach kredytu i sprzedaży po spadku.",
+  "obszary": [
+   "Poznań",
+   "woj. wielkopolskie"
+  ]
+ },
+ {
+  "nazwa": "PRIMUM HOME Nieruchomości",
+  "nip": "7771271491",
+  "opis": "Biuro nieruchomości z siedzibą w centrum Poznania. Zajmuje się sprzedażą i zakupem nieruchomości oraz zarządzaniem wynajmem. Obsługuje właścicieli i kupujących z Poznania oraz okolic.",
+  "obszary": [
+   "Poznań",
+   "woj. wielkopolskie"
+  ]
+ },
+ {
+  "nazwa": "PROPERTY & HOMES",
+  "nip": "7831715685",
+  "opis": "Spółka z Poznania zajmująca się pośrednictwem w obrocie nieruchomościami. Oferuje też doradztwo finansowe, home staging, projektowanie wnętrz, sesje fotograficzne i wirtualne spacery.",
+  "obszary": [
+   "Poznań",
+   "woj. wielkopolskie"
+  ]
+ },
+ {
+  "nazwa": "Bian Estate&Design",
+  "nip": "7811761185",
+  "opis": "Biuro nieruchomości z Poznania. Zajmuje się obsługą, prezentacją i promocją ofert nieruchomości. Pomaga klientom przy sprzedaży, zakupie oraz najmie mieszkań i innych nieruchomości.",
+  "obszary": [
+   "Poznań",
+   "woj. wielkopolskie"
+  ]
+ },
+ {
+  "nazwa": "REALTY Nieruchomości Ewa Mania",
+  "nip": "6972159926",
+  "opis": "Biuro nieruchomości z siedzibą w Lesznie. Pośredniczy w sprzedaży nieruchomości, przyjmuje zgłoszenia ofert i poszukiwań oraz pomaga w sprawach kredytowych klientom z Leszna i regionu.",
+  "obszary": [
+   "Leszno",
+   "woj. wielkopolskie"
+  ]
+ },
+ {
+  "nazwa": "Szwałek Nieruchomości",
+  "nip": "6972390351",
+  "opis": "Biuro nieruchomości z siedzibą w Lesznie. Udostępnia oferty nieruchomości, odpowiada na pytania klientów i pomaga w realizacji transakcji. Działa na terenie Leszna i województwa wielkopolskiego.",
+  "obszary": [
+   "Leszno",
+   "woj. wielkopolskie"
+  ]
+ },
+ {
+  "nazwa": "Bokś Nieruchomości",
+  "nip": "8971922930",
+  "opis": "Biuro nieruchomości z siedzibą w Lesznie, działające też w Poznaniu. Zajmuje się sprzedażą, zakupem i wynajmem mieszkań, domów, działek oraz lokali. Oferuje także bezpłatną wycenę.",
+  "obszary": [
+   "Leszno",
+   "woj. wielkopolskie"
+  ]
+ },
+ {
+  "nazwa": "SMOLCZYŃSKA Biuro Nieruchomości",
+  "nip": "6181623557",
+  "opis": "Biuro nieruchomości z Kalisza, obsługujące także okolice Pleszewa i Ostrowa Wielkopolskiego. Zajmuje się sprzedażą i wynajmem mieszkań, domów, działek i lokali oraz pomaga w wycenie.",
+  "obszary": [
+   "Kalisz",
+   "woj. wielkopolskie"
+  ]
+ },
+ {
+  "nazwa": "Biuro Nieruchomości PATRIA",
+  "nip": "8521010956",
+  "opis": "Biuro nieruchomości ze Szczecina. Pośredniczy w obrocie mieszkaniami, domami, działkami i lokalami, przyjmuje zlecenia poszukiwań oraz oferuje fotografię i home staging nieruchomości.",
+  "obszary": [
+   "Szczecin",
+   "woj. zachodniopomorskie"
+  ]
+ },
+ {
+  "nazwa": "Salamon Nieruchomości",
+  "nip": "8513213099",
+  "opis": "Biuro nieruchomości z siedzibą w Szczecinie. Zajmuje się pośrednictwem w obrocie nieruchomościami, a dodatkowo oferuje home staging i pomoc w sprawach związanych z kredytem hipotecznym.",
+  "obszary": [
+   "Szczecin",
+   "woj. zachodniopomorskie"
+  ]
+ },
+ {
+  "nazwa": "Nyczka Nieruchomości",
+  "nip": "8511820234",
+  "opis": "Biuro nieruchomości ze Szczecina. Pośredniczy w sprzedaży nieruchomości, pomaga w zakupie i przyjmuje zlecenia poszukiwań. W ofercie ma też home staging oraz wsparcie w finansowaniu.",
+  "obszary": [
+   "Szczecin",
+   "woj. zachodniopomorskie"
+  ]
+ },
+ {
+  "nazwa": "PRIME Nieruchomości",
+  "nip": "9552542353",
+  "opis": "Biuro nieruchomości z siedzibą w Szczecinie, prowadzone przez spółkę Oskar. Zajmuje się pośrednictwem w obrocie nieruchomościami: przy zakupie, sprzedaży i najmie mieszkań oraz lokali.",
+  "obszary": [
+   "Szczecin",
+   "woj. zachodniopomorskie"
+  ]
+ },
+ {
+  "nazwa": "EM-Nieruchomości Ernest Menzel",
+  "nip": "8513211634",
+  "opis": "Agencja nieruchomości ze Szczecina. Pośredniczy w sprzedaży, kupnie i wynajmie mieszkań, domów, działek, lokali oraz obiektów. Prowadzi także zarządzanie najmem na zlecenie właścicieli.",
+  "obszary": [
+   "Szczecin",
+   "woj. zachodniopomorskie"
+  ]
+ },
+ {
+  "nazwa": "Elite Nieruchomości Krzysztof Makowski",
+  "nip": "9551945847",
+  "opis": "Biuro nieruchomości ze Szczecina, z ofertą także w okolicznych miejscowościach. Zajmuje się sprzedażą i wynajmem domów, mieszkań, działek i lokali oraz wyceną i certyfikatami energetycznymi.",
+  "obszary": [
+   "Szczecin",
+   "woj. zachodniopomorskie"
+  ]
+ },
+ {
+  "nazwa": "Inicio Nieruchomości",
+  "nip": "6691798149",
+  "opis": "Biuro nieruchomości z siedzibą w Koszalinie. Zajmuje się pośrednictwem w obrocie nieruchomościami i prezentacją ofert: domów, mieszkań oraz powierzchni usługowych w mieście i okolicy.",
+  "obszary": [
+   "Koszalin",
+   "woj. zachodniopomorskie"
+  ]
+ },
+ {
+  "nazwa": "Abakus Nieruchomości",
+  "nip": "6691657153",
+  "opis": "Biuro nieruchomości z siedzibą przy ulicy Zwycięstwa w Koszalinie. Świadczy usługi pośrednictwa i przesyła klientom oferty nieruchomości. Działa na terenie Koszalina i województwa.",
+  "obszary": [
+   "Koszalin",
+   "woj. zachodniopomorskie"
+  ]
+ },
+ {
+  "nazwa": "Babels Nieruchomości",
+  "nip": "6691081210",
+  "opis": "Biuro nieruchomości z Koszalina, działające także w Kołobrzegu, Ustroniu Morskim i Sarbinowie. Pośredniczy w sprzedaży, kupnie i wynajmie mieszkań, domów, działek oraz lokali usługowych.",
+  "obszary": [
+   "Koszalin",
+   "Kołobrzeg",
+   "woj. zachodniopomorskie"
+  ]
+ },
+ {
+  "nazwa": "Baltic View Nieruchomości",
+  "nip": "6711855928",
+  "opis": "Biuro nieruchomości z siedzibą w Kołobrzegu. Zajmuje się pośrednictwem w sprzedaży nieruchomości, prezentuje oferty oraz przyjmuje zgłoszenia od właścicieli i osób szukających mieszkania.",
+  "obszary": [
+   "Kołobrzeg",
+   "woj. zachodniopomorskie"
+  ]
+ },
+ {
+  "nazwa": "MB Nieruchomości Magdalena Brajczewska",
+  "nip": "5861534355",
+  "opis": "Biuro nieruchomości z siedzibą w Gdyni, działające w całym Trójmieście i okolicach. Zajmuje się sprzedażą i wynajmem nieruchomości oraz pośrednictwem w obrocie nieruchomościami.",
+  "obszary": [
+   "Gdynia",
+   "woj. pomorskie"
+  ]
+ },
+ {
+  "nazwa": "Dorota Zielińska Nieruchomości",
+  "nip": "7441349244",
+  "opis": "Biuro nieruchomości z siedzibą w Gdyni. Publikuje ogłoszenia dotyczące nieruchomości wraz ze zdjęciami i odpowiada na zapytania klientów. Działa na terenie Gdyni i województwa pomorskiego.",
+  "obszary": [
+   "Gdynia",
+   "woj. pomorskie"
+  ]
+ },
+ {
+  "nazwa": "Flatpoint Agencja Nieruchomości",
+  "nip": "8471621697",
+  "opis": "Agencja nieruchomości z biurem w Gdańsku, działająca w Trójmieście. Pośredniczy w transakcjach na rynku nieruchomości: przy kupnie, sprzedaży, najmie i wynajmie w Gdańsku, Sopocie i Gdyni.",
+  "obszary": [
+   "Gdańsk",
+   "Gdynia",
+   "Sopot",
+   "woj. pomorskie"
+  ]
+ },
+ {
+  "nazwa": "Hanna!!! Nieruchomości",
+  "nip": "5841020512",
+  "opis": "Biuro pośrednictwa w obrocie nieruchomościami z Gdańska. Zajmuje się sprzedażą, kupnem i wynajmem nieruchomości w Gdańsku, Gdyni i Sopocie. Pomaga też w sprawach związanych z kredytem.",
+  "obszary": [
+   "Gdańsk",
+   "Gdynia",
+   "Sopot",
+   "woj. pomorskie"
+  ]
+ },
+ {
+  "nazwa": "Ekspress Nieruchomości",
+  "nip": "9571165182",
+  "opis": "Spółka z Gdańska działająca na rynku nieruchomości w Trójmieście. Zajmuje się kupnem, sprzedażą i wynajmem nieruchomości, zarządzaniem najmem oraz obsługą inwestycji deweloperskich.",
+  "obszary": [
+   "Gdańsk",
+   "Gdynia",
+   "Sopot",
+   "woj. pomorskie"
+  ]
+ },
+ {
+  "nazwa": "Jatczak Nieruchomości",
+  "nip": "5841349956",
+  "opis": "Biuro nieruchomości z siedzibą w Gdańsku. Zajmuje się sprzedażą i wynajmem nieruchomości, prezentuje także oferty deweloperskie oraz pomaga klientom w sprawach związanych z kredytem.",
+  "obszary": [
+   "Gdańsk",
+   "woj. pomorskie"
+  ]
+ },
+ {
+  "nazwa": "Partner House Nieruchomości",
+  "nip": "5833444456",
+  "opis": "Spółka z siedzibą w Gdańsku, zajmująca się pośrednictwem w sprzedaży nieruchomości. Obsługuje właścicieli oraz osoby kupujące na terenie Gdańska i całego województwa pomorskiego.",
+  "obszary": [
+   "Gdańsk",
+   "woj. pomorskie"
+  ]
+ },
+ {
+  "nazwa": "EXTRA Nieruchomości Sopot",
+  "nip": "5850203034",
+  "opis": "Biuro nieruchomości z Sopotu, działające w całym Trójmieście. Zajmuje się sprzedażą, kupnem i wynajmem mieszkań, apartamentów, biur, magazynów i działek oraz doradztwem i obsługą transakcji.",
+  "obszary": [
+   "Sopot",
+   "Gdańsk",
+   "Gdynia",
+   "woj. pomorskie"
+  ]
+ },
+ {
+  "nazwa": "BESTPROFIT Nieruchomości",
+  "nip": "8392957919",
+  "opis": "Biuro nieruchomości z siedzibą w Słupsku. Zajmuje się sprzedażą i wynajmem mieszkań, domów, działek i obiektów. Prezentuje oferty deweloperskie i pomaga w sprawie kredytu hipotecznego.",
+  "obszary": [
+   "Słupsk",
+   "woj. pomorskie"
+  ]
+ },
+ {
+  "nazwa": "Solar Nieruchomości",
+  "nip": "9671126253",
+  "opis": "Biuro nieruchomości z siedzibą w Bydgoszczy. Zajmuje się pośrednictwem w sprzedaży nieruchomości, prezentuje inwestycje z rynku pierwotnego i pomaga klientom w sprawach kredytowych.",
+  "obszary": [
+   "Bydgoszcz",
+   "woj. kujawsko-pomorskie"
+  ]
+ },
+ {
+  "nazwa": "dm nieruchomości Dawid Mikołajski",
+  "nip": "9532543912",
+  "opis": "Biuro nieruchomości z Bydgoszczy. Oferuje sprzedaż i wynajem mieszkań, domów, działek oraz lokali i budynków użytkowych. Przyjmuje zgłoszenia ofert i współpracuje z deweloperami.",
+  "obszary": [
+   "Bydgoszcz",
+   "woj. kujawsko-pomorskie"
+  ]
+ },
+ {
+  "nazwa": "Dobre Miejsce Nieruchomości",
+  "nip": "9532315447",
+  "opis": "Biuro pośrednictwa działające w Bydgoszczy i okolicach. Pomaga w kupnie, najmie i sprzedaży nieruchomości: mieszkań, domów, działek, lokali, hal oraz ofert z rynku pierwotnego.",
+  "obszary": [
+   "Bydgoszcz",
+   "woj. kujawsko-pomorskie"
+  ]
+ },
+ {
+  "nazwa": "Makler Nieruchomości s.c.",
+  "nip": "9671426647",
+  "opis": "Biuro nieruchomości z Bydgoszczy. Pośredniczy w sprzedaży, kupnie i wynajmie mieszkań, domów, działek, lokali, hal oraz obiektów. Prezentuje także oferty z rynku pierwotnego.",
+  "obszary": [
+   "Bydgoszcz",
+   "woj. kujawsko-pomorskie"
+  ]
+ },
+ {
+  "nazwa": "Cieślar Nieruchomości",
+  "nip": "9671391647",
+  "opis": "Spółka z siedzibą w Osielsku, działająca w Bydgoszczy i okolicach. Pośredniczy w sprzedaży mieszkań, domów, działek oraz lokali użytkowych. Prowadzi też skup mieszkań i wyceny.",
+  "obszary": [
+   "Bydgoszcz",
+   "Osielsko",
+   "woj. kujawsko-pomorskie"
+  ]
+ },
+ {
+  "nazwa": "MTN Biuro Nieruchomości",
+  "nip": "9562043031",
+  "opis": "Biuro nieruchomości działające w Toruniu i okolicach. Pośredniczy w sprzedaży, zakupie i wynajmie mieszkań, domów, działek oraz lokali usługowych. Oferuje bezpłatną wycenę nieruchomości.",
+  "obszary": [
+   "Toruń",
+   "woj. kujawsko-pomorskie"
+  ]
+ },
+ {
+  "nazwa": "Marchlewicz Nieruchomości",
+  "nip": "9562251456",
+  "opis": "Biuro nieruchomości z siedzibą w Toruniu. Zajmuje się sprzedażą i wynajmem mieszkań, domów, działek oraz lokali i obiektów użytkowych. Obsługuje klientów z Torunia i okolic miasta.",
+  "obszary": [
+   "Toruń",
+   "woj. kujawsko-pomorskie"
+  ]
+ },
+ {
+  "nazwa": "Twoje Metry",
+  "nip": "5372662680",
+  "opis": "Biuro nieruchomości z Włocławka. Pośredniczy w sprzedaży i wynajmie mieszkań, domów, działek, lokali i hal. Przygotowuje nieruchomości do sprzedaży i pomaga w uzyskaniu finansowania.",
+  "obszary": [
+   "Włocławek",
+   "woj. kujawsko-pomorskie"
+  ]
+ },
+ {
+  "nazwa": "Do Kwadratu Nieruchomości i Marketing",
+  "nip": "8881490906",
+  "opis": "Biuro nieruchomości z siedzibą we Włocławku. Zajmuje się pośrednictwem w sprzedaży nieruchomości oraz marketingiem. Przyjmuje zgłoszenia ofert i poszukiwań od klientów z miasta i okolic.",
+  "obszary": [
+   "Włocławek",
+   "woj. kujawsko-pomorskie"
+  ]
+ },
+ {
+  "nazwa": "BRB Nieruchomości",
+  "nip": "8881103950",
+  "opis": "Biuro nieruchomości z siedzibą we Włocławku. Zajmuje się pośrednictwem w sprzedaży nieruchomości i współpracuje z innymi biurami. W ofercie ma także nieruchomości położone w Hiszpanii.",
+  "obszary": [
+   "Włocławek",
+   "woj. kujawsko-pomorskie"
+  ]
  }
 ]'::jsonb);

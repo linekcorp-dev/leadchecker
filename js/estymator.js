@@ -1420,7 +1420,6 @@
       card.appendChild(el("p", "dop-wyroznienie", label + " · " + state.data.city));
     }
 
-    const top = el("div", "dop-karta-gora");
     const logo = el("div", "dop-logo");
     const url = String(agency.url_logo || "");
 
@@ -1437,40 +1436,47 @@
     const info = el("div", "dop-info");
     info.appendChild(el("h3", "dop-nazwa", String(agency.nazwa || "Biuro nieruchomości")));
 
+    const meta = el("div", "dop-meta");
+    if (fromCatalog) meta.appendChild(el("span", "ds-pigulka dop-region", "Biuro z regionu"));
     if (agency.slug) {
       const link = el("a", "dop-wizytowka", "Zobacz wizytówkę ↗");
       link.href = profileUrl(agency.slug);
       link.target = "_blank";
       link.rel = "noopener";
-      info.appendChild(link);
+      meta.appendChild(link);
     }
+    if (meta.childElementCount) info.appendChild(meta);
 
-    top.append(logo, info);
-    if (!fromCatalog) {
-      const score = el("div", "dop-wynik");
-      score.appendChild(el("strong", "", Math.max(0, Math.min(100, Number(agency.match_score) || 0)) + "%"));
-      score.appendChild(el("span", "", "dopasowania"));
-      top.appendChild(score);
-    }
-    card.appendChild(top);
-
-    if (fromCatalog) {
-      card.appendChild(el("span", "ds-pigulka dop-region", "Biuro z regionu"));
-      if (agency.opis) card.appendChild(el("p", "dop-opis", String(agency.opis)));
+    if (fromCatalog && agency.opis) {
+      const opis = el("p", "dop-opis", String(agency.opis));
+      opis.title = String(agency.opis);
+      info.appendChild(opis);
     }
 
     const tags = fromCatalog ? [] : strongCriteria(agency);
     if (tags.length) {
       const list = el("ul", "dop-tagi");
       list.setAttribute("aria-label", "Mocne strony biura w Twoich priorytetach");
-      tags.forEach(name => list.appendChild(el("li", "ds-pigulka ds-pigulka-sukces", name)));
-      card.appendChild(list);
+      tags.forEach(name => list.appendChild(el("li", "", name)));
+      info.appendChild(list);
     }
 
-    const button = el("button", "ds-btn ds-btn-primary dop-wybierz", "Wybierz to biuro");
+    card.append(logo, info);
+
+    const action = el("div", "dop-akcja");
+    if (!fromCatalog) {
+      const score = el("div", "dop-wynik");
+      score.appendChild(el("strong", "", Math.max(0, Math.min(100, Number(agency.match_score) || 0)) + "%"));
+      score.appendChild(el("span", "", "dopasowania"));
+      action.appendChild(score);
+    }
+
+    const button = el("button", "ds-btn ds-btn-primary dop-wybierz", "Wybierz");
     button.type = "button";
+    button.setAttribute("aria-label", "Wybierz biuro " + String(agency.nazwa || "nieruchomości"));
     button.addEventListener("click", () => choose(category, agency.agency_id, button));
-    card.appendChild(button);
+    action.appendChild(button);
+    card.appendChild(action);
 
     return card;
   }

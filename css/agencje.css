@@ -89,6 +89,75 @@
     min-width: 0;
 }
 
+.agencje-filtr-miasto {
+    position: relative;
+}
+
+/* Lista podpowiedzi (jak pole miasta w kreatorze /wycena) */
+.agencje-podpowiedzi {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+
+    max-height: 264px;
+    padding: 4px;
+    overflow-y: auto;
+
+    border: 1px solid var(--ds-ramka);
+    border-radius: var(--ds-radius);
+
+    background: var(--ds-karta);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+}
+
+.agencje-podpowiedzi[hidden] {
+    display: none;
+}
+
+.agencje-podpowiedz {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+
+    width: 100%;
+    padding: 10px;
+
+    border: 0;
+    border-radius: var(--ds-radius-sm);
+
+    background: transparent;
+    color: var(--ds-granat);
+
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.agencje-podpowiedz:hover,
+.agencje-podpowiedz.aktywna {
+    background: var(--ds-akcent-tlo);
+}
+
+.agencje-podpowiedz-nazwa {
+    font-weight: 500;
+}
+
+.agencje-podpowiedz.region .agencje-podpowiedz-nazwa {
+    font-weight: 600;
+}
+
+.agencje-podpowiedz-kontekst {
+    color: var(--ds-tekst-3);
+
+    font-size: 12px;
+    text-align: right;
+}
+
 .agencje-filtr label {
     display: block;
 

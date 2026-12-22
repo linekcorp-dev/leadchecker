@@ -52,7 +52,7 @@
 
     <link
         rel="stylesheet"
-        href="css/agencje.css"
+        href="css/agencje.css?v=20261222"
     >
 </head>
 
@@ -243,23 +243,30 @@
 
                 </div>
 
-                <div class="agencje-filtr">
+                <div class="agencje-filtr agencje-filtr-miasto">
 
                     <label for="agencje-miasto">
-                        Miejscowość
+                        Miejscowość lub województwo
                     </label>
 
                     <input
                         type="text"
                         id="agencje-miasto"
-                        list="agencje-miasta-lista"
-                        placeholder="Np. Radom"
+                        placeholder="Np. Radom lub mazowieckie"
                         autocomplete="off"
+                        role="combobox"
+                        aria-autocomplete="list"
+                        aria-expanded="false"
+                        aria-controls="agencje-miasta-lista"
                     >
 
-                    <datalist
+                    <div
+                        class="agencje-podpowiedzi"
                         id="agencje-miasta-lista"
-                    ></datalist>
+                        role="listbox"
+                        aria-label="Podpowiedzi miejscowości i województw"
+                        hidden
+                    ></div>
 
                 </div>
 
@@ -494,7 +501,8 @@
 <script src="js/supabase-config.js"></script>
 <script src="js/script.js"></script>
 <script src="js/nawigacja-auth.js"></script>
-<script src="js/agencje.js"></script>
+<script src="js/obszar-dzialania.js"></script>
+<script src="js/agencje.js?v=20261222"></script>
 
 </body>
 </html>

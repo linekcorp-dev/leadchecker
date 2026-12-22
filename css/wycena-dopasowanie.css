@@ -34,16 +34,24 @@
   text-align: center;
 }
 
-.dop-lista,
-.dop-preferowany {
+/* Zwarte wiersze: do 4 biur (3 + wyróżnione) mieści się bez przewijania. */
+.dop-biura {
   display: grid;
-  gap: 12px;
+  gap: 8px;
+}
+
+.dop-preferowany:not([hidden]),
+.dop-lista {
+  display: contents;
 }
 
 .dop-karta {
-  display: grid;
+  position: relative;
+  display: flex;
+  align-items: center;
   gap: 12px;
-  padding: 16px;
+  min-width: 0;
+  padding: 10px 14px;
   border: 1px solid var(--ds-ramka);
   border-radius: var(--ds-radius);
   background: var(--ds-karta);
@@ -51,40 +59,44 @@
 }
 
 .dop-karta-wyrozniona {
+  margin-top: 8px;
+  padding-top: 14px;
   border: 2px solid var(--ds-akcent);
   background: var(--ds-akcent-tlo);
 }
 
+/* Etykieta na ramce, żeby nie zabierała wysokości karty. */
 .dop-wyroznienie {
-  justify-self: start;
+  position: absolute;
+  top: -11px;
+  left: 12px;
+  max-width: calc(100% - 24px);
   margin: 0;
-  padding: 3px 10px;
+  padding: 2px 10px;
+  overflow: hidden;
   border-radius: 999px;
   background: var(--ds-akcent);
   color: #FFFFFF;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.02em;
-}
-
-.dop-karta-gora {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dop-logo {
   display: grid;
   place-items: center;
-  flex: 0 0 52px;
-  width: 52px;
-  height: 52px;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
   overflow: hidden;
   border: 1px solid var(--ds-ramka);
   border-radius: var(--ds-radius-sm);
   background: var(--ds-neutral-tlo);
   color: var(--ds-granat);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -105,16 +117,27 @@
 .dop-nazwa {
   margin: 0;
   color: var(--ds-granat);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
+.dop-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+}
+
+.dop-region {
+  padding: 1px 8px;
+  font-size: 11px;
+}
+
 .dop-wizytowka {
-  justify-self: start;
   color: var(--ds-akcent);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   text-decoration: none;
 }
@@ -123,74 +146,86 @@
   text-decoration: underline;
 }
 
+/* Jedna linia; cały opis jest na wizytówce. */
+.dop-opis {
+  margin: 0;
+  overflow: hidden;
+  color: var(--ds-tekst-2);
+  font-size: 12px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dop-tagi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ds-sukces-tekst);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.dop-tagi li::before {
+  content: "✓ ";
+}
+
+.dop-akcja {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 14px;
+}
+
 .dop-wynik {
   display: grid;
   justify-items: end;
-  flex-shrink: 0;
   line-height: 1.1;
 }
 
 .dop-wynik strong {
   color: var(--ds-akcent);
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .dop-wynik span {
   color: var(--ds-tekst-3);
-  font-size: 12px;
-}
-
-.dop-region {
-  justify-self: start;
-}
-
-.dop-opis {
-  display: -webkit-box;
-  margin: 0;
-  overflow: hidden;
-  color: var(--ds-tekst-2);
-  font-size: 14px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-}
-
-.dop-tagi {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.dop-wybierz {
-  width: 100%;
+  font-size: 11px;
 }
 
 .dop-auto {
-  display: grid;
-  gap: 10px;
-  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 8px 14px;
   border: 1px solid var(--ds-ramka);
   border-radius: var(--ds-radius);
   background: var(--ds-tlo);
-  text-align: center;
+}
+
+.dop-auto[hidden] {
+  display: none;
 }
 
 .dop-auto p,
 .dop-pusty p {
   margin: 0;
   color: var(--ds-tekst-2);
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.45;
 }
 
-.dop-auto .ds-btn,
+.dop-auto .ds-btn {
+  flex-shrink: 0;
+}
+
 .dop-pusty .ds-btn {
   width: 100%;
   height: auto;
@@ -268,8 +303,132 @@
   font-weight: 500;
 }
 
-@media (max-width: 480px) {
+/* Wyniki: ciaśniejsze odstępy niż w krokach kreatora */
+.kreator-dopasowanie {
+  gap: 12px;
+  padding-top: 16px;
+  padding-bottom: 14px;
+}
+
+.kreator-dopasowanie .krok-tytul {
+  margin-bottom: 2px;
+  font-size: clamp(18px, 2vw, 22px);
+}
+
+.kreator-dopasowanie .krok-podtytul,
+.kreator-dopasowanie .wynik-nowa {
+  margin: 0;
+}
+
+.kreator-dopasowanie .dop-zgody .ds-zgoda,
+.kreator-dopasowanie .dop-zgody .ds-zgoda span {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Komputer: „Zmień priorytety” obok tytułu zamiast osobnej linii na dole. */
+@media (min-width: 1024px) {
+  .kreator-dopasowanie {
+    position: relative;
+  }
+
+  .kreator-dopasowanie .match-gora {
+    padding-right: 170px;
+  }
+
+  .kreator-dopasowanie .wynik-nowa {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+  }
+}
+
+/* Niski ekran (laptop): karta na całą szerokość, biura w dwóch kolumnach. */
+@media (min-width: 1024px) and (max-height: 880px) {
+  .kreator-uklad:has(#wynikiSection:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kreator:has(#wynikiSection:not([hidden])) {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .kreator-dopasowanie {
+    gap: 10px;
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+
+  .kreator-uklad:has(#wynikiSection:not([hidden])) .kreator-podsumowanie {
+    display: none;
+  }
+
+  .dop-biura {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Wyróżnione + 2 biura albo 3 bez wyróżnionego: bez pustego miejsca w siatce. */
+  .dop-preferowany:has(+ .dop-lista > :last-child:nth-child(even)) > .dop-karta,
+  .dop-preferowany[hidden] + .dop-lista > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .dop-biura:has(.dop-lista > :nth-child(3)) .dop-karta-wyrozniona {
+    margin-top: 0;
+  }
+}
+
+/* Telefon: najpierw biura, pod nimi zgody. */
+@media (max-width: 639px) {
+  .dop-biura { order: 1; }
+  .dop-zgody { order: 2; }
+  .kreator-dopasowanie .kreator-blad { order: 3; }
+  .dop-auto { order: 4; }
+  .kreator-dopasowanie .wynik-nowa { order: 5; }
+
+  .dop-karta {
+    gap: 10px;
+    padding: 8px 10px;
+  }
+
+  .dop-karta-wyrozniona {
+    padding-top: 14px;
+  }
+
+  .dop-logo {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+  }
+
+  .dop-nazwa {
+    font-size: 14px;
+  }
+
+  .dop-opis,
+  .dop-tagi {
+    display: none;
+  }
+
+  .dop-akcja {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
   .dop-wynik strong {
-    font-size: 20px;
+    font-size: 16px;
+  }
+
+  .dop-wybierz {
+    padding: 0 14px;
+  }
+
+  .dop-auto {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
   }
 }

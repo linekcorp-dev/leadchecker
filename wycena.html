@@ -58,7 +58,7 @@
     }
   </script>
   <link rel="stylesheet" href="css/wycena-kreator.css?v=20261218b">
-  <link rel="stylesheet" href="css/wycena-dopasowanie.css?v=20261219">
+  <link rel="stylesheet" href="css/wycena-dopasowanie.css?v=20261222">
 </head>
 
 <body class="strona-wyceny tryb-skupienia">
@@ -360,13 +360,14 @@
 
           <p class="dop-ladowanie" id="wynikiLadowanie" aria-live="polite">Szukam najlepiej dopasowanych biur…</p>
 
-          <div class="dop-preferowany" id="wynikiPreferowany" hidden></div>
-
-          <div class="dop-lista" id="wynikiLista"></div>
+          <div class="dop-biura">
+            <div class="dop-preferowany" id="wynikiPreferowany" hidden></div>
+            <div class="dop-lista" id="wynikiLista"></div>
+          </div>
 
           <div class="dop-auto" id="wynikiAuto" hidden>
             <p>Nie chcesz wybierać? Przekażemy zgłoszenie biuru z najwyższym dopasowaniem.</p>
-            <button type="button" class="ds-btn ds-btn-secondary" id="autoBtn">Nie chcesz wybierać? Dopasuj najlepsze biuro za mnie</button>
+            <button type="button" class="ds-btn ds-btn-secondary" id="autoBtn">Dopasuj biuro za mnie</button>
           </div>
 
           <div class="dop-pusty" id="wynikiPusty" hidden>
@@ -416,6 +417,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/wycena-kreator.js?v=20261218b"></script>
-<script src="js/estymator.js?v=20261222"></script>
+<script src="js/estymator.js?v=20261222b"></script>
 </body>
 </html>

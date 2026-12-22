@@ -69,6 +69,13 @@ document.addEventListener(
                 "agencje-match-wyczysc"
             );
 
+        const obszar =
+            window.obszarDzialania;
+
+        let bazaMiast = [];
+        let podpowiedzi = [];
+        let aktywnaPodpowiedz = -1;
+
         let kategorieMatch = [];
         let wybraneKategorie = [];
 
@@ -886,16 +893,28 @@ document.addEventListener(
                     ""
                 ).trim();
 
+            const wojewodztwo =
+                obszar.wojewodztwoZObszaru(
+                    miejscowosc
+                );
+
+            // Województwo i cała Polska: baza filtruje po mieście,
+            // więc region zawężamy tutaj.
+            const region =
+                Boolean(wojewodztwo) ||
+                miejscowosc ===
+                    obszar.CALA_POLSKA;
+
             pokazMatchKomunikat(
                 ""
             );
 
             if (
                 wybraneKategorie.length &&
-                !miejscowosc
+                (!miejscowosc || region)
             ) {
                 pokazMatchKomunikat(
-                    "Wybierz miejscowość, aby policzyć Perfect Match."
+                    "Wybierz konkretną miejscowość, aby policzyć Perfect Match."
                 );
             }
 
@@ -905,8 +924,10 @@ document.addEventListener(
                         "pobierz_publiczne_agencje",
                         {
                             p_miejscowosc:
-                                miejscowosc ||
-                                null,
+                                region
+                                    ? null
+                                    : miejscowosc ||
+                                      null,
 
                             p_szukaj:
                                 fraza ||
@@ -927,8 +948,20 @@ document.addEventListener(
                         ? wynik.data
                         : [];
 
+                if (wojewodztwo) {
+                    listaAgencji =
+                        listaAgencji.filter(
+                            agencja =>
+                                dzialaWWojewodztwie(
+                                    agencja,
+                                    wojewodztwo
+                                )
+                        );
+                }
+
                 if (
                     miejscowosc &&
+                    !region &&
                     wybraneKategorie.length
                 ) {
                     const wynikMatch =
@@ -1025,6 +1058,246 @@ document.addEventListener(
             }
         }
 
+        function zamknijPodpowiedzi() {
+            aktywnaPodpowiedz = -1;
+            listaMiast.hidden = true;
+
+            miasto.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            miasto.removeAttribute(
+                "aria-activedescendant"
+            );
+        }
+
+        function ustawAktywnaPodpowiedz(
+            indeks
+        ) {
+            const opcje =
+                Array.from(
+                    listaMiast.children
+                );
+
+            aktywnaPodpowiedz =
+                (indeks + opcje.length) %
+                opcje.length;
+
+            opcje.forEach(
+                (opcja, i) => {
+                    const aktywna =
+                        i === aktywnaPodpowiedz;
+
+                    opcja.classList.toggle(
+                        "aktywna",
+                        aktywna
+                    );
+
+                    opcja.setAttribute(
+                        "aria-selected",
+                        String(aktywna)
+                    );
+                }
+            );
+
+            const wybrana =
+                opcje[aktywnaPodpowiedz];
+
+            miasto.setAttribute(
+                "aria-activedescendant",
+                wybrana.id
+            );
+
+            wybrana.scrollIntoView({
+                block: "nearest"
+            });
+        }
+
+        function pokazPodpowiedzi() {
+            podpowiedzi =
+                obszar.podpowiedzi(
+                    bazaMiast,
+                    miasto.value
+                );
+
+            zamknijPodpowiedzi();
+            listaMiast.replaceChildren();
+
+            if (!podpowiedzi.length) {
+                return;
+            }
+
+            podpowiedzi.forEach(
+                (podpowiedz, indeks) => {
+                    const opcja =
+                        document.createElement(
+                            "button"
+                        );
+
+                    opcja.type = "button";
+                    opcja.tabIndex = -1;
+                    opcja.id =
+                        `agencje-podpowiedz-${indeks}`;
+                    opcja.className =
+                        "agencje-podpowiedz";
+
+                    opcja.classList.toggle(
+                        "region",
+                        podpowiedz.region
+                    );
+
+                    opcja.setAttribute(
+                        "role",
+                        "option"
+                    );
+
+                    opcja.setAttribute(
+                        "aria-selected",
+                        "false"
+                    );
+
+                    const nazwa =
+                        document.createElement(
+                            "span"
+                        );
+
+                    nazwa.className =
+                        "agencje-podpowiedz-nazwa";
+                    nazwa.textContent =
+                        podpowiedz.nazwa;
+
+                    const kontekst =
+                        document.createElement(
+                            "span"
+                        );
+
+                    kontekst.className =
+                        "agencje-podpowiedz-kontekst";
+                    kontekst.textContent =
+                        podpowiedz.kontekst;
+
+                    opcja.append(
+                        nazwa,
+                        kontekst
+                    );
+
+                    // Pole nie traci fokusu, a przewijanie listy palcem działa.
+                    opcja.addEventListener(
+                        "mousedown",
+                        event =>
+                            event.preventDefault()
+                    );
+
+                    opcja.addEventListener(
+                        "click",
+                        () => {
+                            miasto.value =
+                                podpowiedz.wartosc;
+
+                            zamknijPodpowiedzi();
+                        }
+                    );
+
+                    listaMiast.appendChild(
+                        opcja
+                    );
+                }
+            );
+
+            listaMiast.hidden = false;
+            listaMiast.scrollTop = 0;
+
+            miasto.setAttribute(
+                "aria-expanded",
+                "true"
+            );
+        }
+
+        // "Warsz" → "Warszawa", "mazowieckie" → "woj. mazowieckie".
+        // Nazwy spoza bazy (np. wsie) zostają tak, jak je wpisano.
+        function uzupelnijMiejscowosc() {
+            const wpis =
+                obszar.ujednolic(
+                    miasto.value
+                );
+
+            const klucz =
+                obszar.normalizuj(
+                    wpis
+                );
+
+            const pierwsza =
+                wpis &&
+                wpis !== obszar.CALA_POLSKA &&
+                !obszar.wojewodztwoZObszaru(
+                    wpis
+                )
+                    ? obszar.podpowiedzi(
+                        bazaMiast,
+                        wpis
+                    ).find(
+                        podpowiedz =>
+                            !podpowiedz.region &&
+                            obszar
+                                .normalizuj(
+                                    podpowiedz.wartosc
+                                )
+                                .startsWith(
+                                    klucz
+                                )
+                    )
+                    : null;
+
+            miasto.value =
+                pierwsza
+                    ? pierwsza.wartosc
+                    : wpis;
+        }
+
+        function szukajAgencji() {
+            uzupelnijMiejscowosc();
+            zamknijPodpowiedzi();
+            pobierzAgencje();
+        }
+
+        // Biura z całego województwa: także te, które podały tylko miasta.
+        function dzialaWWojewodztwie(
+            agencja,
+            wojewodztwo
+        ) {
+            const obszary =
+                Array.isArray(
+                    agencja.miejscowosci
+                )
+                    ? agencja.miejscowosci
+                    : [];
+
+            return obszary.some(
+                wpis => {
+                    const klucz =
+                        obszar.normalizuj(
+                            wpis
+                        );
+
+                    return (
+                        obszar.ujednolic(wpis) ===
+                            obszar.CALA_POLSKA ||
+                        obszar.wojewodztwoZObszaru(
+                            wpis
+                        ) === wojewodztwo ||
+                        bazaMiast.some(
+                            element =>
+                                element.klucz ===
+                                    klucz &&
+                                element.wojewodztwo ===
+                                    wojewodztwo
+                        )
+                    );
+                }
+            );
+        }
+
         async function pobierzMiasta() {
             try {
                 const odpowiedz =
@@ -1049,72 +1322,17 @@ document.addEventListener(
                     return;
                 }
 
-                const nazwy =
-                    dane
-                        .map(
-                            element => {
-                                if (
-                                    typeof element ===
-                                    "string"
-                                ) {
-                                    return element;
-                                }
-
-                                if (
-                                    !element ||
-                                    typeof element !==
-                                    "object"
-                                ) {
-                                    return "";
-                                }
-
-                                return (
-                                    element.nazwa ||
-                                    element.miejscowosc ||
-                                    element.name ||
-                                    element.city ||
-                                    ""
-                                );
-                            }
-                        )
-                        .map(
-                            wartosc =>
-                                String(
-                                    wartosc ||
-                                    ""
-                                ).trim()
-                        )
-                        .filter(Boolean);
-
-                const unikalne =
-                    Array.from(
-                        new Set(
-                            nazwy
-                        )
+                bazaMiast =
+                    obszar.przygotujMiasta(
+                        dane
                     );
 
-                const fragment =
-                    document.createDocumentFragment();
-
-                unikalne.forEach(
-                    nazwa => {
-                        const opcja =
-                            document.createElement(
-                                "option"
-                            );
-
-                        opcja.value =
-                            nazwa;
-
-                        fragment.appendChild(
-                            opcja
-                        );
-                    }
-                );
-
-                listaMiast.replaceChildren(
-                    fragment
-                );
+                if (
+                    document.activeElement ===
+                    miasto
+                ) {
+                    pokazPodpowiedzi();
+                }
             } catch (error) {
                 console.warn(
                     "Nie udało się pobrać miejscowości.",
@@ -1197,7 +1415,7 @@ document.addEventListener(
 
         przycisk.addEventListener(
             "click",
-            pobierzAgencje
+            szukajAgencji
         );
 
         if (matchWyczysc) {
@@ -1229,13 +1447,73 @@ document.addEventListener(
 
                 event.preventDefault();
 
-                pobierzAgencje();
+                szukajAgencji();
             }
+        );
+
+        miasto.addEventListener(
+            "input",
+            pokazPodpowiedzi
+        );
+
+        miasto.addEventListener(
+            "focus",
+            pokazPodpowiedzi
+        );
+
+        miasto.addEventListener(
+            "click",
+            () => {
+                if (listaMiast.hidden) {
+                    pokazPodpowiedzi();
+                }
+            }
+        );
+
+        miasto.addEventListener(
+            "blur",
+            zamknijPodpowiedzi
         );
 
         miasto.addEventListener(
             "keydown",
             event => {
+                const otwarta =
+                    !listaMiast.hidden;
+
+                if (event.key === "Escape") {
+                    zamknijPodpowiedzi();
+                    return;
+                }
+
+                if (
+                    otwarta &&
+                    event.key === "ArrowDown"
+                ) {
+                    event.preventDefault();
+
+                    ustawAktywnaPodpowiedz(
+                        aktywnaPodpowiedz + 1
+                    );
+
+                    return;
+                }
+
+                if (
+                    otwarta &&
+                    event.key === "ArrowUp"
+                ) {
+                    event.preventDefault();
+
+                    ustawAktywnaPodpowiedz(
+                        aktywnaPodpowiedz < 0
+                            ? -1
+                            : aktywnaPodpowiedz - 1
+                    );
+
+                    return;
+                }
+
                 if (
                     event.key !==
                     "Enter"
@@ -1245,7 +1523,17 @@ document.addEventListener(
 
                 event.preventDefault();
 
-                pobierzAgencje();
+                if (
+                    otwarta &&
+                    aktywnaPodpowiedz >= 0
+                ) {
+                    miasto.value =
+                        podpowiedzi[
+                            aktywnaPodpowiedz
+                        ].wartosc;
+                }
+
+                szukajAgencji();
             }
         );
 

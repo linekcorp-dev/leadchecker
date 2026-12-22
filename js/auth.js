@@ -262,7 +262,9 @@ document.addEventListener("DOMContentLoaded", async () => {
                             password: haslo,
                             options: {
                                 emailRedirectTo:
-                                    "https://leadchecker.pl/agencja/logowanie.html",
+                                    window.adresPowrotuZMaila(
+                                        "/agencja/logowanie.html"
+                                    ),
                                 data: {
                                     nazwa_biura: nazwaBiura,
                                     nip,

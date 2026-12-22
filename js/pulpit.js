@@ -55,8 +55,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function pobierzStatusWidoczny(lead) {
-    if (lead.status === "returned") {
-        return "returned";
+    if (
+        lead.status === "returned" ||
+        lead.status === "expired"
+    ) {
+        return lead.status;
     }
 
     if (lead.status === "unlocked") {
@@ -100,7 +103,8 @@ function nazwaStatusu(status) {
         available: "Dostępny",
         unlocked: "Odblokowany",
         archived: "Archiwalny",
-        returned: "Odrzucony"
+        returned: "Odrzucony",
+        expired: "Wygasł"
     };
 
     return (
@@ -108,14 +112,6 @@ function nazwaStatusu(status) {
         "Dostępny"
     );
 }
-
-    function nazwaNieruchomosci(typ) {
-        if (!typ) {
-            return "Nieruchomość";
-        }
-
-        return typ;
-    }
 
     function renderujLeady(leady) {
         lista.innerHTML = "";
@@ -140,8 +136,7 @@ function nazwaStatusu(status) {
             );
 
             lokalizacja.textContent =
-                lead.miejscowosc ||
-                "Brak miejscowości";
+                window.LeadAkcje.tytulLeada(lead);
 
             const data = document.createElement("span");
 
@@ -154,39 +149,7 @@ function nazwaStatusu(status) {
                 data
             );
 
-            const typ = document.createElement("h3");
-
-            typ.textContent = nazwaNieruchomosci(
-                lead.typ_nieruchomosci
-            );
-
-            const parametry = document.createElement("div");
-
-            parametry.className = "pulpit-lead-parametry";
-
-            if (lead.metraz_m2) {
-                const metraz = document.createElement("span");
-
-                metraz.textContent =
-                    `${lead.metraz_m2} m²`;
-
-                parametry.appendChild(metraz);
-            }
-
-            if (lead.liczba_pokoi) {
-                const pokoje = document.createElement("span");
-
-                pokoje.textContent =
-                    `${lead.liczba_pokoi} pok.`;
-
-                parametry.appendChild(pokoje);
-            }
-
-            glowna.append(
-                gora,
-                typ,
-                parametry
-            );
+            glowna.append(gora);
 
             const prawa = document.createElement("div");
 
@@ -252,8 +215,76 @@ function nazwaStatusu(status) {
                 prawa
             );
 
+            const odblokowany =
+                lead.status === "unlocked" &&
+                Boolean(lead.telefon);
+
+            const czeka =
+                window.LeadAkcje.czyCzekaNaReakcje(lead);
+
+            if (odblokowany || czeka) {
+                const kontakt = document.createElement("div");
+
+                kontakt.className = "pulpit-lead-kontakt";
+                kontakt.appendChild(
+                    window.LeadAkcje.utworzBlokKontaktu(
+                        odblokowany ? lead : null
+                    )
+                );
+
+                if (czeka) {
+                    kontakt.appendChild(
+                        window.LeadAkcje.utworzPrzyciski(lead, {
+                            komunikat: pokazKomunikat,
+                            saldo: ustawSaldo,
+                            odswiez: odswiezLeady
+                        })
+                    );
+                }
+
+                element.appendChild(kontakt);
+            }
+
             lista.appendChild(element);
         });
+    }
+
+    function pokazKomunikat(tresc, typ) {
+        const komunikat = document.getElementById(
+            "pulpit-akcja-komunikat"
+        );
+
+        komunikat.className = `leady-komunikat ${typ}`;
+        komunikat.textContent = tresc;
+        komunikat.hidden = false;
+    }
+
+    function ustawSaldo(wartosc) {
+        const topbar = document.getElementById("topbar-saldo");
+
+        if (Number(saldo.textContent) !== Number(wartosc)) {
+            odblokowane.textContent =
+                Number(odblokowane.textContent) + 1;
+        }
+
+        saldo.textContent = wartosc;
+
+        if (topbar) {
+            topbar.textContent = wartosc;
+        }
+    }
+
+    async function odswiezLeady() {
+        const wynik = await klient.rpc(
+            "pobierz_ostatnie_dopasowania_pulpitu",
+            { p_limit: 5 }
+        );
+
+        if (wynik.error) {
+            throw wynik.error;
+        }
+
+        renderujLeady(wynik.data || []);
     }
 
     function pokazBlad(tresc) {

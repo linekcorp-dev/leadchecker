@@ -119,3 +119,112 @@
     background: var(--ds-neutral-tlo);
     color: var(--ds-neutral-tekst);
 }
+
+/* Dane kontaktowe przed odblokowaniem (Pulpit, Moje Leady, Giełda) */
+.lead-kontakt-karta .lead-kontakt-pola {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.lead-kontakt-pole strong {
+    overflow-wrap: anywhere;
+}
+
+.lead-kontakt-pole a {
+    color: var(--ds-akcent);
+}
+
+.lead-kontakt-zablokowany {
+    border-color: var(--ds-ramka);
+    background: var(--ds-tlo);
+}
+
+.lead-kontakt-zablokowany .lead-kontakt-tytul {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ds-tekst-2);
+}
+
+.lead-kontakt-zablokowany .lead-kontakt-pole {
+    border-color: var(--ds-ramka);
+}
+
+.lead-blur {
+    filter: blur(5px);
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: none;
+}
+
+.lead-kontakt-pole .lead-tylko-czytnik {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.lead-status-expired,
+.pulpit-lead-status.status-expired {
+    background: var(--ds-neutral-tlo);
+    color: var(--ds-neutral-tekst);
+}
+
+/* Pulpit: blok kontaktu pod wierszem leada */
+.pulpit-lead {
+    flex-wrap: wrap;
+}
+
+.pulpit-lead-kontakt {
+    display: grid;
+    gap: 12px;
+    flex: 1 0 100%;
+    width: 100%;
+}
+
+@media (max-width: 700px) {
+    .pulpit-lead {
+        flex-wrap: nowrap;
+    }
+
+    .pulpit-lead-kontakt {
+        flex: none;
+    }
+
+    .lead-sla-akcje .ds-btn {
+        flex: 1 1 auto;
+    }
+}
+
+/* Giełda Leadów */
+.gielda-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    gap: var(--ds-odstep);
+}
+
+.gielda-karta {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+}
+
+.gielda-karta-naglowek {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.gielda-karta-naglowek h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ds-tekst);
+}
+
+.gielda-karta-naglowek span {
+    font-size: 13px;
+    color: var(--ds-tekst-3);
+}

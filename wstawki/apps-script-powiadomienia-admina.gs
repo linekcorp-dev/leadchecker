@@ -88,6 +88,7 @@ function zbudujMailAdmina(wpis) {
     wiersze.push(["Wiadomość", wpis.wiadomosc]);
   } else {
     wiersze.push(
+      ["Wiadomość", wpis.wiadomosc],
       ["Miejscowość", wpis.miejscowosc],
       ["Nieruchomość", typy[wpis.typ_nieruchomosci] || wpis.typ_nieruchomosci],
       ["Powierzchnia", wpis.metraz_m2 ? wpis.metraz_m2 + " m²" : ""],

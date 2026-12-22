@@ -128,6 +128,43 @@
     return /^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?$/.test(slug) ? slug : "";
   }
 
+  // Biuro, z którego wizytówki klient przyszedł (/wycena?agency=<slug>).
+  // null = brak parametru albo wizytówka niedostępna.
+  let sourceAgencyPromise = null;
+
+  function loadSourceAgency() {
+    if (sourceAgencyPromise) return sourceAgencyPromise;
+
+    const slug = String(new URLSearchParams(window.location.search).get("agency") || "")
+      .trim()
+      .toLowerCase();
+    const client = supabaseClient();
+
+    if (!client || !/^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?$/.test(slug)) return Promise.resolve(null);
+
+    sourceAgencyPromise = Promise.resolve(client.rpc("pobierz_publiczny_profil_agencji", { p_slug: slug }))
+      .then(({ data, error }) => {
+        if (error) throw error;
+        return data && data.id
+          ? {
+              agency_id: data.id,
+              nazwa: data.nazwa,
+              slug: data.slug,
+              opis: data.opis,
+              url_logo: data.urlLogo,
+              is_claimed: data.isClaimed
+            }
+          : null;
+      })
+      .catch(error => {
+        console.warn("Nie udało się wczytać biura z wizytówki.", error);
+        sourceAgencyPromise = null;
+        return null;
+      });
+
+    return sourceAgencyPromise;
+  }
+
   function publishProfileAccess(access) {
     if (!access || !access.slug || !access.token) return;
 
@@ -1369,7 +1406,10 @@
     state.matches = null;
     state.matchesKey = key;
     state.matchesError = false;
+    state.sourceAgency = null;
     renderWyniki();
+
+    const source = await loadSourceAgency();
 
     try {
       const { data, error } = await supabaseClient().rpc("get_matched_agencies", {
@@ -1387,6 +1427,7 @@
       state.matchesError = true;
     }
 
+    state.sourceAgency = source;
     renderWyniki();
   }
 
@@ -1430,11 +1471,13 @@
   }
 
   function agencyCard(agency, category) {
-    const card = el("article", "dop-karta" + (category === "PREFERRED" ? " dop-karta-wyrozniona" : ""));
+    const card = el("article", "dop-karta" + (category === "PREFERRED" || category === "DIRECT" ? " dop-karta-wyrozniona" : ""));
     // Biuro z katalogu (bez konta) nie ma ocen: neutralna pigułka i opis zamiast %.
     const fromCatalog = agency.is_claimed === false;
 
-    if (category === "PREFERRED") {
+    if (category === "DIRECT") {
+      card.appendChild(el("p", "dop-wyroznienie", "Biuro z wizytówki, z której przychodzisz"));
+    } else if (category === "PREFERRED") {
       // Biuro bez konta nie jest jeszcze partnerem, więc nie nazywamy go tak.
       const label = fromCatalog ? "Wyróżnione biuro" : "Wyróżniony Partner";
       card.appendChild(el("p", "dop-wyroznienie", label + " · " + state.data.city));
@@ -1484,7 +1527,7 @@
     card.append(logo, info);
 
     const action = el("div", "dop-akcja");
-    if (!fromCatalog) {
+    if (!fromCatalog && agency.match_score != null) {
       const score = el("div", "dop-wynik");
       score.appendChild(el("strong", "", Math.max(0, Math.min(100, Number(agency.match_score) || 0)) + "%"));
       score.appendChild(el("span", "", "dopasowania"));
@@ -1514,12 +1557,18 @@
     }
 
     const ready = Array.isArray(state.matches);
-    const organic = ready ? state.matches.filter(a => !a.is_preferred) : [];
-    const promo = ready ? state.matches.find(a => a.is_preferred) : null;
+    const source = ready ? state.sourceAgency : null;
+    const others = ready ? state.matches.filter(a => !source || a.agency_id !== source.agency_id) : [];
+    const organic = others.filter(a => !a.is_preferred);
+    const promo = others.find(a => a.is_preferred);
 
     loading.hidden = ready;
-    preferred.hidden = !promo;
+    preferred.hidden = !promo && !source;
     preferred.replaceChildren();
+    if (source) {
+      const matched = state.matches.find(a => a.agency_id === source.agency_id);
+      preferred.appendChild(agencyCard(Object.assign({}, source, matched), "DIRECT"));
+    }
     if (promo) preferred.appendChild(agencyCard(promo, "PREFERRED"));
 
     list.replaceChildren.apply(list, organic.map(a => agencyCard(a, "PERFECT_MATCH")));
@@ -1535,7 +1584,7 @@
     auto.hidden = !ready || !organic.length;
     // Brak biur albo błąd pobierania listy: zawsze zostaje przycisk zgłoszenia
     // (przydział automatyczny), żeby klient nie utknął na pustym ekranie.
-    empty.hidden = !ready || organic.length > 0 || Boolean(promo);
+    empty.hidden = !ready || organic.length > 0 || Boolean(promo) || Boolean(source);
 
     const emptyTitle = qs("#wynikiPusty .dop-pusty-tytul");
     if (state.matchesError) {
@@ -1547,7 +1596,7 @@
       emptyTitle.appendChild(city);
     }
 
-    qs("#wynikiPodtytul").textContent = ready && !organic.length && !promo
+    qs("#wynikiPodtytul").textContent = ready && !organic.length && !promo && !source
       ? "Twoje priorytety zapisaliśmy. Zero spamu – dane trafią tylko do jednego biura."
       : "Wybierz jedno biuro – tylko ono dostanie Twoje dane. Zero spamu.";
   }

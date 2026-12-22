@@ -77,7 +77,7 @@
         pusto.hidden = lista.length > 0;
     }
 
-    // ---------- Prośba o kontakt (formularz w karcie kontaktu) ----------
+    // ---------- Okno „Skontaktuj się z biurem” (lead DIRECT) ----------
 
     const KLUCZ_KONTAKTU = "leadchecker_kontakt_agencji_" + slug;
     const WAZNOSC_KONTAKTU_MS = 30 * 24 * 60 * 60 * 1000;
@@ -119,10 +119,96 @@
         pokazKrok("sukces");
     }
 
-    function ustawFormularz(trybPodgladu) {
-        const formularz = $(".wizytowka-formularz");
+    // Dane biura zwrócone przez utworz_lead_direct: link + przycisk kopiowania.
+    function utworzDana(etykieta, wartosc, href) {
+        const wiersz = document.createElement("div");
+        wiersz.className = "kontakt-dana";
+
+        const link = document.createElement("a");
+        link.href = href;
+
+        const opis = document.createElement("span");
+        opis.textContent = etykieta;
+        link.append(opis, wartosc);
+
+        const kopiuj = document.createElement("button");
+        kopiuj.type = "button";
+        kopiuj.className = "ds-btn ds-btn-secondary ds-btn-sm";
+        kopiuj.textContent = "Kopiuj";
+        kopiuj.setAttribute("aria-label", "Kopiuj: " + etykieta);
+
+        kopiuj.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(wartosc);
+                kopiuj.textContent = "Skopiowano";
+            } catch (blad) {
+                kopiuj.textContent = "Nie udało się";
+            }
+
+            setTimeout(() => {
+                kopiuj.textContent = "Kopiuj";
+            }, 2000);
+        });
+
+        wiersz.append(link, kopiuj);
+        return wiersz;
+    }
+
+    // Stan sukcesu w oknie i w karcie. Bez telefonu i e-maila (biuro
+    // z katalogu) zostaje samo potwierdzenie przyjęcia zgłoszenia.
+    function pokazSukces(dane) {
+        const telefon = String(dane.telefon || "").trim();
+        const email = String(dane.email || "").trim();
+        const odkryte = $("[data-odkryte-dane]");
+
+        odkryte.replaceChildren();
+
+        if (telefon) {
+            odkryte.appendChild(utworzDana("Telefon", telefon, "tel:" + telefon.replace(/\s+/g, "")));
+        }
+
+        if (email) {
+            odkryte.appendChild(utworzDana("E-mail", email, "mailto:" + email));
+        }
+
+        const saDane = Boolean(telefon || email);
+        odkryte.hidden = !saDane;
+
+        $("[data-sukces-tekst]").textContent = saDane
+            ? "Prośba o kontakt została wysłana. Twoje dane trafiły wyłącznie do tego biura. Zero spamu."
+            : "Przyjęliśmy Twoje zgłoszenie. Skontaktujemy się z Tobą w sprawie tej nieruchomości, a Twoje dane przekażemy wyłącznie temu biuru. Zero spamu.";
+
+        if (saDane) {
+            zapamietajKontakt(dane);
+            odslonKontakt(dane);
+        } else {
+            $("[data-karta-sukces-tytul]").textContent = "Dziękujemy! Przyjęliśmy zgłoszenie.";
+            $("[data-karta-sukces-opis]").textContent = "Skontaktujemy się z Tobą w sprawie tej nieruchomości.";
+            pokazKrok("sukces");
+        }
+
+        $('[data-kontakt-widok="wybor"]').hidden = true;
+        $('[data-kontakt-widok="sukces"]').hidden = false;
+        $("#kontaktTytul").textContent = "Dziękujemy!";
+        $("#kontaktTytul").focus();
+    }
+
+    function ustawOkno(profil, nieprzejete, trybPodgladu) {
+        const okno = $("[data-kontakt-okno]");
+        const formularz = $("[data-kontakt-formularz]");
         const bladEl = $("[data-blad-formularza]");
         const przycisk = $("[data-wyslij]");
+        // Nie obiecujemy odkrycia danych, których nie mamy w bazie.
+        const etykietaWyslij = nieprzejete
+            ? "Poproś o kontakt z tym biurem"
+            : "Poproś o kontakt i odkryj dane biura";
+
+        przycisk.textContent = etykietaWyslij;
+        $("[data-kontakt-biuro]").textContent = String(profil.nazwa || "").trim() || "Biuro nieruchomości";
+
+        if (nieprzejete) {
+            $("[data-opis-szybki]").textContent = "Zostaw dane, a zajmiemy się kontaktem z tym biurem.";
+        }
 
         if (window.telefonPL) {
             window.telefonPL.podepnij(formularz.elements.telefon);
@@ -133,26 +219,47 @@
             bladEl.hidden = !tekst;
         }
 
-        formularz.addEventListener("input", (event) => {
-            event.target.removeAttribute("aria-invalid");
+        $("[data-otworz-kontakt]").addEventListener("click", () => okno.showModal());
+
+        okno.querySelectorAll("[data-kontakt-zamknij]").forEach((element) => {
+            element.addEventListener("click", () => okno.close());
         });
 
-        formularz.addEventListener("change", (event) => {
-            event.target.removeAttribute("aria-invalid");
+        // Klik w tło: tylko gdy naciśnięcie też zaczęło się na tle
+        // (zaznaczanie tekstu myszą nie może zamknąć okna).
+        let naTle = false;
+
+        okno.addEventListener("pointerdown", (event) => {
+            naTle = event.target === okno;
         });
 
-        $("[data-pokaz-formularz]").addEventListener("click", () => {
-            pokazKrok("formularz");
-            formularz.elements.imie.focus();
+        okno.addEventListener("click", (event) => {
+            if (naTle && event.target === okno) {
+                okno.close();
+            }
         });
 
-        $("[data-anuluj]").addEventListener("click", () => {
-            pokazBladFormularza("");
-            pokazKrok("start");
+        okno.querySelectorAll('[name="kontakt-opcja"]').forEach((opcja) => {
+            opcja.addEventListener("change", () => {
+                okno.querySelectorAll("[data-kontakt-panel]").forEach((panel) => {
+                    panel.hidden = panel.dataset.kontaktPanel !== opcja.value;
+                });
+            });
+        });
+
+        ["input", "change"].forEach((zdarzenie) => {
+            formularz.addEventListener(zdarzenie, (event) => {
+                event.target.removeAttribute("aria-invalid");
+            });
         });
 
         formularz.addEventListener("submit", async (event) => {
             event.preventDefault();
+
+            if (przycisk.disabled) {
+                return;
+            }
+
             pokazBladFormularza("");
 
             const pola = formularz.elements;
@@ -195,18 +302,24 @@
             przycisk.disabled = true;
             przycisk.textContent = "Wysyłanie...";
 
-            const wynik = await klient.rpc("popros_o_kontakt_agencji", {
-                p_slug: slug,
-                p_imie: pola.imie.value.trim(),
-                p_telefon: telefon,
-                p_email: pola.email.value.trim(),
-                p_wiadomosc: pola.wiadomosc.value.trim(),
-                p_zgoda: true,
-                p_tresc_zgody: $("[data-tresc-zgody]").textContent.trim()
-            });
+            let wynik;
+
+            try {
+                wynik = await klient.rpc("utworz_lead_direct", {
+                    p_agency_slug: slug,
+                    p_imie: pola.imie.value.trim(),
+                    p_telefon: telefon,
+                    p_email: pola.email.value.trim(),
+                    p_wiadomosc: pola.wiadomosc.value.trim(),
+                    p_zgoda_rodo: true,
+                    p_tresc_zgody: $("[data-tresc-zgody]").textContent.trim()
+                });
+            } catch (error) {
+                wynik = { error };
+            }
 
             przycisk.disabled = false;
-            przycisk.textContent = "Skontaktuj się";
+            przycisk.textContent = etykietaWyslij;
 
             if (wynik.error || !wynik.data) {
                 console.error("Prośba o kontakt nie została zapisana:", wynik.error);
@@ -218,8 +331,7 @@
                 return;
             }
 
-            zapamietajKontakt(wynik.data);
-            odslonKontakt(wynik.data);
+            pokazSukces(wynik.data);
         });
     }
 
@@ -406,8 +518,8 @@
         }
     }
 
-    // Biuro z katalogu nie ma konta: bez odznaki partnera, bez formularza
-    // kontaktu (nie mamy jego telefonu ani e-maila), z paskiem przejęcia.
+    // Biuro z katalogu nie ma konta: bez odznaki partnera i bez zakrytych
+    // danych (nie mamy jego telefonu ani e-maila), z paskiem przejęcia.
     function renderujNieprzejete(profil) {
         const status = $("[data-agencja-status]");
         status.textContent = "Biuro z regionu";
@@ -422,8 +534,6 @@
         if (!String(profil.opis || "").trim()) {
             $("[data-agencja-opis]").textContent = "To biuro nie ma jeszcze opisu.";
         }
-
-        pokazKrok("katalog");
     }
 
     // ---------- Dane ----------
@@ -647,19 +757,23 @@
         ustawTagi($("[data-agencja-specjalizacje]"), $("[data-agencja-specjalizacje-pusto]"), profil.specjalizacje || []);
         ustawTagi($("[data-agencja-miasta]"), $("[data-agencja-miasta-pusto]"), profil.miejscowosci || []);
 
+        document.querySelectorAll("[data-link-wyceny]").forEach((link) => {
+            link.href = "../wycena?agency=" + encodeURIComponent(slug);
+        });
+
+        ustawOkno(profil, nieprzejete, Boolean(podglad));
+
         if (nieprzejete) {
             renderujNieprzejete(profil);
             pokazTresc();
             return;
         }
 
-        ustawFormularz(Boolean(podglad));
-
         if (podglad) {
             renderujPodglad(podglad.publiczny && Boolean(profilPubliczny));
             renderujKontakt(
                 podglad.kontakt,
-                "Podgląd właściciela. Klienci zobaczą te dane dopiero po wycenie nieruchomości z Twoim biurem."
+                "Podgląd właściciela. Klienci zobaczą te dane dopiero po zostawieniu swoich danych."
             );
         }
 

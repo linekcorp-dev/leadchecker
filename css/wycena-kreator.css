@@ -884,7 +884,7 @@
 
 .kod-inline .krok-podtytul strong {
   color: var(--k-granat);
-  word-break: break-all;
+  white-space: nowrap;
 }
 
 .kod-pole {
@@ -936,6 +936,12 @@
 
 .link-przycisk:hover {
   text-decoration: underline;
+}
+
+.link-przycisk:disabled {
+  color: var(--k-szary);
+  text-decoration: none;
+  cursor: default;
 }
 
 .kreator-blad {

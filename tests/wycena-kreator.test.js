@@ -63,6 +63,8 @@ test("krok 4: imię, e-mail, telefon i zgoda RODO", function () {
   assert.ok(kreator.validateStep(4, filled()).ok);
   assert.strictEqual(kreator.validateStep(4, filled({ email: "jan@" })).field, "email");
   assert.strictEqual(kreator.validateStep(4, filled({ phone: "123" })).field, "phone");
+  assert.strictEqual(kreator.validateStep(4, filled({ phone: "22 123 45 67" })).field, "phone");
+  assert.strictEqual(kreator.validateStep(4, filled({ phone: "+49 1512 3456789" })).field, "phone");
   assert.strictEqual(kreator.validateStep(4, filled({ consentEstimate: false })).field, "consentEstimate");
   assert.ok(kreator.validateStep(4, filled({ consentPartners: false })).ok);
 });

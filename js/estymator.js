@@ -1,7 +1,7 @@
 /*
  * LeadChecker – kreator wyceny nieruchomości (wycena.html).
  *
- * 4 kroki (typ → lokalizacja i metraż → stan → kontakt z kodem e-mail),
+ * 4 kroki (typ → lokalizacja i metraż → stan → kontakt z kodem SMS),
  * potem karta wyniku z silnika LC-16 (RPC oblicz_wycene) i opcjonalny
  * Perfect Match (kategorie z public.match_kategorie, wagi 50/30/20).
  *
@@ -61,6 +61,9 @@
     K12: '<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0114 0"/>'
   };
 
+  const RESEND_WAIT_MS = 60000;
+  let resendTimer = 0;
+
   const state = {
     step: 1,
     view: "steps", // steps | result | match | wyniki | potwierdzenie
@@ -68,6 +71,8 @@
     matchOrder: [],
     codeSent: false,
     codeEmail: "",
+    codePhone: "",
+    codeSentAt: 0,
     verified: false,
     result: null,
     resultKey: "",
@@ -321,6 +326,8 @@
         matchOrder: state.matchOrder,
         codeSent: state.codeSent,
         codeEmail: state.codeEmail,
+        codePhone: state.codePhone,
+        codeSentAt: state.codeSentAt,
         verified: state.verified,
         result: state.result,
         resultKey: state.resultKey,
@@ -354,6 +361,8 @@
     if (allValid && saved.codeSent === true && typeof saved.codeEmail === "string") {
       state.codeSent = true;
       state.codeEmail = saved.codeEmail;
+      state.codePhone = String(saved.codePhone || state.data.phone);
+      state.codeSentAt = Number(saved.codeSentAt) || 0;
       state.consentDate = String(saved.consentDate || "");
     }
 
@@ -430,7 +439,7 @@
     if (state.view === "steps") {
       text.textContent = "Krok " + state.step + " z " + K.STEP_COUNT;
       name.textContent = state.step === 4 && state.codeSent
-        ? "Potwierdź e-mail"
+        ? "Potwierdź numer telefonu"
         : K.STEP_NAMES[state.step];
       progress.setAttribute("aria-valuenow", String(state.step));
     } else if (state.view === "result") {
@@ -515,9 +524,27 @@
       ? "Twoja orientacyjna wycena jest gotowa: " + subject
       : "Twoja orientacyjna wycena jest gotowa";
 
-    qs("#codeEmail").textContent = state.codeEmail || state.data.email;
+    qs("#codePhone").textContent = state.codePhone || state.data.phone;
     qs("#contactView").hidden = state.codeSent;
     qs("#codeBox").hidden = !state.codeSent;
+    renderResend();
+  }
+
+  // Kolejny SMS dopiero po minucie (ten sam limit pilnuje Apps Script).
+  function renderResend() {
+    const button = qs("#resendCodeBtn");
+    const left = Math.ceil((state.codeSentAt + RESEND_WAIT_MS - Date.now()) / 1000);
+
+    window.clearTimeout(resendTimer);
+
+    if (state.codeSent && left > 0) {
+      button.disabled = true;
+      button.textContent = "Wyślij ponownie za " + Math.min(left, RESEND_WAIT_MS / 1000) + " s";
+      resendTimer = window.setTimeout(renderResend, 1000);
+    } else {
+      button.disabled = false;
+      button.textContent = "Wyślij kod ponownie";
+    }
   }
 
   function renderNav() {
@@ -697,7 +724,7 @@
       state.codeSent = false;
       showError("");
       render(-1);
-      qs("#email").focus({ preventScroll: true });
+      qs("#phone").focus({ preventScroll: true });
       return;
     }
 
@@ -1079,7 +1106,7 @@
   }
 
   // -------------------------------------------------------------
-  // Kod e-mail (Apps Script)
+  // Kod SMS (Apps Script)
   // -------------------------------------------------------------
 
   async function sendCode() {
@@ -1109,6 +1136,8 @@
 
       state.codeSent = true;
       state.codeEmail = payload.email;
+      state.codePhone = payload.phone;
+      state.codeSentAt = Date.now();
       qs("#verifyCode").value = "";
       setBusy(false);
       showError("");
@@ -1159,6 +1188,10 @@
 
       if (response && response.status === "expired") {
         throw new Error("Kod wygasł. Kliknij „Wyślij kod ponownie”.");
+      }
+
+      if (response && response.status === "blocked") {
+        throw new Error("Zbyt wiele błędnych prób. Kliknij „Wyślij kod ponownie”, a wyślemy nowy kod.");
       }
 
       if (response && response.status === "wrong_code") {
@@ -1822,11 +1855,10 @@
 
     qs("#backBtn").addEventListener("click", back);
 
-    qs("#changeEmailBtn").addEventListener("click", back);
+    qs("#changePhoneBtn").addEventListener("click", back);
 
     qs("#resendCodeBtn").addEventListener("click", async () => {
-      state.codeSent = false;
-      await sendCode();
+      if (!state.busy) await sendCode();
     });
 
     qs("#goMatchBtn").addEventListener("click", () => {

@@ -57,7 +57,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="css/wycena-kreator.css?v=20261222">
+  <link rel="stylesheet" href="css/wycena-kreator.css?v=20261222e">
   <link rel="stylesheet" href="css/wycena-dopasowanie.css?v=20261222">
 </head>
 
@@ -89,7 +89,7 @@
 
         <ul class="podsumowanie-atuty">
           <li>Dane z lokalnego rynku, aż do poziomu dzielnicy</li>
-          <li>Wynik od razu po potwierdzeniu e-maila</li>
+          <li>Wynik od razu po potwierdzeniu kodem SMS</li>
           <li>Bez opłat i bez zobowiązań</li>
         </ul>
 
@@ -237,7 +237,7 @@
 
             <div id="contactView">
               <h2 class="krok-tytul" id="krok4Tytul">Twoja orientacyjna wycena jest gotowa</h2>
-              <p class="krok-podtytul" id="contactSubtitle">Podaj, gdzie wysłać kod – wynik zobaczysz od razu po jego wpisaniu.</p>
+              <p class="krok-podtytul" id="contactSubtitle">Wyślemy SMS z kodem – wynik zobaczysz od razu po jego wpisaniu.</p>
 
               <div class="pola-trzy">
                 <div class="pole">
@@ -245,11 +245,11 @@
                   <input type="text" id="name" name="name" placeholder="Np. Anna" autocomplete="given-name" maxlength="80">
                 </div>
                 <div class="pole">
-                  <label for="email">E-mail (na kod)</label>
+                  <label for="email">E-mail</label>
                   <input type="email" id="email" name="email" placeholder="anna@przyklad.pl" autocomplete="email" inputmode="email" maxlength="120">
                 </div>
                 <div class="pole">
-                  <label for="phone">Telefon</label>
+                  <label for="phone">Telefon (na kod SMS)</label>
                   <input type="tel" id="phone" name="phone" placeholder="+48 500 000 000" autocomplete="tel" inputmode="tel" maxlength="20">
                 </div>
               </div>
@@ -285,21 +285,21 @@
             </div>
 
             <div id="codeBox" class="kod-inline" hidden>
-              <span class="kod-ikona" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-              <h2 class="krok-tytul">Wpisz kod z e-maila</h2>
+              <span class="kod-ikona" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+              <h2 class="krok-tytul">Wpisz kod z SMS-a</h2>
               <p class="krok-podtytul">
-                Wysłaliśmy 6-cyfrowy kod na <strong id="codeEmail"></strong>. Kod jest ważny 10 minut.
+                Wysłaliśmy 6-cyfrowy kod na <strong id="codePhone"></strong>. Kod jest ważny 10 minut.
               </p>
 
               <label for="verifyCode" class="sr-only">Kod weryfikacyjny</label>
               <input type="text" id="verifyCode" name="verifyCode" class="kod-pole" placeholder="••••••" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6">
 
               <p class="kod-akcje">
-                <button type="button" class="link-przycisk" id="changeEmailBtn">Zmień e-mail</button>
+                <button type="button" class="link-przycisk" id="changePhoneBtn">Zmień numer</button>
                 <span aria-hidden="true">·</span>
                 <button type="button" class="link-przycisk" id="resendCodeBtn">Wyślij kod ponownie</button>
               </p>
-              <p class="kod-wskazowka">Nie widzisz wiadomości? Sprawdź folder Spam lub Oferty.</p>
+              <p class="kod-wskazowka">SMS przychodzi zwykle w ciągu minuty. Nie doszedł? Sprawdź, czy numer jest poprawny.</p>
             </div>
           </fieldset>
 
@@ -427,7 +427,7 @@
 <script src="js/cookies.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
-<script src="js/wycena-kreator.js?v=20261218b"></script>
-<script src="js/estymator.js?v=20261222d"></script>
+<script src="js/wycena-kreator.js?v=20261222e"></script>
+<script src="js/estymator.js?v=20261222e"></script>
 </body>
 </html>

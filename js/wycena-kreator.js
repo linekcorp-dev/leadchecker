@@ -136,7 +136,7 @@
     "zachodniopomorskie"
   ];
 
-  const PRIVACY_VERSION = "2026-09-13";
+  const PRIVACY_VERSION = "2026-12-22";
 
   function emptyData() {
     return {
@@ -181,6 +181,26 @@
 
   function phoneDigits(phone) {
     return text(phone).replace(/\D/g, "");
+  }
+
+  /* Numery kierunkowe telefonów stacjonarnych: na nie SMS z kodem nie dojdzie. */
+  const LANDLINE_PREFIXES = (
+    "12 13 14 15 16 17 18 22 23 24 25 29 32 33 34 41 42 43 44 46 48 52 54 55 56 58 59 " +
+    "61 62 63 65 67 68 71 74 75 76 77 81 82 83 84 85 86 87 89 91 94 95"
+  ).split(" ");
+
+  /* Polski numer komórkowy jako „+48 500 000 000” albo "" (tylko taki dostaje kod). */
+  function mobilePhonePL(phone) {
+    let digits = phoneDigits(phone);
+
+    if (digits.length === 13 && digits.indexOf("0048") === 0) digits = digits.slice(4);
+    if (digits.length === 11 && digits.indexOf("48") === 0) digits = digits.slice(2);
+
+    if (!/^[4-8]\d{8}$/.test(digits) || LANDLINE_PREFIXES.indexOf(digits.slice(0, 2)) >= 0) {
+      return "";
+    }
+
+    return "+48 " + digits.slice(0, 3) + " " + digits.slice(3, 6) + " " + digits.slice(6);
   }
 
   function fail(field, message) {
@@ -248,11 +268,10 @@
         return fail("name", "Podaj swoje imię.");
       }
       if (!validEmail(data.email)) {
-        return fail("email", "Podaj poprawny adres e-mail – wyślemy na niego kod.");
+        return fail("email", "Podaj poprawny adres e-mail.");
       }
-      const digits = phoneDigits(data.phone);
-      if (digits.length < 9 || digits.length > 15) {
-        return fail("phone", "Podaj poprawny numer telefonu.");
+      if (!mobilePhonePL(data.phone)) {
+        return fail("phone", "Podaj polski numer komórkowy – wyślemy na niego SMS z kodem.");
       }
       if (!data.consentEstimate) {
         return fail("consentEstimate", "Zaznacz zgodę potrzebną do przygotowania wyceny.");
@@ -354,13 +373,15 @@
 
     return {
       action: "sendCode",
+      // Bez tego pola Apps Script wysyła kod e-mailem (stara wersja strony).
+      codeChannel: "sms",
       type: config ? config.legacy : "",
       propertyType: data.type,
       city: text(data.city),
       voivodeship: text(data.voivodeship),
       name: text(data.name),
       email: text(data.email).toLowerCase(),
-      phone: text(data.phone),
+      phone: mobilePhonePL(data.phone) || text(data.phone),
       value: result.individual ? 0 : Math.round(Number(result.value) || 0),
       minimumValue: result.individual ? 0 : Math.round(Number(result.min) || 0),
       maximumValue: result.individual ? 0 : Math.round(Number(result.max) || 0),
@@ -525,6 +546,7 @@
     MATCH_FALLBACK: MATCH_FALLBACK,
     VOIVODESHIPS: VOIVODESHIPS,
     PRIVACY_VERSION: PRIVACY_VERSION,
+    mobilePhonePL: mobilePhonePL,
     emptyData: emptyData,
     parseArea: parseArea,
     validateStep: validateStep,

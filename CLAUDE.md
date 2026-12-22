@@ -45,6 +45,14 @@ Jedno źródło prawdy dla wyglądu: **`css/design-system.css`** (tokeny `--ds-*
 - **Odstępy:** między sekcjami 24px (`gap-6`, `.ds-stos`), siatka formularza `.ds-siatka-2` (1 kolumna poniżej 720px).
 - **Zasady:** nowe style buduj z tokenów i klas `.ds-*`, nie powielaj kolorów w plikach stron. Przy odświeżaniu widoku zmieniaj tylko HTML/CSS: bez zmian w JS, zapytaniach Supabase, walidacji i nazwach pól (`id`, `name`).
 
+## Publikacja
+
+Scalenie do `main` **nie** publikuje leadchecker.pl. Workflow `.github/workflows/publikacja.yml` (hosting LH.pl, FTP):
+- **Podgląd** https://podglad.leadchecker.pl (hasło, noindex): sam po każdym scaleniu do `main`.
+- **Produkcja** leadchecker.pl: tylko ręcznie, Actions → „Publikacja strony” → Run workflow → `produkcja`, i tylko na wyraźną prośbę Pawła. Najpierw robi kopię w `kopie/DATA` na serwerze, nie rusza `.htaccess`.
+- Podgląd korzysta z produkcyjnej bazy Supabase.
+- Nowy katalog lub plik strony dopisz w `scripts/przygotuj-strone.sh`.
+
 ## Znane braki
 
 - Import z Otodom (`js/ogloszenia.js`) to na razie zaślepka.

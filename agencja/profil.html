@@ -51,7 +51,7 @@
 
     <link
         rel="stylesheet"
-        href="../css/profil-agencji.css?v=3"
+        href="../css/profil-agencji.css?v=4"
     >
 </head>
 
@@ -214,6 +214,13 @@
         </div>
     </div>
 
+    <div class="wizytowka-przejmij" data-wizytowka-przejmij hidden>
+        <div class="wizytowka-kontener">
+            <p>To Twoje biuro nieruchomości? Przejmij bezpłatnie wizytówkę, aby edytować dane i odbierać zapytania</p>
+            <a href="rejestracja.html" class="ds-btn ds-btn-primary" data-wizytowka-przejmij-link>Przejmij wizytówkę</a>
+        </div>
+    </div>
+
     <section class="wizytowka-ladowanie" data-profil-ladowanie aria-busy="true" aria-label="Ładowanie profilu agencji">
         <div class="wizytowka-kontener">
             <div class="wizytowka-karta wizytowka-szkielet-hero">
@@ -269,7 +276,7 @@
                     <span class="wizytowka-nadtytul">Biuro nieruchomości</span>
                     <h1 data-agencja-nazwa>Agencja nieruchomości</h1>
                     <div class="wizytowka-odznaki">
-                        <span class="wizytowka-odznaka wizytowka-odznaka-aktywna">Zweryfikowany partner LeadChecker</span>
+                        <span class="wizytowka-odznaka wizytowka-odznaka-aktywna" data-agencja-status>Zweryfikowany partner LeadChecker</span>
                         <span class="wizytowka-odznaka" data-agencja-lokalizacje hidden></span>
                     </div>
                 </div>
@@ -288,7 +295,7 @@
                         <p class="wizytowka-opis" data-agencja-opis></p>
                     </section>
 
-                    <section class="wizytowka-karta">
+                    <section class="wizytowka-karta" data-agencja-specjalizacje-sekcja>
                         <h2>Specjalizacje i mocne strony</h2>
                         <p class="wizytowka-podtytul">W czym to biuro pomaga sprzedającym najbardziej.</p>
                         <div class="wizytowka-tagi wizytowka-tagi-mocne" data-agencja-specjalizacje></div>
@@ -320,6 +327,16 @@
                             <span>E-mail</span>
                             <strong class="wizytowka-zakryte">••••••@••••••.pl</strong>
                         </div>
+                    </div>
+
+                    <div class="wizytowka-krok" data-krok="katalog" hidden>
+                        <p class="wizytowka-kontakt-info">
+                            Wyceń nieruchomość, a potem wybierz jedno biuro ze swojego regionu. Tylko ono dostanie Twoje dane.
+                        </p>
+
+                        <a href="../wycena.html" class="wizytowka-przycisk wizytowka-przycisk-pelny">
+                            Wyceń nieruchomość
+                        </a>
                     </div>
 
                     <div class="wizytowka-krok" data-krok="start">

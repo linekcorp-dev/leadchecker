@@ -96,11 +96,51 @@ document.addEventListener("DOMContentLoaded", async () => {
             "rejestracja-przycisk"
         );
 
+        const komunikatPrzejecia = document.getElementById(
+            "rejestracja-przejecie"
+        );
+
+        // Czy NIP ma wizytówkę z katalogu, którą można przejąć.
+        // Błąd sprawdzania nie blokuje rejestracji.
+        async function sprawdzPrzejecie() {
+            const nip = poleNip.value;
+
+            komunikatPrzejecia.hidden = true;
+
+            if (!czyPoprawnyNip(nip)) {
+                return;
+            }
+
+            const wynik = await window.klientSupabase.rpc(
+                "czy_nip_do_przejecia",
+                { p_nip: nip }
+            );
+
+            if (poleNip.value === nip) {
+                komunikatPrzejecia.hidden =
+                    Boolean(wynik.error) || wynik.data !== true;
+            }
+        }
+
         poleNip.addEventListener("input", () => {
             poleNip.value = oczyscNip(
                 poleNip.value
             ).slice(0, 10);
+
+            sprawdzPrzejecie();
         });
+
+        // Link „Przejmij wizytówkę” podaje NIP w adresie.
+        const nipZAdresu = oczyscNip(
+            new URLSearchParams(
+                window.location.search
+            ).get("nip") || ""
+        ).slice(0, 10);
+
+        if (nipZAdresu) {
+            poleNip.value = nipZAdresu;
+            sprawdzPrzejecie();
+        }
 
         formularzRejestracji.addEventListener(
             "submit",
@@ -242,11 +282,16 @@ document.addEventListener("DOMContentLoaded", async () => {
                         );
                     }
 
+                    const przejecie = !komunikatPrzejecia.hidden;
+
                     formularzRejestracji.reset();
+                    komunikatPrzejecia.hidden = true;
 
                     pokazKomunikat(
                         komunikat,
-                        "Konto zostało utworzone. Sprawdź skrzynkę e mail i potwierdź adres.",
+                        przejecie
+                            ? "Konto zostało utworzone. Potwierdź adres e mail i zaloguj się, a przejmiesz wizytówkę biura."
+                            : "Konto zostało utworzone. Sprawdź skrzynkę e mail i potwierdź adres.",
                         "sukces"
                     );
                 } catch (error) {

@@ -3424,34 +3424,29 @@ button {
     }
 
     .leady-tabela tbody > tr:not(.lead-kontakt-wiersz) > td:nth-child(2)::before {
-        content: "Lokalizacja";
+        content: "Zgłoszenie";
     }
 
     .leady-tabela tbody > tr:not(.lead-kontakt-wiersz) > td:nth-child(3)::before {
-        content: "Nieruchomość";
-    }
-
-    .leady-tabela tbody > tr:not(.lead-kontakt-wiersz) > td:nth-child(4)::before {
         content: "Dopasowanie";
     }
 
-    .leady-tabela tbody > tr:not(.lead-kontakt-wiersz) > td:nth-child(5)::before {
+    .leady-tabela tbody > tr:not(.lead-kontakt-wiersz) > td:nth-child(4)::before {
         content: "Status";
     }
 
-    .leady-tabela tbody > tr:not(.lead-kontakt-wiersz) > td:nth-child(6)::before {
+    .leady-tabela tbody > tr:not(.lead-kontakt-wiersz) > td:nth-child(5)::before {
         content: "Akcja";
     }
 
     .leady-tabela tbody > tr:not(.lead-kontakt-wiersz) > td:nth-child(3),
     .leady-tabela tbody > tr:not(.lead-kontakt-wiersz) > td:nth-child(4),
-    .leady-tabela tbody > tr:not(.lead-kontakt-wiersz) > td:nth-child(5),
-    .leady-tabela tbody > tr:not(.lead-kontakt-wiersz) > td:nth-child(6) {
+    .leady-tabela tbody > tr:not(.lead-kontakt-wiersz) > td:nth-child(5) {
         grid-column: 1 / -1;
     }
 
-    .leady-tabela tbody > tr:not(.lead-kontakt-wiersz) > td:nth-child(5),
-    .leady-tabela tbody > tr:not(.lead-kontakt-wiersz) > td:nth-child(6) {
+    .leady-tabela tbody > tr:not(.lead-kontakt-wiersz) > td:nth-child(4),
+    .leady-tabela tbody > tr:not(.lead-kontakt-wiersz) > td:nth-child(5) {
         border-bottom: 0;
     }
 

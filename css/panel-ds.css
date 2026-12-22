@@ -51,6 +51,20 @@ body { background: var(--ds-tlo); color: var(--ds-tekst); font-family: var(--ds-
 
 .panel-menu-link:focus-visible { outline: none; box-shadow: var(--ds-focus); }
 
+.panel-menu-licznik {
+    margin-left: auto;
+    min-width: 22px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--ds-akcent);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+    text-align: center;
+}
+.panel-menu-link.aktywny .panel-menu-licznik { background: rgba(255, 255, 255, 0.2); }
+
 .panel-sidebar-stopka { color: var(--ds-tekst-3); letter-spacing: 0.06em; }
 
 /* ---------- Topbar ---------- */

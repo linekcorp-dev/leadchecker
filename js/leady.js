@@ -110,8 +110,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function pobierzStatusWidoczny(lead) {
-        if (lead.status === "returned") {
-            return "returned";
+        if (
+            lead.status === "returned" ||
+            lead.status === "expired"
+        ) {
+            return lead.status;
         }
 
         if (lead.status === "unlocked") {
@@ -291,182 +294,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         tag.textContent = tresc;
 
         return tag;
-    }
-
-    function utworzDaneKontaktu(
-        dane
-    ) {
-        const kontener =
-            document.createElement("div");
-
-        kontener.className =
-            "lead-kontakt-karta";
-
-        const tytul =
-            document.createElement("strong");
-
-        tytul.className =
-            "lead-kontakt-tytul";
-
-        tytul.textContent =
-            "Dane kontaktowe klienta";
-
-        const pola =
-            document.createElement("div");
-
-        pola.className =
-            "lead-kontakt-pola";
-
-        const danePol = [
-            {
-                etykieta: "Imię i nazwisko",
-                wartosc:
-                    dane.imie_nazwisko
-            },
-            {
-                etykieta: "Telefon",
-                wartosc:
-                    dane.telefon_klienta
-            },
-            {
-                etykieta: "E mail",
-                wartosc:
-                    dane.email_klienta
-            }
-        ];
-
-        danePol.forEach((pole) => {
-            const element =
-                document.createElement("div");
-
-            element.className =
-                "lead-kontakt-pole";
-
-            const etykieta =
-                document.createElement("span");
-
-            etykieta.textContent =
-                pole.etykieta;
-
-            const wartosc =
-                document.createElement("strong");
-
-            wartosc.textContent =
-                pole.wartosc ||
-                "Brak danych";
-
-            element.append(
-                etykieta,
-                wartosc
-            );
-
-            pola.appendChild(element);
-        });
-
-        kontener.append(
-            tytul,
-            pola
-        );
-
-        // Wiadomość z formularza na wizytówce (lead Bezpośredni).
-        if (dane.wiadomosc_klienta) {
-            const wiadomosc =
-                document.createElement("div");
-
-            wiadomosc.className =
-                "lead-kontakt-pole lead-kontakt-wiadomosc";
-
-            const etykieta =
-                document.createElement("span");
-
-            etykieta.textContent =
-                "Wiadomość od klienta";
-
-            const tresc =
-                document.createElement("p");
-
-            tresc.textContent =
-                dane.wiadomosc_klienta;
-
-            wiadomosc.append(etykieta, tresc);
-            kontener.appendChild(wiadomosc);
-        }
-
-        return kontener;
-    }
-
-    async function pobierzKontakt(
-        idLeada,
-        kontener
-    ) {
-        kontener.hidden = false;
-        kontener.innerHTML = "";
-
-        const ladowanie =
-            document.createElement("span");
-
-        ladowanie.className =
-            "lead-kontakt-ladowanie";
-
-        ladowanie.textContent =
-            "Pobieranie danych kontaktowych...";
-
-        kontener.appendChild(
-            ladowanie
-        );
-
-        const wynik =
-            await klient.rpc(
-                "pobierz_kontakt_leada",
-                {
-                    p_id_leada: idLeada
-                }
-            );
-
-        if (wynik.error) {
-            kontener.innerHTML = "";
-
-            const blad =
-                document.createElement("span");
-
-            blad.className =
-                "lead-kontakt-blad";
-
-            blad.textContent =
-                "Nie udało się pobrać kontaktu.";
-
-            kontener.appendChild(blad);
-
-            return;
-        }
-
-        const dane =
-            Array.isArray(wynik.data)
-                ? wynik.data[0]
-                : wynik.data;
-
-        if (!dane) {
-            kontener.innerHTML = "";
-
-            const brak =
-                document.createElement("span");
-
-            brak.className =
-                "lead-kontakt-blad";
-
-            brak.textContent =
-                "Kontakt nie jest odblokowany.";
-
-            kontener.appendChild(brak);
-
-            return;
-        }
-
-        kontener.innerHTML = "";
-
-        kontener.appendChild(
-            utworzDaneKontaktu(dane)
-        );
     }
 
     async function odblokujKontakt(
@@ -673,177 +500,21 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
-    // Tura 3: SLA dla leada w statusie ASSIGNED.
+    // Licznik 2 h + „Odblokuj” / „Odrzuć” dla leada ASSIGNED.
     function renderujAkcjeSla(kontener, lead) {
-        const sla =
+        kontener.append(
             window.LeadZrodlo.utworzSla(
                 lead.sla_deadline
-            );
-
-        const przyciski =
-            document.createElement("div");
-
-        przyciski.className =
-            "lead-sla-akcje";
-
-        const akceptuj =
-            document.createElement("button");
-
-        akceptuj.type = "button";
-        akceptuj.className =
-            "ds-btn ds-btn-primary";
-        akceptuj.textContent =
-            "Akceptuj i odbierz";
-
-        const odrzuc =
-            document.createElement("button");
-
-        odrzuc.type = "button";
-        odrzuc.className =
-            "ds-btn ds-btn-secondary";
-        odrzuc.textContent = "Odrzuć";
-
-        function pokazPrzyciski() {
-            przyciski.replaceChildren(
-                akceptuj,
-                odrzuc
-            );
-        }
-
-        // Krótkie potwierdzenie w miejscu, bez okna przeglądarki.
-        function pokazPotwierdzenie() {
-            const pytanie =
-                document.createElement("span");
-
-            pytanie.className =
-                "lead-odrzuc-pytanie";
-            pytanie.textContent =
-                "Na pewno odrzucić?";
-
-            const tak =
-                document.createElement("button");
-
-            tak.type = "button";
-            tak.className =
-                "ds-btn ds-btn-secondary";
-            tak.textContent = "Tak, odrzuć";
-
-            const anuluj =
-                document.createElement("button");
-
-            anuluj.type = "button";
-            anuluj.className =
-                "ds-btn ds-btn-ghost";
-            anuluj.textContent = "Anuluj";
-
-            tak.addEventListener("click", () => {
-                anuluj.disabled = true;
-                odrzucLead(lead, tak, null);
-            });
-
-            anuluj.addEventListener(
-                "click",
-                pokazPrzyciski
-            );
-
-            przyciski.replaceChildren(
-                pytanie,
-                tak,
-                anuluj
-            );
-        }
-
-        akceptuj.addEventListener("click", () => {
-            akceptujLead(lead, akceptuj, odrzuc);
-        });
-
-        odrzuc.addEventListener(
-            "click",
-            pokazPotwierdzenie
+            ),
+            window.LeadAkcje.utworzPrzyciski(
+                lead,
+                {
+                    komunikat: pokazKomunikat,
+                    saldo: ustawSaldo,
+                    odswiez: pobierzLeady
+                }
+            )
         );
-
-        pokazPrzyciski();
-
-        kontener.append(sla, przyciski);
-    }
-
-    async function akceptujLead(
-        lead,
-        przycisk,
-        przyciskOdrzuc
-    ) {
-        ukryjKomunikat();
-
-        przycisk.disabled = true;
-        przyciskOdrzuc.disabled = true;
-
-        const poprzedniTekst =
-            przycisk.textContent;
-
-        przycisk.textContent =
-            "Akceptowanie...";
-
-        try {
-            const wynik =
-                await klient.rpc(
-                    "akceptuj_lead",
-                    {
-                        p_lead_id:
-                            lead.id_leada
-                    }
-                );
-
-            if (wynik.error) {
-                throw wynik.error;
-            }
-
-            const dane =
-                Array.isArray(wynik.data)
-                    ? wynik.data[0]
-                    : wynik.data;
-
-            if (!dane) {
-                throw new Error(
-                    "Brak odpowiedzi serwera."
-                );
-            }
-
-            if (dane.wynik === "brak_srodkow") {
-                pokazKomunikat(
-                    "Nie masz wystarczającej liczby LeadCoin. Doładuj portfel, aby zaakceptować lead.",
-                    "blad"
-                );
-                return;
-            }
-
-            pokazKomunikat(
-                dane.wynik === "zaakceptowany"
-                    ? "Lead zaakceptowany. Dane kontaktowe klienta są poniżej."
-                    : "Ten lead był już zaakceptowany.",
-                "sukces"
-            );
-
-            if (dane.saldo_po_operacji !== null && dane.saldo_po_operacji !== undefined) {
-                ustawSaldo(dane.saldo_po_operacji);
-            }
-
-            await pobierzLeady();
-        } catch (error) {
-            console.error(
-                "Błąd akceptacji leada:",
-                error
-            );
-
-            pokazKomunikat(
-                "Nie udało się zaakceptować leada. Spróbuj ponownie.",
-                "blad"
-            );
-        } finally {
-            przycisk.disabled = false;
-            przyciskOdrzuc.disabled = false;
-            przycisk.textContent =
-                poprzedniTekst;
-        }
     }
 
     function ustawSaldo(wartosc) {
@@ -919,61 +590,51 @@ document.addEventListener("DOMContentLoaded", async () => {
                     lead.data_dopasowania
                 );
 
-            const lokalizacja =
+            const zgloszenie =
                 document.createElement("td");
 
-            const lokalizacjaNazwa =
+            const zgloszenieTytul =
                 document.createElement(
                     "strong"
                 );
 
-            lokalizacjaNazwa.textContent =
-                lead.miejscowosc ||
-                "Brak miejscowości";
+            zgloszenieTytul.textContent =
+                window.LeadAkcje.tytulLeada(
+                    lead
+                );
 
-            lokalizacja.appendChild(
-                lokalizacjaNazwa
+            zgloszenie.appendChild(
+                zgloszenieTytul
             );
 
-            const nieruchomosc =
-                document.createElement("td");
+            // Typ i pokoje baza zwraca dopiero po odblokowaniu.
+            if (lead.typ_nieruchomosci) {
+                const parametry =
+                    document.createElement("div");
 
-            const nieruchomoscTyp =
-                document.createElement(
-                    "strong"
-                );
+                parametry.className =
+                    "lead-parametry";
 
-            nieruchomoscTyp.textContent =
-                nazwaTypu(
-                    lead.typ_nieruchomosci
-                );
-
-            const parametry =
-                document.createElement("div");
-
-            parametry.className =
-                "lead-parametry";
-
-            if (lead.metraz_m2) {
                 parametry.appendChild(
                     utworzTag(
-                        `${lead.metraz_m2} m²`
+                        nazwaTypu(
+                            lead.typ_nieruchomosci
+                        )
                     )
                 );
-            }
 
-            if (lead.liczba_pokoi) {
-                parametry.appendChild(
-                    utworzTag(
-                        `${lead.liczba_pokoi} pok.`
-                    )
+                if (lead.liczba_pokoi) {
+                    parametry.appendChild(
+                        utworzTag(
+                            `${lead.liczba_pokoi} pok.`
+                        )
+                    );
+                }
+
+                zgloszenie.appendChild(
+                    parametry
                 );
             }
-
-            nieruchomosc.append(
-                nieruchomoscTyp,
-                parametry
-            );
 
             const dopasowanie =
                 document.createElement("td");
@@ -1198,20 +859,25 @@ document.addEventListener("DOMContentLoaded", async () => {
                 lead.id_dopasowania;
 
             if (
-                lead.sla_deadline &&
-                lead.status === "new"
+                window.LeadAkcje
+                    .czyCzekaNaReakcje(lead)
             ) {
                 renderujAkcjeSla(
                     akcjeKontener,
                     lead
                 );
-            } else if (lead.status === "returned") {
+            } else if (
+                lead.status === "returned" ||
+                lead.status === "expired"
+            ) {
                 const info =
                     document.createElement("span");
 
                 info.className = "lead-odrzuc-pytanie";
                 info.textContent =
-                    "Lead odrzucony przez Twoje biuro";
+                    lead.status === "expired"
+                        ? "Czas na reakcję minął, lead przekazano dalej"
+                        : "Lead odrzucony przez Twoje biuro";
 
                 akcjeKontener.appendChild(info);
             } else if (
@@ -1323,8 +989,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             wiersz.append(
                 data,
-                lokalizacja,
-                nieruchomosc,
+                zgloszenie,
                 dopasowanie,
                 status,
                 akcja
@@ -1343,7 +1008,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const kontaktKomorka =
                 document.createElement("td");
 
-            kontaktKomorka.colSpan = 6;
+            kontaktKomorka.colSpan = 5;
 
             const kontaktKontener =
                 document.createElement("div");
@@ -1351,7 +1016,24 @@ document.addEventListener("DOMContentLoaded", async () => {
             kontaktKontener.className =
                 "lead-kontakt-kontener";
 
-            kontaktKontener.hidden = true;
+            const odblokowany =
+                lead.status === "unlocked" &&
+                Boolean(lead.telefon);
+
+            kontaktKontener.hidden =
+                !odblokowany &&
+                lead.status !== "new";
+
+            if (!kontaktKontener.hidden) {
+                kontaktKontener.appendChild(
+                    window.LeadAkcje
+                        .utworzBlokKontaktu(
+                            odblokowany
+                                ? lead
+                                : null
+                        )
+                );
+            }
 
             kontaktKomorka.appendChild(
                 kontaktKontener
@@ -1364,21 +1046,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             tabela.appendChild(
                 kontaktWiersz
             );
-
-            if (
-                lead.status ===
-                "unlocked"
-            ) {
-                pobierzKontakt(
-                    lead.id_leada,
-                    kontaktKontener
-                ).catch((error) => {
-                    console.error(
-                        "Błąd pobierania kontaktu:",
-                        error
-                    );
-                });
-            }
         });
 
         uruchomLiczniki();

@@ -57,7 +57,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="css/wycena-kreator.css?v=20261218b">
+  <link rel="stylesheet" href="css/wycena-kreator.css?v=20261222">
   <link rel="stylesheet" href="css/wycena-dopasowanie.css?v=20261222">
 </head>
 
@@ -407,9 +407,20 @@
     </div>
   </main>
 
+  <dialog class="wyjscie-okno" id="wyjscieDialog" aria-labelledby="wyjscieTytul" aria-describedby="wyjscieOpis">
+    <div class="wyjscie-tresc">
+      <h2 id="wyjscieTytul">Opuścić wycenę?</h2>
+      <p id="wyjscieOpis">Opuszczasz wycenę, a uzupełnione dane zostaną utracone. Po powrocie wypełnisz formularz od nowa.</p>
+      <div class="wyjscie-akcje">
+        <button type="button" class="ds-btn ds-btn-secondary" id="wyjscieOpusc">Opuść wycenę</button>
+        <button type="button" class="ds-btn ds-btn-primary" id="wyjscieZostan" autofocus>Zostań</button>
+      </div>
+    </div>
+  </dialog>
+
   <footer class="kreator-stopka">
     <span>© <span id="rok">2026</span> LeadChecker</span>
-    <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+    <a href="polityka-prywatnosci.html" target="_blank" rel="noopener noreferrer">Polityka prywatności</a>
     <button type="button" class="ustawienia-cookies-przycisk" data-cookie-settings>Ustawienia cookies</button>
   </footer>
 
@@ -417,6 +428,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/wycena-kreator.js?v=20261218b"></script>
-<script src="js/estymator.js?v=20261222b"></script>
+<script src="js/estymator.js?v=20261222c"></script>
 </body>
 </html>

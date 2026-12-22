@@ -51,7 +51,7 @@
 
     <link
         rel="stylesheet"
-        href="../css/profil-agencji.css?v=4"
+        href="../css/profil-agencji.css?v=5"
     >
 </head>
 
@@ -329,75 +329,19 @@
                         </div>
                     </div>
 
-                    <div class="wizytowka-krok" data-krok="katalog" hidden>
-                        <p class="wizytowka-kontakt-info">
-                            Wyceń nieruchomość, a potem wybierz jedno biuro ze swojego regionu. Tylko ono dostanie Twoje dane.
-                        </p>
-
-                        <a href="../wycena.html" class="wizytowka-przycisk wizytowka-przycisk-pelny">
-                            Wyceń nieruchomość
-                        </a>
-                    </div>
-
                     <div class="wizytowka-krok" data-krok="start">
                         <p class="wizytowka-kontakt-info" data-agencja-kontakt-info>
-                            Dane kontaktowe biura pokażemy po podaniu Twoich danych. Zgłoszenie trafi tylko do tego biura, bez telefonów od innych agencji.
+                            Zostaw dane do szybkiego kontaktu z tym biurem lub przejdź do bezpłatnej wyceny nieruchomości.
                         </p>
 
-                        <button type="button" class="wizytowka-przycisk wizytowka-przycisk-pelny" data-pokaz-formularz>
-                            Wyceń nieruchomość z tym biurem
+                        <button type="button" class="wizytowka-przycisk wizytowka-przycisk-pelny" data-otworz-kontakt aria-haspopup="dialog">
+                            Skontaktuj się z biurem
                         </button>
                     </div>
 
-                    <form class="wizytowka-krok wizytowka-formularz" data-krok="formularz" novalidate hidden>
-                        <p class="wizytowka-kontakt-info">
-                            Zostaw kontakt, a od razu pokażemy Ci dane biura.
-                        </p>
-
-                        <label class="wizytowka-pole">
-                            <span>Twoje imię</span>
-                            <input type="text" name="imie" autocomplete="given-name" maxlength="80" required>
-                        </label>
-
-                        <label class="wizytowka-pole">
-                            <span>Twój numer telefonu</span>
-                            <input type="tel" name="telefon" autocomplete="tel" required data-telefon>
-                        </label>
-
-                        <label class="wizytowka-pole">
-                            <span>Twój e-mail</span>
-                            <input type="email" name="email" autocomplete="email" maxlength="200" required>
-                        </label>
-
-                        <label class="wizytowka-pole">
-                            <span>Dodatkowa wiadomość <em>(opcjonalnie)</em></span>
-                            <textarea name="wiadomosc" rows="3" maxlength="1000"></textarea>
-                        </label>
-
-                        <label class="wizytowka-zgoda">
-                            <input type="checkbox" name="zgoda" required>
-                            <span data-tresc-zgody>Wyrażam zgodę na przekazanie moich danych (imię, telefon, e-mail, wiadomość) temu biuru nieruchomości w celu kontaktu w sprawie mojej nieruchomości.</span>
-                        </label>
-
-                        <p class="wizytowka-rodo">
-                            Administratorem danych jest LeadChecker. Szczegóły w
-                            <a href="../polityka-prywatnosci.html" target="_blank" rel="noopener">polityce prywatności</a>.
-                        </p>
-
-                        <p class="wizytowka-blad-formularza" data-blad-formularza role="alert" hidden></p>
-
-                        <button type="submit" class="wizytowka-przycisk wizytowka-przycisk-pelny" data-wyslij>
-                            Skontaktuj się
-                        </button>
-
-                        <button type="button" class="wizytowka-link" data-anuluj>
-                            Anuluj
-                        </button>
-                    </form>
-
                     <div class="wizytowka-krok wizytowka-sukces" data-krok="sukces" hidden>
-                        <strong>Dziękujemy! Dane biura są odblokowane.</strong>
-                        <p class="wizytowka-kontakt-info">
+                        <strong data-karta-sukces-tytul>Dziękujemy! Dane biura są odblokowane.</strong>
+                        <p class="wizytowka-kontakt-info" data-karta-sukces-opis>
                             Biuro otrzyma Twoje zgłoszenie i skontaktuje się z Tobą. Możesz też zadzwonić lub napisać od razu.
                         </p>
                     </div>
@@ -409,6 +353,95 @@
         </div>
     </div>
 
+    <dialog class="kontakt-okno" data-kontakt-okno aria-labelledby="kontaktTytul">
+        <div class="kontakt-okno-tresc">
+            <header class="kontakt-okno-gora">
+                <div>
+                    <p class="ds-etykieta-nad" data-kontakt-biuro>Biuro nieruchomości</p>
+                    <h2 id="kontaktTytul" tabindex="-1">Skontaktuj się z biurem</h2>
+                </div>
+                <button type="button" class="kontakt-zamknij" data-kontakt-zamknij aria-label="Zamknij okno">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                    </svg>
+                </button>
+            </header>
+
+            <div data-kontakt-widok="wybor">
+                <fieldset class="kontakt-opcje">
+                    <legend>Wybierz sposób kontaktu</legend>
+
+                    <label class="kontakt-opcja">
+                        <input type="radio" name="kontakt-opcja" value="szybki" checked>
+                        <span>
+                            <strong>Szybki kontakt</strong>
+                            <span data-opis-szybki>Zostaw dane i odkryj telefon oraz e-mail biura.</span>
+                        </span>
+                    </label>
+
+                    <label class="kontakt-opcja">
+                        <input type="radio" name="kontakt-opcja" value="wycena">
+                        <span>
+                            <strong>Pełny formularz z wyceną</strong>
+                            <span>Udostępnij więcej danych o nieruchomości.</span>
+                        </span>
+                    </label>
+                </fieldset>
+
+                <form class="kontakt-panel" data-kontakt-panel="szybki" data-kontakt-formularz novalidate>
+                    <label class="ds-pole">
+                        <span class="ds-label">Imię</span>
+                        <input class="ds-input" type="text" name="imie" autocomplete="given-name" maxlength="80" required>
+                    </label>
+
+                    <div class="kontakt-pola-2">
+                        <label class="ds-pole">
+                            <span class="ds-label">Numer telefonu</span>
+                            <input class="ds-input" type="tel" name="telefon" autocomplete="tel" required data-telefon>
+                        </label>
+
+                        <label class="ds-pole">
+                            <span class="ds-label">Adres e-mail</span>
+                            <input class="ds-input" type="email" name="email" autocomplete="email" maxlength="200" required>
+                        </label>
+                    </div>
+
+                    <label class="ds-pole">
+                        <span class="ds-label">Krótka wiadomość (opcjonalnie)</span>
+                        <textarea class="ds-textarea" name="wiadomosc" rows="2" maxlength="1000" placeholder="Chcę sprzedać mieszkanie w..."></textarea>
+                    </label>
+
+                    <label class="ds-zgoda">
+                        <input type="checkbox" name="zgoda" required>
+                        <span data-tresc-zgody>Wyrażam zgodę na przekazanie moich danych (imię, telefon, e-mail, wiadomość) temu jednemu biuru nieruchomości w celu kontaktu w sprawie mojej nieruchomości.</span>
+                    </label>
+
+                    <p class="wizytowka-rodo">
+                        Administratorem danych jest LeadChecker. Szczegóły w
+                        <a href="../polityka-prywatnosci.html" target="_blank" rel="noopener">polityce prywatności</a>.
+                    </p>
+
+                    <p class="ds-alert ds-alert-blad" data-blad-formularza role="alert" hidden></p>
+
+                    <button type="submit" class="ds-btn ds-btn-primary ds-btn-lg ds-btn-pelny" data-wyslij>Poproś o kontakt i odkryj dane biura</button>
+                </form>
+
+                <div class="kontakt-panel" data-kontakt-panel="wycena" hidden>
+                    <p class="kontakt-opis">
+                        Podaj parametry nieruchomości, otrzymaj bezpłatną wycenę i przekaż komplet informacji tej agencji.
+                    </p>
+                    <a class="ds-btn ds-btn-primary ds-btn-lg ds-btn-pelny" data-link-wyceny href="../wycena">Przejdź do pełnego formularza</a>
+                </div>
+            </div>
+
+            <div class="kontakt-panel" data-kontakt-widok="sukces" hidden>
+                <p class="ds-alert ds-alert-sukces" data-sukces-tekst></p>
+                <div class="kontakt-odkryte" data-odkryte-dane hidden></div>
+                <button type="button" class="ds-btn ds-btn-secondary ds-btn-pelny" data-kontakt-zamknij>Zamknij</button>
+            </div>
+        </div>
+    </dialog>
+
 </main>
 
 <script
@@ -419,7 +452,7 @@
 <script src="../js/script.js"></script>
 <script src="../js/nawigacja-auth.js"></script>
 <script src="../js/telefon.js"></script>
-<script src="../js/profil-agencji.js"></script>
+<script src="../js/profil-agencji.js?v=5"></script>
 
 </body>
 </html>

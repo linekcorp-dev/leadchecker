@@ -368,6 +368,30 @@ document.addEventListener("DOMContentLoaded", async () => {
             pola
         );
 
+        // Wiadomość z formularza na wizytówce (lead Bezpośredni).
+        if (dane.wiadomosc_klienta) {
+            const wiadomosc =
+                document.createElement("div");
+
+            wiadomosc.className =
+                "lead-kontakt-pole lead-kontakt-wiadomosc";
+
+            const etykieta =
+                document.createElement("span");
+
+            etykieta.textContent =
+                "Wiadomość od klienta";
+
+            const tresc =
+                document.createElement("p");
+
+            tresc.textContent =
+                dane.wiadomosc_klienta;
+
+            wiadomosc.append(etykieta, tresc);
+            kontener.appendChild(wiadomosc);
+        }
+
         return kontener;
     }
 

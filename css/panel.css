@@ -2591,6 +2591,21 @@ button {
     font-size: 12px;
 }
 
+.lead-kontakt-wiadomosc {
+    margin-top: 12px;
+}
+
+.lead-kontakt-wiadomosc p {
+    margin: 0;
+
+    color: var(--ds-tekst);
+
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
 .lead-kontakt-ladowanie,
 .lead-kontakt-blad {
     display: block;

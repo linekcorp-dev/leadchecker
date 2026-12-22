@@ -115,6 +115,15 @@ select public.importuj_katalog_biur('[
   ]
  },
  {
+  "nazwa": "Manufaktura Nieruchomości",
+  "nip": "7542784355",
+  "opis": "Biuro nieruchomości przy ul. Reymonta w Opolu. Zajmuje się sprzedażą i wynajmem mieszkań, domów, działek i lokali oraz wyceną nieruchomości. Działa na terenie całego województwa opolskiego.",
+  "obszary": [
+   "Opole",
+   "woj. opolskie"
+  ]
+ },
+ {
   "nazwa": "TERRA Nieruchomości",
   "nip": "9291011644",
   "opis": "Biuro obrotu nieruchomościami i wycen majątkowych z Zielonej Góry. Pośredniczy w obrocie mieszkaniami, domami, działkami i lokalami, a także pomaga uporządkować stan prawny nieruchomości.",

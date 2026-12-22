@@ -1411,9 +1411,13 @@
 
   function agencyCard(agency, category) {
     const card = el("article", "dop-karta" + (category === "PREFERRED" ? " dop-karta-wyrozniona" : ""));
+    // Biuro z katalogu (bez konta) nie ma ocen: neutralna pigułka i opis zamiast %.
+    const fromCatalog = agency.is_claimed === false;
 
     if (category === "PREFERRED") {
-      card.appendChild(el("p", "dop-wyroznienie", "Wyróżniony Partner · " + state.data.city));
+      // Biuro bez konta nie jest jeszcze partnerem, więc nie nazywamy go tak.
+      const label = fromCatalog ? "Wyróżnione biuro" : "Wyróżniony Partner";
+      card.appendChild(el("p", "dop-wyroznienie", label + " · " + state.data.city));
     }
 
     const top = el("div", "dop-karta-gora");
@@ -1440,9 +1444,6 @@
       link.rel = "noopener";
       info.appendChild(link);
     }
-
-    // Biuro z katalogu (bez konta) nie ma ocen: neutralna pigułka i opis zamiast %.
-    const fromCatalog = agency.is_claimed === false;
 
     top.append(logo, info);
     if (!fromCatalog) {
@@ -1497,7 +1498,7 @@
 
     list.replaceChildren.apply(list, organic.map(a => agencyCard(a, "PERFECT_MATCH")));
 
-    const onlyCatalog = organic.length > 0 && !promo && organic.every(a => a.is_claimed === false);
+    const onlyCatalog = ready && state.matches.length > 0 && state.matches.every(a => a.is_claimed === false);
     qs("#wynikiTytul").textContent = onlyCatalog
       ? "Biura z Twojego regionu"
       : "Biura najlepiej dopasowane do Twoich potrzeb";

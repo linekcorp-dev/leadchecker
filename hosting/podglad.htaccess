@@ -1,0 +1,37 @@
+# Podgląd nowej wersji dla partnera: https://podglad.leadchecker.pl
+AuthType Basic
+AuthName "LeadChecker - podglad"
+AuthUserFile /home/platne/serwer461256/public_html/podglad.leadchecker.pl/.htpasswd
+
+# Hasło wszędzie poza sprawdzaniem certyfikatu SSL przez Let's Encrypt.
+SetEnvIf Request_URI "^/\.well-known/acme-challenge/" bez_hasla
+<RequireAny>
+Require env bez_hasla
+Require valid-user
+</RequireAny>
+
+<FilesMatch "^\.ht">
+Require all denied
+</FilesMatch>
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow"
+Header set Cache-Control "no-cache"
+</IfModule>
+
+RewriteEngine On
+
+# Certyfikat SSL odnawia się bez przekierowań.
+RewriteRule ^\.well-known/ - [L]
+
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Adresy bez .html, tak jak na leadchecker.pl.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]

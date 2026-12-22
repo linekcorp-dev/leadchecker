@@ -1,0 +1,160 @@
+name: Publikacja strony
+
+# Podgląd dla partnera: sam po każdym scaleniu do main.
+# Produkcja (leadchecker.pl): tylko ręcznie, przycisk "Run workflow" → "produkcja".
+#
+# Sekrety (Settings → Secrets and variables → Actions):
+#   FTP_PODGLAD_HASLO    hasło konta FTP serwer461256_podglad (katalog podglad.leadchecker.pl)
+#   PODGLAD_HASLO        hasło do strony podglądu, login: partner
+#   FTP_PRODUKCJA_HASLO  hasło konta FTP serwer461256_produkcja (katalog leadchecker.pl)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      cel:
+        description: "Gdzie opublikować"
+        required: true
+        default: podglad
+        type: choice
+        options:
+          - podglad
+          - produkcja
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publikacja-${{ github.event.inputs.cel || 'podglad' }}
+
+env:
+  FTP_HOST: serwer461256.lh.pl
+
+jobs:
+  podglad:
+    if: github.event_name == 'push' || github.event.inputs.cel == 'podglad'
+    runs-on: ubuntu-latest
+    env:
+      LOGIN: serwer461256_podglad
+      LFTP_PASSWORD: ${{ secrets.FTP_PODGLAD_HASLO }}
+      WWW_LOGIN: partner
+      WWW_HASLO: ${{ secrets.PODGLAD_HASLO }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sprawdź sekrety
+        id: sekrety
+        run: |
+          if [ -z "$LFTP_PASSWORD" ] || [ -z "$WWW_HASLO" ]; then
+            echo "Brak sekretów podglądu, pomijam publikację."
+            echo "gotowe=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "gotowe=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Przygotuj pliki
+        if: steps.sekrety.outputs.gotowe == 'true'
+        run: |
+          scripts/przygotuj-strone.sh strona
+          printf '%s:%s\n' "$WWW_LOGIN" "$(printf '%s' "$WWW_HASLO" | openssl passwd -apr1 -stdin)" > strona/.htpasswd
+          cp hosting/podglad.htaccess strona/.htaccess
+          printf 'User-agent: *\nDisallow: /\n' > strona/robots.txt
+
+      # Główne konto FTP widzi wszystkie strony: "mirror --delete" skasowałby resztę.
+      - name: Sprawdź, czy konto FTP widzi tylko swój katalog
+        if: steps.sekrety.outputs.gotowe == 'true'
+        run: |
+          sudo apt-get install -y -qq lftp > /dev/null
+          lista=$(lftp --env-password -u "$LOGIN" -e 'set cmd:fail-exit yes; set ftp:ssl-force yes; set ftp:ssl-protect-data yes; set net:max-retries 3; set net:timeout 30; cls -1a; bye' "$FTP_HOST")
+          if [ "$LOGIN" = serwer461256 ] || grep -qE '(^|/)(public_html|leadchecker\.pl|podglad\.leadchecker\.pl)/?$' <<< "$lista"; then
+            echo "::error::To konto FTP widzi więcej niż jedną stronę. Utwórz konto z katalogiem tylko tej strony."
+            exit 1
+          fi
+
+      - name: Wyślij na podgląd
+        if: steps.sekrety.outputs.gotowe == 'true'
+        run: |
+          # Najpierw hasło, dopiero potem strona.
+          lftp --env-password -u "$LOGIN" "$FTP_HOST" <<'KONIEC'
+          set cmd:fail-exit yes
+          set ftp:ssl-force yes
+          set ftp:ssl-protect-data yes
+          set net:max-retries 3
+          set net:timeout 30
+          put strona/.htpasswd
+          put strona/.htaccess
+          mirror --reverse --delete --verbose=1 --exclude-glob .well-known/ strona/ ./
+          bye
+          KONIEC
+
+      - name: Sprawdź hasło i stronę
+        if: steps.sekrety.outputs.gotowe == 'true'
+        run: |
+          adres=https://podglad.leadchecker.pl
+          bez=$(curl -s -o /dev/null -w '%{http_code}' "$adres/wycena")
+          z=$(curl -s -o /dev/null -w '%{http_code}' -u "$WWW_LOGIN:$WWW_HASLO" "$adres/wycena")
+          echo "Bez hasła: $bez, z hasłem: $z"
+          [ "$bez" = 401 ] && [ "$z" = 200 ]
+
+  produkcja:
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.cel == 'produkcja' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      LOGIN: serwer461256_produkcja
+      LFTP_PASSWORD: ${{ secrets.FTP_PRODUKCJA_HASLO }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sprawdź sekrety
+        run: |
+          if [ -z "$LFTP_PASSWORD" ]; then
+            echo "::error::Brak sekretu FTP_PRODUKCJA_HASLO."
+            exit 1
+          fi
+
+      - name: Przygotuj pliki
+        run: scripts/przygotuj-strone.sh strona
+
+      # Główne konto FTP widzi wszystkie strony: "mirror --delete" skasowałby resztę.
+      - name: Sprawdź, czy konto FTP widzi tylko swój katalog
+        run: |
+          sudo apt-get install -y -qq lftp > /dev/null
+          lista=$(lftp --env-password -u "$LOGIN" -e 'set cmd:fail-exit yes; set ftp:ssl-force yes; set ftp:ssl-protect-data yes; set net:max-retries 3; set net:timeout 30; cls -1a; bye' "$FTP_HOST")
+          if [ "$LOGIN" = serwer461256 ] || grep -qE '(^|/)(public_html|leadchecker\.pl|podglad\.leadchecker\.pl)/?$' <<< "$lista"; then
+            echo "::error::To konto FTP widzi więcej niż jedną stronę. Utwórz konto z katalogiem tylko tej strony."
+            exit 1
+          fi
+
+      # Kopia zostaje na serwerze w kopie/DATA, zamknięta dla przeglądarek.
+      # Nie jako artefakt: repozytorium jest publiczne.
+      - name: Kopia obecnej strony na serwerze
+        run: |
+          kopia="kopie/$(date -u +%Y-%m-%d_%H%M)"
+          ustawienia='set cmd:fail-exit yes; set ftp:ssl-force yes; set ftp:ssl-protect-data yes; set net:max-retries 3; set net:timeout 30'
+          lftp --env-password -u "$LOGIN" -e "$ustawienia; mirror --exclude-glob kopie/ --exclude-glob .well-known/ ./ obecna/; bye" "$FTP_HOST"
+          test -f obecna/index.html
+          mkdir -p zamek && echo 'Require all denied' > zamek/.htaccess
+          lftp --env-password -u "$LOGIN" -e "$ustawienia; mirror --reverse zamek/ kopie/; mirror --reverse obecna/ $kopia/; bye" "$FTP_HOST"
+          echo "Kopia: $kopia"
+
+      # Nic nie usuwa z serwera i nie rusza .htaccess (ustawienia adresów bez .html).
+      - name: Wyślij na produkcję
+        run: |
+          lftp --env-password -u "$LOGIN" "$FTP_HOST" <<'KONIEC'
+          set cmd:fail-exit yes
+          set ftp:ssl-force yes
+          set ftp:ssl-protect-data yes
+          set net:max-retries 3
+          set net:timeout 30
+          mirror --reverse --verbose=1 strona/ ./
+          bye
+          KONIEC
+
+      - name: Sprawdź stronę
+        run: |
+          for p in / /wycena /agencje /panel/index.html /js/estymator.js; do
+            kod=$(curl -sL -o /dev/null -w '%{http_code}' "https://leadchecker.pl$p")
+            echo "$p $kod"
+            [ "$kod" = 200 ]
+          done

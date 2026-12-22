@@ -729,5 +729,656 @@ select public.importuj_katalog_biur('[
    "Włocławek",
    "woj. kujawsko-pomorskie"
   ]
+ },
+ {
+  "nazwa": "Sawa Dom Nieruchomości",
+  "nip": "8641340610",
+  "opis": "Biuro nieruchomości z siedzibą w Warszawie. Pośredniczy w sprzedaży nieruchomości i prezentuje oferty z rynku polskiego, a także z Hiszpanii. Obsługuje właścicieli oraz osoby kupujące.",
+  "obszary": [
+   "Warszawa",
+   "woj. mazowieckie"
+  ]
+ },
+ {
+  "nazwa": "Bracia Strzelczyk",
+  "nip": "5260006048",
+  "opis": "Biuro nieruchomości z centrum Warszawy, z ofertą także w okolicach Piaseczna. Zajmuje się sprzedażą i wynajmem mieszkań, domów, działek i lokali oraz zarządzaniem najmem.",
+  "obszary": [
+   "Warszawa",
+   "Piaseczno",
+   "woj. mazowieckie"
+  ]
+ },
+ {
+  "nazwa": "Idea Nieruchomości",
+  "nip": "8241686026",
+  "opis": "Biuro nieruchomości z Warszawy. Pośredniczy w sprzedaży nieruchomości, prezentuje oferty mieszkań na sprzedaż i wynajem oraz przyjmuje zgłoszenia od właścicieli i osób szukających lokalu.",
+  "obszary": [
+   "Warszawa",
+   "woj. mazowieckie"
+  ]
+ },
+ {
+  "nazwa": "Magenda Nieruchomości",
+  "nip": "5321062929",
+  "opis": "Biuro nieruchomości z siedzibą na Saskiej Kępie w Warszawie. Zajmuje się pośrednictwem w sprzedaży nieruchomości, a dodatkowo pomaga w sprawach związanych z kredytem i ubezpieczeniem.",
+  "obszary": [
+   "Warszawa",
+   "woj. mazowieckie"
+  ]
+ },
+ {
+  "nazwa": "URSAE Biuro Nieruchomości",
+  "nip": "5241064292",
+  "opis": "Biuro pośrednictwa działające w Warszawie i okolicach. Zajmuje się sprzedażą i wynajmem mieszkań, domów, działek oraz lokali użytkowych. Siedziba biura mieści się na Mokotowie.",
+  "obszary": [
+   "Warszawa",
+   "woj. mazowieckie"
+  ]
+ },
+ {
+  "nazwa": "Lokum Nieruchomości Radom",
+  "nip": "7962964986",
+  "opis": "Biuro nieruchomości z siedzibą przy radomskim Rynku. Pośredniczy w obrocie mieszkaniami, domami, działkami i lokalami, prowadzi negocjacje oraz przygotowuje dokumenty i umowy.",
+  "obszary": [
+   "Radom",
+   "woj. mazowieckie"
+  ]
+ },
+ {
+  "nazwa": "Kancelaria Majątkowa Mirosław Jaśkiewicz",
+  "nip": "9481538900",
+  "opis": "Firma z Radomia działająca na rynku nieruchomości. Zajmuje się pośrednictwem w obrocie nieruchomościami, zarządzaniem oraz wyceną. Przyjmuje zgłoszenia ofert od właścicieli.",
+  "obszary": [
+   "Radom",
+   "woj. mazowieckie"
+  ]
+ },
+ {
+  "nazwa": "Siedlce Nieruchomości",
+  "nip": "8212548215",
+  "opis": "Biuro nieruchomości z siedzibą w Siedlcach. Zajmuje się pośrednictwem w sprzedaży nieruchomości oraz prezentacją ofert. Obsługuje klientów z Siedlec i województwa mazowieckiego.",
+  "obszary": [
+   "Siedlce",
+   "woj. mazowieckie"
+  ]
+ },
+ {
+  "nazwa": "Łódzkie Centrum Nieruchomości",
+  "nip": "8281077262",
+  "opis": "Biuro nieruchomości z siedzibą przy ulicy Piotrkowskiej w Łodzi. Zajmuje się sprzedażą i wynajmem mieszkań, także w prywatnych kamienicach, oraz domów, lokali użytkowych i działek.",
+  "obszary": [
+   "Łódź",
+   "woj. łódzkie"
+  ]
+ },
+ {
+  "nazwa": "ARLI Nieruchomości",
+  "nip": "7261008079",
+  "opis": "Biuro nieruchomości z siedzibą w Łodzi. Prezentuje oferty sprzedaży mieszkań i działek oraz przyjmuje zgłoszenia od osób, które chcą sprzedać nieruchomość lub jej szukają.",
+  "obszary": [
+   "Łódź",
+   "woj. łódzkie"
+  ]
+ },
+ {
+  "nazwa": "Home Key Estate",
+  "nip": "7282883154",
+  "opis": "Spółka z Łodzi zajmująca się pośrednictwem w sprzedaży nieruchomości. Prowadzi także zarządzanie najmem i projekty inwestycyjne. Obsługuje właścicieli oraz osoby szukające nieruchomości.",
+  "obszary": [
+   "Łódź",
+   "woj. łódzkie"
+  ]
+ },
+ {
+  "nazwa": "AJ Promotion Nieruchomości",
+  "nip": "9222829933",
+  "opis": "Biuro nieruchomości z siedzibą przy ulicy Piotrkowskiej w Łodzi. Przyjmuje oferty sprzedaży nieruchomości, zajmuje się zarządzaniem wynajmem, skupem oraz projektami deweloperskimi.",
+  "obszary": [
+   "Łódź",
+   "woj. łódzkie"
+  ]
+ },
+ {
+  "nazwa": "Ci Od Nieruchomości",
+  "nip": "7712650927",
+  "opis": "Biuro nieruchomości z Łodzi, działające też w Piotrkowie Trybunalskim, Pabianicach i innych miastach regionu. Zajmuje się sprzedażą, kupnem i wyceną nieruchomości oraz pomocą w finansowaniu.",
+  "obszary": [
+   "Łódź",
+   "Piotrków Trybunalski",
+   "Pabianice",
+   "woj. łódzkie"
+  ]
+ },
+ {
+  "nazwa": "ANWIP Nieruchomości",
+  "nip": "7712295981",
+  "opis": "Firma z Piotrkowa Trybunalskiego, działająca także w Bełchatowie, Pabianicach i Łodzi. Zajmuje się pośrednictwem w obrocie nieruchomościami oraz zarządzaniem nieruchomościami i najmem.",
+  "obszary": [
+   "Piotrków Trybunalski",
+   "Bełchatów",
+   "Pabianice",
+   "Łódź",
+   "woj. łódzkie"
+  ]
+ },
+ {
+  "nazwa": "ATRIUM Rynek Nieruchomości",
+  "nip": "7711171863",
+  "opis": "Biuro nieruchomości z Piotrkowa Trybunalskiego. Pośredniczy w sprzedaży i wynajmie mieszkań, domów, działek, lokali, hal oraz obiektów użytkowych na terenie miasta i okolic.",
+  "obszary": [
+   "Piotrków Trybunalski",
+   "woj. łódzkie"
+  ]
+ },
+ {
+  "nazwa": "JK Nieruchomości Joanna Krasińska",
+  "nip": "7712346425",
+  "opis": "Biuro nieruchomości z siedzibą w Piotrkowie Trybunalskim. Zajmuje się sprzedażą i wynajmem mieszkań, domów, działek, lokali, hal oraz obiektów. Obsługuje klientów z miasta i okolic.",
+  "obszary": [
+   "Piotrków Trybunalski",
+   "woj. łódzkie"
+  ]
+ },
+ {
+  "nazwa": "MGN Nieruchomości",
+  "nip": "7393067794",
+  "opis": "Firma z Olsztyna działająca na rynku nieruchomości. Zajmuje się pośrednictwem w obrocie, zarządzaniem nieruchomościami i najmem, doradztwem oraz audytami energetycznymi budynków.",
+  "obszary": [
+   "Olsztyn",
+   "woj. warmińsko-mazurskie"
+  ]
+ },
+ {
+  "nazwa": "New House Biuro Nieruchomości",
+  "nip": "7421967370",
+  "opis": "Biuro nieruchomości z Olsztyna, działające także w Mikołajkach i w regionie Mazur. Pośredniczy w obrocie nieruchomościami: domami, mieszkaniami, działkami oraz lokalami usługowymi.",
+  "obszary": [
+   "Olsztyn",
+   "Mikołajki",
+   "woj. warmińsko-mazurskie"
+  ]
+ },
+ {
+  "nazwa": "Verso Nieruchomości",
+  "nip": "7451243286",
+  "opis": "Biuro nieruchomości z siedzibą w Olsztynie. Zajmuje się pośrednictwem w sprzedaży nieruchomości i prezentacją ofert. Obsługuje klientów z Olsztyna oraz województwa warmińsko-mazurskiego.",
+  "obszary": [
+   "Olsztyn",
+   "woj. warmińsko-mazurskie"
+  ]
+ },
+ {
+  "nazwa": "Gut Nieruchomości",
+  "nip": "7393986549",
+  "opis": "Biuro nieruchomości z siedzibą w Olsztynie. Pośredniczy w sprzedaży nieruchomości, przyjmuje zgłoszenia ofert od właścicieli oraz zapytania od osób szukających nieruchomości.",
+  "obszary": [
+   "Olsztyn",
+   "woj. warmińsko-mazurskie"
+  ]
+ },
+ {
+  "nazwa": "Dom Polski Nieruchomości",
+  "nip": "8451624899",
+  "opis": "Biuro nieruchomości z Olsztyna, z biurem także w Olecku. Pośredniczy w sprzedaży i wynajmie mieszkań, domów, działek, lokali, hal oraz obiektów. Oferuje też home staging.",
+  "obszary": [
+   "Olsztyn",
+   "Olecko",
+   "woj. warmińsko-mazurskie"
+  ]
+ },
+ {
+  "nazwa": "M2 Estate",
+  "nip": "7393943675",
+  "opis": "Biuro nieruchomości z Olsztyna. Zajmuje się pośrednictwem w obrocie nieruchomościami i sprzedażą mieszkań, przygotowaniem gruntów oraz pomocą w uzyskaniu warunków zabudowy.",
+  "obszary": [
+   "Olsztyn",
+   "woj. warmińsko-mazurskie"
+  ]
+ },
+ {
+  "nazwa": "Anna Kraszewska Nieruchomości",
+  "nip": "5791549988",
+  "opis": "Biuro nieruchomości z siedzibą przy ulicy Studziennej w Elblągu. Zajmuje się sprzedażą i wynajmem mieszkań, domów, działek oraz lokali komercyjnych. Przyjmuje oferty od właścicieli.",
+  "obszary": [
+   "Elbląg",
+   "woj. warmińsko-mazurskie"
+  ]
+ },
+ {
+  "nazwa": "Lexnova Nieruchomości",
+  "nip": "5781056037",
+  "opis": "Biuro nieruchomości działające w Elblągu i okolicach. Zajmuje się sprzedażą, wynajmem i zamianą mieszkań, domów, działek oraz lokali komercyjnych. Przyjmuje zgłoszenia od właścicieli.",
+  "obszary": [
+   "Elbląg",
+   "woj. warmińsko-mazurskie"
+  ]
+ },
+ {
+  "nazwa": "mKWADRAT Nieruchomości Ełk",
+  "nip": "8481631384",
+  "opis": "Biuro nieruchomości z siedzibą w Ełku. Pośredniczy w sprzedaży mieszkań, domów, działek i lokali. Oferuje też świadectwa energetyczne, opiekę nad wynajmem oraz pomoc w sprawie kredytu.",
+  "obszary": [
+   "Ełk",
+   "woj. warmińsko-mazurskie"
+  ]
+ },
+ {
+  "nazwa": "RoyalOwl Biuro Nieruchomości",
+  "nip": "5422611579",
+  "opis": "Biuro nieruchomości z siedzibą w Białymstoku, z ofertami także z Grajewa. Zajmuje się pośrednictwem, prezentuje ogłoszenia wynajmu i dzierżawy oraz przyjmuje zgłoszenia od właścicieli.",
+  "obszary": [
+   "Białystok",
+   "woj. podlaskie"
+  ]
+ },
+ {
+  "nazwa": "Modernhouse",
+  "nip": "2910230100",
+  "opis": "Spółka z siedzibą w Białymstoku. Zajmuje się zakupem, sprzedażą i wynajmem nieruchomości, a także odświeżaniem mieszkań i doradztwem w regulacji stanu prawnego nieruchomości.",
+  "obszary": [
+   "Białystok",
+   "woj. podlaskie"
+  ]
+ },
+ {
+  "nazwa": "Di Brenta Nieruchomości",
+  "nip": "5422734460",
+  "opis": "Biuro nieruchomości z siedzibą w Białymstoku. Zajmuje się pośrednictwem w obrocie nieruchomościami. W ofercie ma mieszkania, domy, działki oraz obiekty na terenie miasta i okolic.",
+  "obszary": [
+   "Białystok",
+   "woj. podlaskie"
+  ]
+ },
+ {
+  "nazwa": "MEG Real Estate",
+  "nip": "9661612207",
+  "opis": "Biuro nieruchomości z siedzibą przy ulicy Legionowej w Białymstoku. Pośredniczy w sprzedaży nieruchomości, prezentuje oferty z miasta oraz wybrane oferty zagraniczne.",
+  "obszary": [
+   "Białystok",
+   "woj. podlaskie"
+  ]
+ },
+ {
+  "nazwa": "Dobry Dom Nieruchomości",
+  "nip": "5423367414",
+  "opis": "Biuro nieruchomości z Białegostoku, z biurami w Suwałkach i Bielsku Podlaskim oraz punktem w Łomży. Zajmuje się pośrednictwem, wyceną i doradztwem przy sprzedaży nieruchomości.",
+  "obszary": [
+   "Białystok",
+   "Suwałki",
+   "Bielsk Podlaski",
+   "Łomża",
+   "woj. podlaskie"
+  ]
+ },
+ {
+  "nazwa": "Faktoria Nieruchomości",
+  "nip": "5423468405",
+  "opis": "Spółka z Białegostoku działająca na rynku nieruchomości. Wyszukuje nieruchomości, przedstawia oferty i negocjuje warunki transakcji. Pomaga klientom przy sprzedaży oraz zakupie.",
+  "obszary": [
+   "Białystok",
+   "woj. podlaskie"
+  ]
+ },
+ {
+  "nazwa": "Era Nieruchomości",
+  "nip": "9660894899",
+  "opis": "Biuro nieruchomości z Białegostoku. Pośredniczy w sprzedaży, zakupie i wynajmie mieszkań, domów, działek oraz lokali. Wspiera właścicieli przy wynajmie i rozliczeniach z najemcami.",
+  "obszary": [
+   "Białystok",
+   "woj. podlaskie"
+  ]
+ },
+ {
+  "nazwa": "eM4 Nieruchomości",
+  "nip": "5421942653",
+  "opis": "Biuro nieruchomości z Białegostoku. Pośredniczy w sprzedaży i wynajmie mieszkań, domów, działek, lokali i hal. Oferuje także wyceny, doradztwo oraz świadectwa energetyczne.",
+  "obszary": [
+   "Białystok",
+   "woj. podlaskie"
+  ]
+ },
+ {
+  "nazwa": "Sawiccy Nieruchomości",
+  "nip": "5242921290",
+  "opis": "Biuro nieruchomości z siedzibą w Suwałkach. Zajmuje się pośrednictwem w obrocie nieruchomościami, sprzedażą i dzierżawą działek, audytem nieruchomości oraz doradztwem inwestycyjnym.",
+  "obszary": [
+   "Suwałki",
+   "woj. podlaskie"
+  ]
+ },
+ {
+  "nazwa": "Centrum Krakowskich Nieruchomości",
+  "nip": "7352537961",
+  "opis": "Biuro nieruchomości z siedzibą w Krakowie. Zajmuje się pośrednictwem w sprzedaży nieruchomości i wyceną, przyjmuje zlecenia poszukiwań oraz pomaga w sprawach kredytowych.",
+  "obszary": [
+   "Kraków",
+   "woj. małopolskie"
+  ]
+ },
+ {
+  "nazwa": "Prosper Nieruchomości",
+  "nip": "6761006060",
+  "opis": "Biuro nieruchomości z Krakowa. Zajmuje się pośrednictwem w sprzedaży nieruchomości i współpracuje z innymi biurami. Obsługuje klientów z Krakowa oraz województwa małopolskiego.",
+  "obszary": [
+   "Kraków",
+   "woj. małopolskie"
+  ]
+ },
+ {
+  "nazwa": "WZ Nieruchomości",
+  "nip": "6572594104",
+  "opis": "Biuro nieruchomości z siedzibą przy ulicy Rakowickiej w Krakowie. Zajmuje się pośrednictwem w sprzedaży nieruchomości i współpracuje z innymi biurami na terenie miasta i regionu.",
+  "obszary": [
+   "Kraków",
+   "woj. małopolskie"
+  ]
+ },
+ {
+  "nazwa": "Nieruchomości Arkadia",
+  "nip": "6792770075",
+  "opis": "Biuro nieruchomości z siedzibą w Krakowie. Zajmuje się pośrednictwem w sprzedaży nieruchomości i pomaga w sprawach kredytowych. Obsługuje klientów z Krakowa oraz okolic miasta.",
+  "obszary": [
+   "Kraków",
+   "woj. małopolskie"
+  ]
+ },
+ {
+  "nazwa": "Max Nieruchomości",
+  "nip": "6342377165",
+  "opis": "Biuro nieruchomości z siedzibą przy ulicy Zakopiańskiej w Krakowie. Zajmuje się pośrednictwem w sprzedaży nieruchomości i współpracuje z innymi biurami działającymi w regionie.",
+  "obszary": [
+   "Kraków",
+   "woj. małopolskie"
+  ]
+ },
+ {
+  "nazwa": "LUXIMO Nieruchomości",
+  "nip": "8641621510",
+  "opis": "Biuro nieruchomości z siedzibą w Krakowie. Pośredniczy w sprzedaży, kupnie i wynajmie mieszkań, domów, działek, lokali, hal oraz obiektów. Obsługuje klientów z miasta i okolic.",
+  "obszary": [
+   "Kraków",
+   "woj. małopolskie"
+  ]
+ },
+ {
+  "nazwa": "OZ Nieruchomości Tarnów",
+  "nip": "8733278882",
+  "opis": "Biuro nieruchomości z siedzibą w Tarnowie, prowadzone przez spółkę Real Estate Tarnów. W ofercie ma domy, mieszkania i działki oraz lokale na wynajem na terenie miasta i okolic.",
+  "obszary": [
+   "Tarnów",
+   "woj. małopolskie"
+  ]
+ },
+ {
+  "nazwa": "Typer Nieruchomości",
+  "nip": "9930655119",
+  "opis": "Biuro nieruchomości z siedzibą w Tarnowie, z oddziałem w Rzeszowie. Pośredniczy w sprzedaży, kupnie i wynajmie nieruchomości, przygotowuje raporty o działkach i obsługuje deweloperów.",
+  "obszary": [
+   "Tarnów",
+   "woj. małopolskie"
+  ]
+ },
+ {
+  "nazwa": "DURAS Nieruchomości",
+  "nip": "8733250369",
+  "opis": "Biuro nieruchomości z siedzibą przy ulicy Krakowskiej w Tarnowie. W ofercie ma budynki, grunty, mieszkania i lokale. Przyjmuje zgłoszenia sprzedaży i wynajmu oraz pomaga w kredycie.",
+  "obszary": [
+   "Tarnów",
+   "woj. małopolskie"
+  ]
+ },
+ {
+  "nazwa": "Biuro Nieruchomości Alicja Leśniak",
+  "nip": "7341199414",
+  "opis": "Biuro nieruchomości z siedzibą w Nowym Sączu. Zajmuje się pośrednictwem w sprzedaży nieruchomości, przyjmuje zgłoszenia ofert od właścicieli oraz zapytania od osób szukających.",
+  "obszary": [
+   "Nowy Sącz",
+   "woj. małopolskie"
+  ]
+ },
+ {
+  "nazwa": "Na Miarę Nieruchomości",
+  "nip": "7952567433",
+  "opis": "Firma z Rzeszowa działająca w wielu miastach Podkarpacia, między innymi w Przemyślu i Stalowej Woli. Zajmuje się pośrednictwem w sprzedaży, wyceną oraz skupem nieruchomości.",
+  "obszary": [
+   "Rzeszów",
+   "Przemyśl",
+   "Stalowa Wola",
+   "Tarnobrzeg",
+   "woj. podkarpackie"
+  ]
+ },
+ {
+  "nazwa": "Kąt Nieruchomości",
+  "nip": "8151497818",
+  "opis": "Biuro nieruchomości z siedzibą w Rzeszowie. Zajmuje się pośrednictwem w sprzedaży nieruchomości i świadectwami energetycznymi. Obsługuje klientów z Rzeszowa i województwa podkarpackiego.",
+  "obszary": [
+   "Rzeszów",
+   "woj. podkarpackie"
+  ]
+ },
+ {
+  "nazwa": "AS Partner Nieruchomości",
+  "nip": "8133159672",
+  "opis": "Biuro nieruchomości z Rzeszowa, z ofertami także z okolicznych miejscowości. Pośredniczy w sprzedaży, zakupie i wynajmie nieruchomości, organizuje prezentacje i obsługuje transakcje.",
+  "obszary": [
+   "Rzeszów",
+   "woj. podkarpackie"
+  ]
+ },
+ {
+  "nazwa": "Twoje Nieruchomości Edyta Woźniak",
+  "nip": "5170407364",
+  "opis": "Biuro nieruchomości obsługujące Rzeszów i okolice. Prezentuje oferty nieruchomości, przyjmuje zgłoszenia sprzedaży od właścicieli oraz zlecenia poszukiwania nieruchomości.",
+  "obszary": [
+   "Rzeszów",
+   "woj. podkarpackie"
+  ]
+ },
+ {
+  "nazwa": "Invest Home Biuro Nieruchomości",
+  "nip": "8652136209",
+  "opis": "Biuro nieruchomości z siedzibą w Stalowej Woli. Zajmuje się sprzedażą domów, mieszkań, działek, lokali i obiektów oraz wynajmem domów, mieszkań i lokali na terenie miasta i okolic.",
+  "obszary": [
+   "Stalowa Wola",
+   "woj. podkarpackie"
+  ]
+ },
+ {
+  "nazwa": "Kwadraciak Biuro Nieruchomości",
+  "nip": "6842657695",
+  "opis": "Biuro nieruchomości z Krosna, działające też w Jaśle, Sanoku i Rzeszowie. Pośredniczy w sprzedaży i wynajmie, wyszukuje oferty, prowadzi negocjacje oraz oferuje bezpłatną wycenę.",
+  "obszary": [
+   "Krosno",
+   "Jasło",
+   "Sanok",
+   "Rzeszów",
+   "woj. podkarpackie"
+  ]
+ },
+ {
+  "nazwa": "Biuro Nieruchomości MERITUM",
+  "nip": "6842619855",
+  "opis": "Biuro nieruchomości z siedzibą przy ulicy Lwowskiej w Krośnie. Zajmuje się pośrednictwem w sprzedaży nieruchomości i współpracuje z innymi biurami. Obsługuje klientów z miasta i regionu.",
+  "obszary": [
+   "Krosno",
+   "woj. podkarpackie"
+  ]
+ },
+ {
+  "nazwa": "Foryś Nieruchomości",
+  "nip": "7952503634",
+  "opis": "Biuro nieruchomości z Przemyśla, z lokalnymi biurami między innymi w Jarosławiu i Radymnie. Pośredniczy w sprzedaży, zakupie i wynajmie mieszkań, domów, działek oraz lokali użytkowych.",
+  "obszary": [
+   "Przemyśl",
+   "Jarosław",
+   "woj. podkarpackie"
+  ]
+ },
+ {
+  "nazwa": "WGN Mielec Nieruchomości",
+  "nip": "8171316978",
+  "opis": "Biuro nieruchomości działające w Mielcu. Pośredniczy w sprzedaży, kupnie, najmie i wynajmie nieruchomości. Pomaga także w sprawach kredytu hipotecznego i ubezpieczenia nieruchomości.",
+  "obszary": [
+   "Mielec",
+   "woj. podkarpackie"
+  ]
+ },
+ {
+  "nazwa": "Pasjonaci Nieruchomości",
+  "nip": "9462713868",
+  "opis": "Biuro nieruchomości działające w Lublinie i okolicznych gminach. Zajmuje się sprzedażą działek budowlanych, rekreacyjnych i inwestycyjnych. W ofercie ma też mieszkania, domy i lokale.",
+  "obszary": [
+   "Lublin",
+   "woj. lubelskie"
+  ]
+ },
+ {
+  "nazwa": "HouseDom Biuro Nieruchomości",
+  "nip": "7162510054",
+  "opis": "Biuro nieruchomości z biurem przy ulicy Muzycznej w Lublinie. Pomaga właścicielom w sprzedaży nieruchomości. Obsługuje klientów z Lublina, okolic miasta i województwa lubelskiego.",
+  "obszary": [
+   "Lublin",
+   "woj. lubelskie"
+  ]
+ },
+ {
+  "nazwa": "Ciesielczuk Nieruchomości",
+  "nip": "7123404856",
+  "opis": "Biuro nieruchomości z siedzibą w Lublinie. Odpowiada na zapytania klientów dotyczące nieruchomości i współpracuje z innymi biurami. Działa na terenie Lublina i województwa lubelskiego.",
+  "obszary": [
+   "Lublin",
+   "woj. lubelskie"
+  ]
+ },
+ {
+  "nazwa": "Actus Nieruchomości",
+  "nip": "9461453253",
+  "opis": "Biuro nieruchomości z siedzibą przy ulicy Lubartowskiej w Lublinie. Zajmuje się pośrednictwem w obrocie nieruchomościami oraz zarządzaniem nieruchomościami na terenie miasta.",
+  "obszary": [
+   "Lublin",
+   "woj. lubelskie"
+  ]
+ },
+ {
+  "nazwa": "BM Nieruchomości",
+  "nip": "9462765150",
+  "opis": "Spółka z Lublina zajmująca się pośrednictwem w obrocie nieruchomościami. Przyjmuje zlecenia sprzedaży i zakupu. W ofercie ma mieszkania, domy, działki i nieruchomości komercyjne.",
+  "obszary": [
+   "Lublin",
+   "woj. lubelskie"
+  ]
+ },
+ {
+  "nazwa": "Adea Nieruchomości",
+  "nip": "7123465384",
+  "opis": "Biuro nieruchomości z siedzibą przy ulicy Chopina w Lublinie. Pośredniczy w obrocie nieruchomościami: pomaga przy sprzedaży i zakupie, organizuje prezentacje oraz obsługuje zapytania.",
+  "obszary": [
+   "Lublin",
+   "woj. lubelskie"
+  ]
+ },
+ {
+  "nazwa": "Freedom Nieruchomości Lublin Mełgiewska",
+  "nip": "7123306728",
+  "opis": "Biuro nieruchomości działające w Lublinie i okolicach w ramach sieci Freedom. Zajmuje się sprzedażą mieszkań i domów, bezpłatną wyceną oraz wsparciem klienta aż do aktu notarialnego.",
+  "obszary": [
+   "Lublin",
+   "woj. lubelskie"
+  ]
+ },
+ {
+  "nazwa": "GN Nieruchomości",
+  "nip": "5372190867",
+  "opis": "Biuro nieruchomości z Białej Podlaskiej, działające też w powiecie bialskim. Zajmuje się sprzedażą mieszkań, domów i działek, wyceną oraz przygotowaniem zdjęć i filmów z drona.",
+  "obszary": [
+   "Biała Podlaska",
+   "woj. lubelskie"
+  ]
+ },
+ {
+  "nazwa": "Domovia Nieruchomości",
+  "nip": "9222455792",
+  "opis": "Biuro nieruchomości z siedzibą przy ulicy Grodzkiej w Zamościu. Pośredniczy w sprzedaży nieruchomości, przyjmuje zlecenia poszukiwań, prowadzi skup oraz pomaga w sprawie kredytu.",
+  "obszary": [
+   "Zamość",
+   "woj. lubelskie"
+  ]
+ },
+ {
+  "nazwa": "Kieleckie Nieruchomości",
+  "nip": "6572949116",
+  "opis": "Biuro nieruchomości z siedzibą przy ulicy Dużej w Kielcach. Zajmuje się pośrednictwem w sprzedaży nieruchomości, prezentuje oferty i pomaga klientom w sprawach związanych z kredytem.",
+  "obszary": [
+   "Kielce",
+   "woj. świętokrzyskie"
+  ]
+ },
+ {
+  "nazwa": "Scyzoryk Nieruchomości",
+  "nip": "6572957541",
+  "opis": "Biuro nieruchomości z siedzibą w Kielcach. Zajmuje się pośrednictwem w sprzedaży nieruchomości i ich wyceną. Pomaga także w sprawach finansowania oraz ubezpieczenia nieruchomości.",
+  "obszary": [
+   "Kielce",
+   "woj. świętokrzyskie"
+  ]
+ },
+ {
+  "nazwa": "CHAMERSKA Nieruchomości",
+  "nip": "7962686694",
+  "opis": "Biuro nieruchomości działające w Kielcach i okolicach. Zajmuje się pośrednictwem, wyceną nieruchomości i świadectwami energetycznymi. Oferuje też wykończenie pod klucz i pomoc w kredycie.",
+  "obszary": [
+   "Kielce",
+   "woj. świętokrzyskie"
+  ]
+ },
+ {
+  "nazwa": "Faktor Biuro Nieruchomości",
+  "nip": "9590763576",
+  "opis": "Biuro nieruchomości z siedzibą przy ulicy Małej w Kielcach. Pośredniczy w kupnie, sprzedaży i wynajmie mieszkań, domów, działek, lokali i obiektów oraz w inwestycjach nieruchomościowych.",
+  "obszary": [
+   "Kielce",
+   "woj. świętokrzyskie"
+  ]
+ },
+ {
+  "nazwa": "CKDOM Prime",
+  "nip": "6573009119",
+  "opis": "Biuro nieruchomości z Kielc, działające w województwie świętokrzyskim. Zajmuje się sprzedażą, kupnem i wynajmem nieruchomości, zarządzaniem najmem, home stagingiem i analizą ceny.",
+  "obszary": [
+   "Kielce",
+   "woj. świętokrzyskie"
+  ]
+ },
+ {
+  "nazwa": "PROPERCO",
+  "nip": "9592013862",
+  "opis": "Biuro nieruchomości z siedzibą w Kielcach, z biurem także w Warszawie. Pośredniczy w sprzedaży, zakupie i wynajmie nieruchomości, pomaga w kredytach, remontach oraz home stagingu.",
+  "obszary": [
+   "Kielce",
+   "woj. świętokrzyskie"
+  ]
+ },
+ {
+  "nazwa": "X-Dom Nieruchomości",
+  "nip": "6572938130",
+  "opis": "Biuro nieruchomości z siedzibą przy ulicy Warszawskiej w Kielcach. Pośredniczy w sprzedaży, zakupie i wynajmie mieszkań, domów, lokali i działek oraz pomaga w wycenie i finansowaniu.",
+  "obszary": [
+   "Kielce",
+   "woj. świętokrzyskie"
+  ]
+ },
+ {
+  "nazwa": "OAKESTATE Biuro Nieruchomości",
+  "nip": "6573002643",
+  "opis": "Biuro nieruchomości z Kielc, z oddziałami w Skarżysku-Kamiennej, Busku-Zdroju i Jędrzejowie. Pośredniczy w sprzedaży i zakupie nieruchomości, zarządza najmem i doradza w kredytach.",
+  "obszary": [
+   "Kielce",
+   "Skarżysko-Kamienna",
+   "Busko-Zdrój",
+   "Jędrzejów",
+   "woj. świętokrzyskie"
+  ]
  }
 ]'::jsonb);

@@ -83,7 +83,8 @@
     matches: null, // wynik get_matched_agencies dla bieżących priorytetów
     matchesKey: "",
     assignment: null, // wynik wybierz_biuro_po_wycenie
-    choosing: false
+    choosing: false,
+    abandoned: false // użytkownik potwierdził opuszczenie wyceny
   };
 
   const qs = (selector, scope) => (scope || document).querySelector(selector);
@@ -255,7 +256,26 @@
   // Stan w sessionStorage
   // -------------------------------------------------------------
 
+  function clearSaved() {
+    try {
+      sessionStorage.removeItem(STORAGE_KEY);
+    } catch (error) {
+      // brak dostępu do sessionStorage
+    }
+  }
+
+  // Nowe wejście (link, przycisk, adres) zaczyna pustą wycenę. Odświeżenie
+  // i „Wstecz/Dalej” w przeglądarce zachowują dane, np. przy czekaniu na kod.
+  function isNewVisit() {
+    const entry = window.performance && performance.getEntriesByType
+      ? performance.getEntriesByType("navigation")[0]
+      : null;
+    return Boolean(entry && entry.type === "navigate");
+  }
+
   function save() {
+    if (state.abandoned) return;
+
     try {
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
         step: state.step,
@@ -1618,8 +1638,59 @@
   // Zdarzenia
   // -------------------------------------------------------------
 
+  function hasProgress() {
+    if (state.view === "potwierdzenie") return false;
+    const empty = K.emptyData();
+    return Object.keys(empty).some(key => state.data[key] !== empty[key]);
+  }
+
+  // Logo: ostrzeżenie przed utratą danych, potem czysty start.
+  function initExit() {
+    const logo = qs(".kreator-logo");
+    const dialog = qs("#wyjscieDialog");
+
+    function leave() {
+      state.abandoned = true;
+      clearSaved();
+      window.location.href = logo.href;
+    }
+
+    logo.addEventListener("click", event => {
+      // Otwarcie w nowej karcie nie przerywa wyceny.
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+      event.preventDefault();
+
+      if (hasProgress() && typeof dialog.showModal === "function") {
+        dialog.showModal();
+      } else {
+        leave();
+      }
+    });
+
+    qs("#wyjscieZostan").addEventListener("click", () => dialog.close());
+    qs("#wyjscieOpusc").addEventListener("click", leave);
+
+    // Klik w tło zamyka okno.
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    // „Wstecz” po opuszczeniu nie może pokazać starej strony z pamięci przeglądarki.
+    window.addEventListener("pageshow", event => {
+      if (event.persisted && state.abandoned) {
+        window.location.reload();
+      } else if (!event.persisted) {
+        // Przeglądarka sama odtwarza pola formularza – pokazujemy tylko nasz stan.
+        writeInputs();
+      }
+    });
+  }
+
   function initEvents() {
     const form = qs("#wizardForm");
+
+    initExit();
 
     form.addEventListener("submit", event => {
       event.preventDefault();
@@ -1742,20 +1813,12 @@
     });
 
     qs("#nowaWycenaBtn").addEventListener("click", () => {
-      try {
-        sessionStorage.removeItem(STORAGE_KEY);
-      } catch (error) {
-        // brak dostępu do sessionStorage
-      }
+      clearSaved();
       window.location.reload();
     });
 
     qs("#newValuationBtn").addEventListener("click", () => {
-      try {
-        sessionStorage.removeItem(STORAGE_KEY);
-      } catch (error) {
-        // brak dostępu do sessionStorage
-      }
+      clearSaved();
       window.location.reload();
     });
   }
@@ -1769,6 +1832,7 @@
 
     captureCampaignData();
     fillVoivodeships();
+    if (isNewVisit()) clearSaved();
     load();
     writeInputs();
     initEvents();

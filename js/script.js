@@ -495,6 +495,42 @@ script.addEventListener("error", function () {
     });
   }
 
+  // Google odrzuca klucz (np. adres strony spoza listy dozwolonych) dopiero
+  // przy pierwszym zapytaniu, a podpięte pole blokuje i zakrywa ikonami błędu.
+  // Dlatego najpierw jedno zapytanie próbne bez dotykania pola.
+  function verifyGooglePlaces(query) {
+    return new Promise(function (resolve) {
+      window.gm_authFailure = function () {
+        resolve(false);
+      };
+
+      window.setTimeout(function () {
+        resolve(false);
+      }, 5000);
+
+      try {
+        new google.maps.places.AutocompleteService()
+          .getPlacePredictions(
+            {
+              input: query,
+              componentRestrictions: {
+                country: "pl"
+              },
+              types: ["geocode"]
+            },
+            function (predictions, status) {
+              resolve(
+                status === "OK" ||
+                status === "ZERO_RESULTS"
+              );
+            }
+          );
+      } catch (error) {
+        resolve(false);
+      }
+    });
+  }
+
   async function initializeHeroAddress() {
     const form = document.querySelector("#formularzAdresu");
     const input = document.querySelector("#adresNieruchomosci");
@@ -509,6 +545,7 @@ script.addEventListener("error", function () {
     let cities = [];
     let cityDatabaseAvailable = false;
     let googleAvailable = false;
+    let googleCheck = null;
     let googleAutocomplete = null;
     let selectedAddress = null;
     let selectedCity = null;
@@ -680,13 +717,18 @@ script.addEventListener("error", function () {
       if (!results.length) {
         closeCityList();
 
-        if (hasGooglePlacesConsent()) {
+        if (googleAvailable) {
           showMessage(
             "Brak miejscowości w lokalnej bazie. Wybierz podpowiedź Google albo wpisz pełny adres.",
             "info"
           );
 
           ensureGoogleAutocomplete();
+        } else if (hasGooglePlacesConsent()) {
+          showMessage(
+            "Nie znaleźliśmy takiej miejscowości. Sprawdź pisownię.",
+            "info"
+          );
         } else {
           showMessage(
             "Brak miejscowości w lokalnej bazie. Podpowiedzi Google możesz włączyć w ustawieniach cookies.",
@@ -753,7 +795,9 @@ script.addEventListener("error", function () {
       openCityList();
 
       showMessage(
-        "Wybierz miejscowość z listy albo wpisz pełny adres.",
+        googleAvailable
+          ? "Wybierz miejscowość z listy albo wpisz pełny adres."
+          : "Wybierz miejscowość z listy.",
         "info"
       );
     }
@@ -861,9 +905,39 @@ script.addEventListener("error", function () {
     }
 
     function ensureGoogleAutocomplete() {
-      if (googleAvailable) {
-        connectGoogleAutocomplete();
+      if (!googleAvailable || googleCheck) {
+        return;
       }
+
+      googleCheck = verifyGooglePlaces(
+        input.value.trim() || "Opole"
+      ).then(function (working) {
+        googleAvailable = working;
+
+        if (working) {
+          connectGoogleAutocomplete();
+          return;
+        }
+
+        console.warn(
+          "Podpowiedzi Google są niedostępne, zostaje lokalna lista miejscowości."
+        );
+
+        if (
+          input.value.trim() &&
+          document.activeElement === input
+        ) {
+          handleInput();
+        }
+      });
+    }
+
+    // Bez Google z pełnego adresu bierzemy miejscowość sprzed przecinka.
+    function cityQuery(value) {
+      return value
+        .split(",")[0]
+        .replace(/\d.*$/, "")
+        .trim();
     }
 
     try {
@@ -906,7 +980,8 @@ script.addEventListener("error", function () {
 
         if (
           !nextConsent.googlePlaces ||
-          googleAvailable
+          googleAvailable ||
+          googleCheck
         ) {
           return;
         }
@@ -914,9 +989,14 @@ script.addEventListener("error", function () {
         googleAvailable =
           await loadGooglePlaces();
 
-        if (googleAvailable) {
-          connectGoogleAutocomplete();
+        if (!googleAvailable) {
+          return;
+        }
 
+        ensureGoogleAutocomplete();
+        await googleCheck;
+
+        if (googleAvailable) {
           showMessage(
             "Podpowiedzi pełnego adresu Google zostały włączone.",
             "success"
@@ -925,76 +1005,91 @@ script.addEventListener("error", function () {
       }
     );
 
-    input.addEventListener(
-      "input",
-      function () {
-        if (
-          selectedAddress &&
-          input.value ===
-            selectedAddress.formattedAddress
-        ) {
-          return;
-        }
+    function handleInput() {
+      if (
+        selectedAddress &&
+        input.value ===
+          selectedAddress.formattedAddress
+      ) {
+        return;
+      }
+
+      if (
+        selectedCity &&
+        input.value ===
+          selectedCity.city
+      ) {
+        return;
+      }
+
+      clearSelection();
+      clearMessage();
+
+      const value =
+        input.value.trim();
+
+      const query =
+        normalizeSearchText(value);
+
+      if (
+        looksLikeFullAddress(value)
+      ) {
+        closeCityList();
 
         if (
-          selectedCity &&
-          input.value ===
-            selectedCity.city
+          !hasGooglePlacesConsent()
         ) {
-          return;
-        }
-
-        clearSelection();
-        clearMessage();
-
-        const value =
-          input.value.trim();
-
-        const query =
-          normalizeSearchText(value);
-
-        if (
-          looksLikeFullAddress(value)
-        ) {
-          closeCityList();
-
-          if (
-            !hasGooglePlacesConsent()
-          ) {
-            showMessage(
-              "Podpowiedzi pełnego adresu Google są wyłączone. Wybierz miejscowość z lokalnej listy albo zmień ustawienia cookies.",
-              "info"
-            );
-
-            return;
-          }
-
-          ensureGoogleAutocomplete();
-
           showMessage(
-            "Wybierz pełny adres z podpowiedzi Google.",
+            "Podpowiedzi pełnego adresu Google są wyłączone. Wybierz miejscowość z lokalnej listy albo zmień ustawienia cookies.",
             "info"
           );
 
           return;
         }
 
-        if (
-          !cityDatabaseAvailable ||
-          query.length < 2
-        ) {
-          closeCityList();
+        if (!googleAvailable) {
+          renderCityResults(
+            cityDatabaseAvailable
+              ? findMatchingCities(
+                  cities,
+                  cityQuery(value)
+                )
+              : []
+          );
+
           return;
         }
 
-        const matches =
-          findMatchingCities(
-            cities,
-            value
-          );
+        ensureGoogleAutocomplete();
 
-        renderCityResults(matches);
+        showMessage(
+          "Wybierz pełny adres z podpowiedzi Google.",
+          "info"
+        );
+
+        return;
       }
+
+      if (
+        !cityDatabaseAvailable ||
+        query.length < 2
+      ) {
+        closeCityList();
+        return;
+      }
+
+      const matches =
+        findMatchingCities(
+          cities,
+          value
+        );
+
+      renderCityResults(matches);
+    }
+
+    input.addEventListener(
+      "input",
+      handleInput
     );
 
     input.addEventListener(
@@ -1142,7 +1237,9 @@ script.addEventListener("error", function () {
             googleAvailable
           ) {
             showMessage(
-              "Wybierz miejscowość z listy albo pełny adres z podpowiedzi Google.",
+              googleAvailable
+                ? "Wybierz miejscowość z listy albo pełny adres z podpowiedzi Google."
+                : "Wybierz miejscowość z listy podpowiedzi.",
               ""
             );
 
